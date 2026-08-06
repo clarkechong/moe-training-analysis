@@ -1,0 +1,754 @@
+001: kKernel         [source         | next=088 (82) ] kernel=loop_broadcast_fusion_24, profile_annotation=loop_broadcast_fusion.24, launch dimensions=blocks: {1703936, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+002: kKernel         [source         | next=088 (81) ] kernel=loop_broadcast_fusion_23, profile_annotation=loop_broadcast_fusion.23, launch dimensions=blocks: {1703936, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+003: kKernel         [source         | next=088 (80) ] kernel=loop_broadcast_fusion_22, profile_annotation=loop_broadcast_fusion.22, launch dimensions=blocks: {2555904, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+004: kCopy           [source         | next=007 (3)  ] (no description)
+005: kKernel         [source         | next=088 (78) ] kernel=loop_broadcast_fusion_8, profile_annotation=loop_broadcast_fusion.8, launch dimensions=blocks: {13312, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+006: kKernel         [source         | next=018 (12) ] kernel=loop_add_fusion_8, profile_annotation=loop_add_fusion.8, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+007: kCopy           [prev=004 (3)   | next=088 (76) ] (no description)
+008: kKernel         [source         | next=067 (56) ] kernel=wrapped_convert_1, profile_annotation=wrapped_convert.1, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+009: kKernel         [source         | next=041 (30) ] kernel=input_transpose_fusion_17, profile_annotation=input_transpose_fusion.17, launch dimensions=blocks: {256, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+010: kKernel         [source         | next=070 (56) ] kernel=wrapped_convert_7, profile_annotation=wrapped_convert.7, launch dimensions=blocks: {5472, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+011: kKernel         [source         | next=061 (47) ] kernel=wrapped_convert_7, profile_annotation=wrapped_convert.6, launch dimensions=blocks: {5472, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+012: kKernel         [source         | next=075 (58) ] kernel=input_transpose_fusion_14, profile_annotation=input_transpose_fusion.14, launch dimensions=blocks: {684, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+013: kKernel         [source         | next=088 (70) ] kernel=wrapped_transpose_7, profile_annotation=wrapped_transpose.7, launch dimensions=blocks: {6656, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+014: kKernel         [source         | next=088 (69) ] kernel=wrapped_transpose_4, profile_annotation=wrapped_transpose.4, launch dimensions=blocks: {7488, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+015: kKernel         [source         | next=088 (68) ] kernel=wrapped_transpose_5, profile_annotation=wrapped_transpose.5, launch dimensions=blocks: {13312, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+016: kKernel         [source         | next=193 (68) ] kernel=wrapped_convert_8, profile_annotation=wrapped_convert.8, launch dimensions=blocks: {51200, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+017: kKernel         [source         | next=033 (15) ] kernel=input_transpose_fusion_11, profile_annotation=input_transpose_fusion.11, launch dimensions=blocks: {6400, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+018: kKernel         [prev=006 (12)  | next=019 (1)  ] kernel=loop_gather_fusion, profile_annotation=loop_gather_fusion, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+019: kKernel         [prev=018 (1)   | next=088 (64) ] kernel=loop_broadcast_fusion_6, profile_annotation=loop_broadcast_fusion.6, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+020: kKernel         [source         | next=023 (3)  ] kernel=input_not_reduce_fusion_1, profile_annotation=input_not_reduce_fusion.1, launch dimensions=blocks: {16384, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+021: kKernel         [source         | next=049 (26) ] kernel=wrapped_convert_1, profile_annotation=wrapped_convert.2, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+022: kKernel         [source         | next=041 (17) ] kernel=wrapped_convert_4, profile_annotation=wrapped_convert.4, launch dimensions=blocks: {1152, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+023: kKernel         [prev=020 (3)   | next=036 (12) ] kernel=input_reduce_fusion_58, profile_annotation=input_reduce_fusion.58, launch dimensions=blocks: {4096, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+024: kKernel         [source         | next=088 (59) ] kernel=wrapped_transpose_11, profile_annotation=wrapped_transpose.11, launch dimensions=blocks: {36608, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+025: kKernel         [source         | next=088 (58) ] kernel=wrapped_transpose_11, profile_annotation=wrapped_transpose.12, launch dimensions=blocks: {36608, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+026: kKernel         [source         | next=088 (57) ] kernel=wrapped_transpose_2, profile_annotation=wrapped_transpose.2, launch dimensions=blocks: {39936, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+027: kKernel         [source         | next=088 (56) ] kernel=wrapped_transpose_8, profile_annotation=wrapped_transpose.8, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+028: kKernel         [source         | next=088 (55) ] kernel=wrapped_transpose_8, profile_annotation=wrapped_transpose.9, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+029: kKernel         [source         | next=088 (54) ] kernel=wrapped_transpose_10, profile_annotation=wrapped_transpose.10, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+030: kKernel         [source         | next=088 (53) ] kernel=wrapped_iota_2, profile_annotation=wrapped_iota.2, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+031: kKernel         [source         | next=041 (8)  ] kernel=wrapped_convert_5, profile_annotation=wrapped_convert.5, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+033: kAsyncStart     [prev=017 (15)  | next=042 (8)  ] stream=communication_stream[0], async_id=389554512
+    032: kAllGather [source | sink] (no description)
+034: kKernel         [source         | next=042 (7)  ] kernel=loop_convert_fusion_29, profile_annotation=loop_convert_fusion.29, launch dimensions=blocks: {3276800, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+035: kKernel         [source         | next=041 (5)  ] kernel=wrapped_convert_3, profile_annotation=wrapped_convert.3, launch dimensions=blocks: {1536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+036: kKernel         [prev=023 (12)  | next=083 (43) ] kernel=loop_slice_fusion_8, profile_annotation=loop_slice_fusion.8, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+037: kPartitionId    [source         | next=083 (42) ] ComputationIdCmd
+038: kKernel         [source         | next=059 (20) ] kernel=loop_broadcast_fusion_21, profile_annotation=loop_broadcast_fusion.21, launch dimensions=blocks: {1, 1, 1}, threads/block: {2, 1, 1}, cluster_dim=nullopt
+039: kAsyncDone      [source         | sink          ] async_id=389554512
+041: kAsyncStart     [prev=035 (5)   | next=051 (10) ] stream=communication_stream[0], async_id=630539376
+    040: kAllGather [source | sink] (no description)
+042: kCublasLtMatmul [prev=034 (7)   | next=044 (2)  ] (no description)
+043: kKernel         [prev=020 (21)  | next=047 (4)  ] kernel=input_reduce_fusion_138, profile_annotation=input_reduce_fusion.138, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+044: kKernel         [prev=042 (2)   | next=048 (4)  ] kernel=input_reduce_fusion_63, profile_annotation=input_reduce_fusion.63, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+045: kKernel         [source         | next=088 (40) ] kernel=wrapped_transpose_3, profile_annotation=wrapped_transpose.3, launch dimensions=blocks: {64, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+046: kKernel         [prev=023 (21)  | next=059 (13) ] kernel=input_concatenate_fusion_14, profile_annotation=input_concatenate_fusion.14, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+047: kKernel         [prev=043 (4)   | next=059 (12) ] kernel=input_concatenate_fusion_13, profile_annotation=input_concatenate_fusion.13, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+048: kKernel         [prev=044 (4)   | next=049 (1)  ] kernel=loop_rsqrt_fusion_4, profile_annotation=loop_rsqrt_fusion.4, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+049: kKernel         [prev=048 (1)   | next=051 (2)  ] kernel=loop_multiply_fusion_9, profile_annotation=loop_multiply_fusion.9, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+050: kAsyncDone      [source         | sink          ] async_id=630539376
+051: kCublasLtMatmul [prev=049 (2)   | next=052 (1)  ] (no description)
+052: kCublasLtMatmul [prev=051 (1)   | next=054 (2)  ] (no description)
+053: kKernel         [prev=051 (2)   | next=059 (6)  ] kernel=input_concatenate_fusion_15, profile_annotation=input_concatenate_fusion.15, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+054: kKernel         [prev=052 (2)   | next=055 (1)  ] kernel=fusion_1066, profile_annotation=fusion.1066, launch dimensions=blocks: {512, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+055: kCublasLtMatmul [prev=054 (1)   | next=057 (2)  ] (no description)
+056: kKernel         [prev=052 (4)   | next=058 (2)  ] kernel=loop_convert_fusion_30, profile_annotation=loop_convert_fusion.30, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+057: kKernel         [prev=055 (2)   | next=059 (2)  ] kernel=loop_slice_fusion_7, profile_annotation=loop_slice_fusion.7, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+058: kKernel         [prev=056 (2)   | next=059 (1)  ] kernel=input_concatenate_fusion_16, profile_annotation=input_concatenate_fusion.16, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+059: kCustomCall     [prev=058 (1)   | next=236 (67) ] (no description)
+061: kAsyncStart     [prev=011 (47)  | next=071 (9)  ] stream=communication_stream[0], async_id=332201472
+    060: kAllGather [source | sink] (no description)
+062: kCublasLtMatmul [prev=055 (6)   | next=064 (2)  ] (no description)
+063: kKernel         [source         | next=088 (23) ] kernel=wrapped_transpose, profile_annotation=wrapped_transpose, launch dimensions=blocks: {128, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+064: kKernel         [prev=062 (2)   | next=066 (2)  ] kernel=input_add_reduce_fusion_29, profile_annotation=input_add_reduce_fusion.29, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+065: kKernel         [source         | next=088 (21) ] kernel=wrapped_transpose_6, profile_annotation=wrapped_transpose.6, launch dimensions=blocks: {53248, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+066: kKernel         [prev=064 (2)   | next=067 (1)  ] kernel=loop_rsqrt_fusion_4, profile_annotation=loop_rsqrt_fusion.3, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+067: kKernel         [prev=066 (1)   | next=071 (3)  ] kernel=loop_multiply_fusion_9, profile_annotation=loop_multiply_fusion.8, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+068: kAsyncDone      [source         | sink          ] async_id=332201472
+070: kAsyncStart     [prev=062 (7)   | next=073 (3)  ] stream=communication_stream[0], async_id=476417248
+    069: kAllGather [source | sink] (no description)
+071: kCublasLtMatmul [prev=067 (3)   | next=073 (2)  ] (no description)
+072: kAsyncDone      [source         | sink          ] async_id=476417248
+073: kCublasLtMatmul [prev=071 (2)   | next=076 (2)  ] (no description)
+075: kAsyncStart     [prev=071 (3)   | next=078 (3)  ] stream=communication_stream[0], async_id=368194368
+    074: kAllGather [source | sink] (no description)
+076: kKernel         [prev=073 (2)   | next=078 (2)  ] kernel=loop_multiply_fusion_6, profile_annotation=loop_multiply_fusion.6, launch dimensions=blocks: {350208, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+077: kAsyncDone      [source         | sink          ] async_id=368194368
+078: kCublasLtMatmul [prev=076 (2)   | next=080 (2)  ] (no description)
+079: kKernel         [source         | next=088 (9)  ] kernel=wrapped_transpose_13, profile_annotation=wrapped_transpose.13, launch dimensions=blocks: {73216, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+080: kKernel         [prev=078 (2)   | next=088 (8)  ] kernel=wrapped_add, profile_annotation=wrapped_add, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+081: kKernel         [source         | next=088 (7)  ] kernel=wrapped_transpose, profile_annotation=wrapped_transpose.1, launch dimensions=blocks: {128, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+082: kKernel         [source         | next=088 (6)  ] kernel=wrapped_iota, profile_annotation=wrapped_iota, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+083: kKernel         [prev=046 (34)  | next=088 (5)  ] kernel=loop_broadcast_fusion_5, profile_annotation=loop_broadcast_fusion.5, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+084: kKernel         [prev=037 (43)  | next=088 (4)  ] kernel=loop_add_fusion_7, profile_annotation=loop_add_fusion.7, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+085: kKernel         [source         | next=088 (3)  ] kernel=loop_broadcast_fusion_20, profile_annotation=loop_broadcast_fusion.20, launch dimensions=blocks: {2, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+086: kKernel         [source         | next=088 (2)  ] kernel=loop_broadcast_fusion_7, profile_annotation=loop_broadcast_fusion.7, launch dimensions=blocks: {1, 1, 1}, threads/block: {26, 1, 1}, cluster_dim=nullopt
+087: kKernel         [source         | next=088 (1)  ] kernel=wrapped_iota_1, profile_annotation=wrapped_iota.1, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+088: kWhile          [prev=087 (1)   | next=193 (1)  ]   
+condition:
+    089: kKernel [source | sink] kernel=loop_compare_fusion_1, profile_annotation=loop_compare_fusion.1, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+  body:
+    090: kCopy           [source        | next=091 (1) ] (no description)
+    091: kKernel         [prev=090 (1)  | next=096 (4) ] kernel=loop_convert_fusion_24, profile_annotation=loop_convert_fusion.24, launch dimensions=blocks: {1152, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    092: kKernel         [prev=090 (2)  | next=096 (3) ] kernel=loop_convert_fusion_23, profile_annotation=loop_convert_fusion.23, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    093: kKernel         [prev=090 (3)  | next=096 (2) ] kernel=loop_convert_fusion_17, profile_annotation=loop_convert_fusion.17, launch dimensions=blocks: {1536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    094: kKernel         [prev=090 (4)  | next=096 (1) ] kernel=loop_convert_fusion_22, profile_annotation=loop_convert_fusion.22, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    096: kAsyncStart     [prev=094 (1)  | next=105 (9) ] stream=communication_stream[0], async_id=438447536
+        095: kAllGather [source | sink] (no description)
+    097: kKernel         [source        | next=113 (16)] kernel=loop_broadcast_fusion_21, profile_annotation=loop_broadcast_fusion.4, launch dimensions=blocks: {1, 1, 1}, threads/block: {2, 1, 1}, cluster_dim=nullopt
+    098: kKernel         [prev=090 (7)  | next=100 (2) ] kernel=loop_convert_fusion_26, profile_annotation=loop_convert_fusion.26, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    099: kKernel         [prev=090 (8)  | next=108 (9) ] kernel=loop_convert_fusion_28, profile_annotation=loop_convert_fusion.28, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    100: kKernel         [prev=098 (2)  | next=105 (5) ] kernel=fusion_533, profile_annotation=fusion.533, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    101: kKernel         [source        | next=113 (12)] kernel=input_concatenate_fusion_7, profile_annotation=input_concatenate_fusion.7, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+    102: kKernel         [source        | next=113 (11)] kernel=input_concatenate_fusion_7, profile_annotation=input_concatenate_fusion.8, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+    103: kKernel         [prev=090 (12) | next=117 (14)] kernel=loop_convert_fusion_25, profile_annotation=loop_convert_fusion.25, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    104: kAsyncDone      [source        | sink         ] async_id=438447536
+    105: kCublasLtMatmul [prev=100 (5)  | next=106 (1) ] (no description)
+    106: kCublasLtMatmul [prev=105 (1)  | next=108 (2) ] (no description)
+    107: kKernel         [prev=105 (2)  | next=113 (6) ] kernel=input_concatenate_fusion_9, profile_annotation=input_concatenate_fusion.9, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    108: kKernel         [prev=106 (2)  | next=109 (1) ] kernel=fusion_545, profile_annotation=fusion.545, launch dimensions=blocks: {1024, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    109: kCublasLtMatmul [prev=108 (1)  | next=111 (2) ] (no description)
+    110: kKernel         [prev=106 (4)  | next=111 (1) ] kernel=loop_convert_fusion_21, profile_annotation=loop_convert_fusion.21, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    111: kKernel         [prev=110 (1)  | next=113 (2) ] kernel=loop_slice_fusion_7, profile_annotation=loop_slice_fusion.3, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    112: kKernel         [prev=110 (2)  | next=113 (1) ] kernel=input_concatenate_fusion_16, profile_annotation=input_concatenate_fusion.10, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    113: kCustomCall     [prev=112 (1)  | next=177 (59)] (no description)
+    114: kCublasLtMatmul [prev=109 (5)  | next=116 (2) ] (no description)
+    115: kKernel         [prev=100 (15) | next=116 (1) ] kernel=loop_convert_fusion_26, profile_annotation=loop_convert_fusion.27, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    116: kKernel         [prev=115 (1)  | next=117 (1) ] kernel=fusion_532, profile_annotation=fusion.532, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    117: kKernel         [prev=116 (1)  | next=118 (1) ] kernel=gemm_fusion_dot_188, profile_annotation=gemm_fusion_dot.188, launch dimensions=blocks: {256, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    118: kKernel         [prev=117 (1)  | next=119 (1) ] kernel=triton_softmax_15, profile_annotation=triton_softmax.15, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    119: kAllGather      [prev=118 (1)  | next=120 (1) ] (no description)
+    120: kCopy           [prev=119 (1)  | next=121 (1) ] (no description)
+    121: kCustomKernel   [prev=120 (1)  | next=123 (2) ] sort_4_1 grid: [131072, 1, 1] threads: [16, 1, 1]  shared_memory: 0 bytes
+    122: kPartitionId    [source        | next=123 (1) ] ComputationIdCmd
+    123: kKernel         [prev=122 (1)  | next=124 (1) ] kernel=loop_dynamic_slice_fusion_9, profile_annotation=loop_dynamic_slice_fusion.9, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    124: kKernel         [prev=123 (1)  | next=126 (1) ] kernel=input_concatenate_fusion_6, profile_annotation=input_concatenate_fusion.6, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    126: kAsyncStart     [prev=124 (1)  | next=131 (5) ] stream=communication_stream[0], async_id=323202720
+        125: kAllGather [source | sink] (no description)
+    127: kKernel         [prev=106 (20) | next=134 (6) ] kernel=loop_convert_fusion_19, profile_annotation=loop_convert_fusion.19, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    128: kKernel         [prev=090 (36) | next=134 (5) ] kernel=loop_convert_fusion_19, profile_annotation=loop_convert_fusion.20, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    129: kKernel         [prev=123 (5)  | next=131 (2) ] kernel=loop_broadcast_fusion_3, profile_annotation=loop_broadcast_fusion.3, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    130: kAsyncDone      [source        | sink         ] async_id=323202720
+    131: kKernel         [prev=129 (2)  | next=132 (1) ] kernel=input_scatter_fusion_4, profile_annotation=input_scatter_fusion.4, launch dimensions=blocks: {6144, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    132: kKernel         [prev=131 (1)  | next=134 (1) ] kernel=loop_select_fusion_2, profile_annotation=loop_select_fusion.2, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    134: kAsyncStart     [prev=132 (1)  | next=142 (8) ] stream=communication_stream[0], async_id=486563840
+        133: kAllGather [source | sink] (no description)
+    135: kKernel         [prev=132 (2)  | next=136 (1) ] kernel=loop_compare_fusion_3, profile_annotation=loop_compare_fusion.3, launch dimensions=blocks: {12288, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    136: kKernel         [prev=135 (1)  | next=137 (1) ] kernel=loop_slice_fusion_5, profile_annotation=loop_slice_fusion.5, launch dimensions=blocks: {3072, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    137: kKernel         [prev=136 (1)  | next=139 (2) ] kernel=loop_slice_fusion_6, profile_annotation=loop_slice_fusion.6, launch dimensions=blocks: {192, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    138: kKernel         [prev=132 (5)  | next=142 (4) ] kernel=loop_broadcast_fusion_2, profile_annotation=loop_broadcast_fusion.2, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    139: kKernel         [prev=137 (2)  | next=140 (1) ] kernel=loop_reduce_window_fusion_1, profile_annotation=loop_reduce_window_fusion.1, launch dimensions=blocks: {192, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    140: kKernel         [prev=139 (1)  | next=143 (3) ] kernel=loop_add_fusion_5, profile_annotation=loop_add_fusion.5, launch dimensions=blocks: {3072, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    141: kAsyncDone      [source        | sink         ] async_id=486563840
+    142: kKernel         [prev=138 (4)  | next=143 (1) ] kernel=input_scatter_fusion_3, profile_annotation=input_scatter_fusion.3, launch dimensions=blocks: {6144, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    143: kKernel         [prev=142 (1)  | next=144 (1) ] kernel=loop_multiply_reduce_fusion, profile_annotation=loop_multiply_reduce_fusion, launch dimensions=blocks: {8192, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    144: kKernel         [prev=143 (1)  | next=145 (1) ] kernel=loop_slice_fusion_4, profile_annotation=loop_slice_fusion.4, launch dimensions=blocks: {786432, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    145: kAllGather      [prev=144 (1)  | next=149 (3) ] (no description)
+    147: kAsyncStart     [prev=116 (28) | next=151 (4) ] stream=communication_stream[0], async_id=322487088
+        146: kAllGather [source | sink] (no description)
+    148: kKernel         [prev=132 (14) | next=161 (12)] kernel=loop_convert_fusion_14, profile_annotation=loop_convert_fusion.14, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    149: kKernel         [prev=145 (3)  | next=151 (2) ] kernel=loop_convert_dynamic_slice_fusion_1, profile_annotation=loop_convert_dynamic_slice_fusion.1, launch dimensions=blocks: {786432, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    150: kAsyncDone      [source        | sink         ] async_id=322487088
+    151: kCublasLtMatmul [prev=149 (2)  | next=153 (2) ] (no description)
+    152: kKernel         [prev=090 (58) | next=155 (3) ] kernel=loop_convert_fusion_15, profile_annotation=loop_convert_fusion.15, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    153: kKernel         [prev=151 (2)  | next=155 (2) ] kernel=loop_transpose_fusion_6, profile_annotation=loop_transpose_fusion.6, launch dimensions=blocks: {393216, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    154: kKernel         [prev=151 (3)  | next=156 (2) ] kernel=loop_convert_fusion_15, profile_annotation=loop_convert_fusion.16, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    155: kCublasLtMatmul [prev=153 (2)  | next=156 (1) ] (no description)
+    156: kCublasLtMatmul [prev=155 (1)  | next=158 (2) ] (no description)
+    157: kKernel         [prev=143 (13) | next=160 (2) ] kernel=loop_convert_fusion_18, profile_annotation=loop_convert_fusion.18, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    158: kKernel         [prev=156 (2)  | next=161 (2) ] kernel=loop_multiply_fusion_5, profile_annotation=loop_multiply_fusion.5, launch dimensions=blocks: {270336, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    160: kAsyncStart     [prev=157 (2)  | next=172 (11)] stream=communication_stream[0], async_id=410663744
+        159: kAllGather [source | sink] (no description)
+    161: kCublasLtMatmul [prev=158 (2)  | next=164 (3) ] (no description)
+    162: kCopy           [source        | next=191 (27)] (no description)
+    163: kKernel         [prev=090 (68) | sink         ] kernel=loop_add_fusion_6, profile_annotation=loop_add_fusion.6, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+    164: kKernel         [prev=161 (3)  | next=167 (2) ] kernel=loop_transpose_fusion_5, profile_annotation=loop_transpose_fusion.5, launch dimensions=blocks: {393216, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    165: kAsyncDone      [source        | sink         ] async_id=410663744
+    167: kAsyncStart     [prev=164 (2)  | next=187 (19)] stream=communication_stream[0], async_id=459134720
+        166: kAllToAll [source | sink] (no description)
+    168: kCopy           [prev=111 (52) | next=177 (9) ] (no description)
+    169: kCopy           [prev=114 (50) | sink         ] (no description)
+    170: kCopy           [prev=112 (53) | sink         ] (no description)
+    171: kCopy           [prev=107 (59) | sink         ] (no description)
+    172: kKernel         [prev=160 (11) | next=174 (2) ] kernel=loop_dynamic_slice_fusion_10, profile_annotation=loop_dynamic_slice_fusion.10, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    173: kCopy           [source        | next=177 (4) ] (no description)
+    174: kKernel         [prev=172 (2)  | next=176 (2) ] kernel=triton_softmax_13, profile_annotation=triton_softmax.13, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    175: kCopy           [source        | sink         ] (no description)
+    176: kKernel         [prev=174 (2)  | next=182 (6) ] kernel=input_reduce_fusion_10, profile_annotation=input_reduce_fusion.10, launch dimensions=blocks: {64, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    177: kCublasLtMatmul [prev=173 (4)  | next=178 (1) ] (no description)
+    178: kCublasLtMatmul [prev=177 (1)  | next=180 (2) ] (no description)
+    179: kKernel         [prev=143 (33) | next=180 (1) ] kernel=input_reduce_fusion_10, profile_annotation=input_reduce_fusion.11, launch dimensions=blocks: {64, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    180: kKernel         [prev=179 (1)  | next=183 (3) ] kernel=loop_multiply_fusion_4, profile_annotation=loop_multiply_fusion.4, launch dimensions=blocks: {90112, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    181: kCopy           [prev=110 (66) | sink         ] (no description)
+    182: kKernel         [prev=179 (3)  | next=186 (3) ] kernel=input_reduce_fusion_9, profile_annotation=input_reduce_fusion.9, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+    183: kCublasLtMatmul [prev=180 (3)  | next=188 (4) ] (no description)
+    184: kAsyncDone      [source        | sink         ] async_id=459134720
+    186: kAsyncStart     [prev=182 (3)  | next=190 (4) ] stream=communication_stream[0], async_id=366085600
+        185: kAllReduce [source | sink] (no description)
+    187: kKernel         [prev=167 (19) | next=188 (1) ] kernel=loop_transpose_fusion_7, profile_annotation=loop_transpose_fusion.7, launch dimensions=blocks: {393216, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    188: kCublasLtMatmul [prev=187 (1)  | next=191 (3) ] (no description)
+    189: kAsyncDone      [source        | sink         ] async_id=366085600
+    190: kKernel         [prev=186 (4)  | sink         ] kernel=loop_dynamic_update_slice_fusion_22, profile_annotation=loop_dynamic_update_slice_fusion.22, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+    191: kKernel         [prev=188 (3)  | sink         ] kernel=loop_add_fusion_4, profile_annotation=loop_add_fusion.4, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+193: kAsyncStart     [prev=088 (1)   | next=208 (15) ] stream=communication_stream[0], async_id=481006928
+    192: kAllGather [source | sink] (no description)
+194: kKernel         [source         | next=236 (39) ] kernel=loop_broadcast_fusion_10, profile_annotation=loop_broadcast_fusion.10, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+195: kKernel         [prev=088 (3)   | next=236 (38) ] kernel=loop_broadcast_fusion_18, profile_annotation=loop_broadcast_fusion.18, launch dimensions=blocks: {13312, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+196: kKernel         [source         | next=236 (37) ] kernel=loop_broadcast_fusion_15, profile_annotation=loop_broadcast_fusion.15, launch dimensions=blocks: {26624, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+197: kKernel         [prev=088 (5)   | next=236 (36) ] kernel=loop_broadcast_fusion_19, profile_annotation=loop_broadcast_fusion.19, launch dimensions=blocks: {36608, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+198: kKernel         [prev=088 (6)   | next=236 (35) ] kernel=loop_broadcast_fusion_16, profile_annotation=loop_broadcast_fusion.16, launch dimensions=blocks: {39936, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+199: kKernel         [prev=088 (7)   | next=236 (34) ] kernel=loop_broadcast_fusion_12, profile_annotation=loop_broadcast_fusion.12, launch dimensions=blocks: {36608, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+200: kKernel         [source         | next=582 (192)] kernel=input_transpose_fusion_2, profile_annotation=input_transpose_fusion.2, launch dimensions=blocks: {25600, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+201: kKernel         [source         | next=236 (32) ] kernel=loop_broadcast_fusion_11, profile_annotation=loop_broadcast_fusion.11, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+202: kKernel         [prev=088 (10)  | next=236 (31) ] kernel=loop_broadcast_fusion_17, profile_annotation=loop_broadcast_fusion.17, launch dimensions=blocks: {7488, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+203: kKernel         [prev=088 (11)  | next=205 (2)  ] kernel=input_reduce_fusion_62, profile_annotation=input_reduce_fusion.62, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+204: kKernel         [source         | next=206 (2)  ] kernel=wrapped_convert, profile_annotation=wrapped_convert, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+205: kKernel         [prev=203 (2)   | next=206 (1)  ] kernel=loop_rsqrt_fusion_4, profile_annotation=loop_rsqrt_fusion.2, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+206: kKernel         [prev=205 (1)   | next=208 (2)  ] kernel=loop_multiply_fusion_11, profile_annotation=loop_multiply_fusion.11, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+207: kAsyncDone      [source         | sink          ] async_id=481006928
+208: kCublasLtMatmul [prev=206 (2)   | next=210 (2)  ] (no description)
+209: kKernel         [source         | next=214 (5)  ] kernel=input_compare_reduce_fusion, profile_annotation=input_compare_reduce_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+210: kKernel         [prev=208 (2)   | next=211 (1)  ] kernel=input_reduce_fusion_50, profile_annotation=input_reduce_fusion.50, launch dimensions=blocks: {524288, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+211: kKernel         [prev=210 (1)   | next=212 (1)  ] kernel=input_reduce_fusion_139, profile_annotation=input_reduce_fusion.139, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+212: kKernel         [prev=211 (1)   | next=213 (1)  ] kernel=input_reduce_fusion_49, profile_annotation=input_reduce_fusion.49, launch dimensions=blocks: {524288, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+213: kKernel         [prev=212 (1)   | next=215 (2)  ] kernel=input_reduce_fusion_71, profile_annotation=input_reduce_fusion.71, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+214: kAllReduce      [prev=209 (5)   | next=215 (1)  ] (no description)
+215: kKernel         [prev=214 (1)   | next=220 (5)  ] kernel=loop_add_log_select_fusion, profile_annotation=loop_add_log_select_fusion, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+216: kKernel         [source         | next=236 (17) ] kernel=loop_broadcast_fusion_9, profile_annotation=loop_broadcast_fusion.9, launch dimensions=blocks: {6656, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+217: kKernel         [prev=088 (25)  | next=236 (16) ] kernel=loop_broadcast_fusion_25, profile_annotation=loop_broadcast_fusion.25, launch dimensions=blocks: {1, 1, 1}, threads/block: {26, 1, 1}, cluster_dim=nullopt
+218: kKernel         [prev=088 (26)  | next=236 (15) ] kernel=loop_broadcast_fusion_14, profile_annotation=loop_broadcast_fusion.14, launch dimensions=blocks: {104, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+219: kKernel         [source         | next=236 (14) ] kernel=loop_broadcast_fusion_13, profile_annotation=loop_broadcast_fusion.13, launch dimensions=blocks: {416, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+220: kKernel         [prev=215 (5)   | next=223 (2)  ] kernel=input_convert_reduce_fusion, profile_annotation=input_convert_reduce_fusion, launch dimensions=blocks: {524288, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+222: kAsyncStart     [prev=213 (8)   | next=227 (4)  ] stream=communication_stream[0], async_id=336106976
+    221: kAllGather [source | sink] (no description)
+223: kCublasLtMatmul [prev=220 (2)   | next=227 (3)  ] (no description)
+224: kAsyncDone      [source         | sink          ] async_id=336106976
+226: kAsyncStart     [prev=011 (104) | next=231 (4)  ] stream=communication_stream[0], async_id=538338576
+    225: kAllGather [source | sink] (no description)
+227: kCublasLtMatmul [prev=223 (3)   | next=232 (4)  ] (no description)
+228: kKernel         [prev=223 (4)   | next=233 (4)  ] kernel=input_reduce_fusion_59, profile_annotation=input_reduce_fusion.59, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+229: kAsyncDone      [source         | sink          ] async_id=538338576
+231: kAsyncStart     [prev=226 (4)   | next=236 (5)  ] stream=communication_stream[0], async_id=387495648
+    230: kAllGather [source | sink] (no description)
+232: kCublasLtMatmul [prev=227 (4)   | next=236 (4)  ] (no description)
+233: kKernel         [prev=228 (4)   | next=234 (1)  ] kernel=loop_multiply_fusion_12, profile_annotation=loop_multiply_fusion.12, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+234: kKernel         [prev=233 (1)   | next=236 (2)  ] kernel=input_convert_reduce_fusion_1, profile_annotation=input_convert_reduce_fusion.1, launch dimensions=blocks: {2048, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+235: kAsyncDone      [source         | sink          ] async_id=387495648
+236: kWhile          [prev=234 (2)   | next=419 (1)  ]   
+condition:
+    237: kKernel [source | sink] kernel=loop_compare_fusion_1, profile_annotation=loop_compare_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+  body:
+    238: kCopy           [source        | next=239 (1) ] (no description)
+    239: kKernel         [prev=238 (1)  | next=241 (2) ] kernel=input_add_reduce_fusion_2, profile_annotation=input_add_reduce_fusion.2, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    240: kKernel         [prev=238 (2)  | next=242 (2) ] kernel=loop_convert_fusion_13, profile_annotation=loop_convert_fusion.13, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    241: kKernel         [prev=239 (2)  | next=242 (1) ] kernel=loop_rsqrt_fusion_4, profile_annotation=loop_rsqrt_fusion.1, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    242: kKernel         [prev=241 (1)  | next=245 (3) ] kernel=loop_multiply_fusion, profile_annotation=loop_multiply_fusion, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    243: kKernel         [prev=238 (5)  | next=245 (2) ] kernel=loop_convert_fusion_11, profile_annotation=loop_convert_fusion.11, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    244: kPartitionId    [source        | next=246 (2) ] ComputationIdCmd
+    245: kKernel         [prev=243 (2)  | next=247 (2) ] kernel=gemm_fusion_dot_188, profile_annotation=gemm_fusion_dot.120, launch dimensions=blocks: {256, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    246: kKernel         [prev=244 (2)  | next=248 (2) ] kernel=loop_add_fusion_7, profile_annotation=loop_add_fusion.1, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    247: kKernel         [prev=245 (2)  | next=248 (1) ] kernel=fusion_329, profile_annotation=fusion.329, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    248: kAllGather      [prev=247 (1)  | next=249 (1) ] (no description)
+    249: kCopy           [prev=248 (1)  | next=250 (1) ] (no description)
+    250: kCustomKernel   [prev=249 (1)  | next=251 (1) ] sort_3_1 grid: [131072, 1, 1] threads: [16, 1, 1]  shared_memory: 0 bytes
+    251: kKernel         [prev=250 (1)  | next=252 (1) ] kernel=loop_dynamic_slice_fusion_9, profile_annotation=loop_dynamic_slice_fusion.1, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    252: kKernel         [prev=251 (1)  | next=254 (1) ] kernel=input_concatenate_fusion_4, profile_annotation=input_concatenate_fusion.4, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    254: kAsyncStart     [prev=252 (1)  | next=259 (5) ] stream=communication_stream[0], async_id=441707424
+        253: kAllGather [source | sink] (no description)
+    255: kKernel         [prev=248 (6)  | next=262 (6) ] kernel=loop_convert_fusion_6, profile_annotation=loop_convert_fusion.6, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    256: kKernel         [prev=248 (7)  | next=262 (5) ] kernel=loop_convert_fusion_6, profile_annotation=loop_convert_fusion.7, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    257: kKernel         [source        | next=259 (2) ] kernel=loop_broadcast_fusion_3, profile_annotation=loop_broadcast_fusion.1, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    258: kAsyncDone      [source        | sink         ] async_id=441707424
+    259: kKernel         [prev=257 (2)  | next=260 (1) ] kernel=input_scatter_fusion_4, profile_annotation=input_scatter_fusion.2, launch dimensions=blocks: {6144, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    260: kKernel         [prev=259 (1)  | next=262 (1) ] kernel=loop_select_fusion_1, profile_annotation=loop_select_fusion.1, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    262: kAsyncStart     [prev=260 (1)  | next=270 (8) ] stream=communication_stream[0], async_id=510083872
+        261: kAllGather [source | sink] (no description)
+    263: kKernel         [prev=251 (10) | next=264 (1) ] kernel=loop_compare_fusion_2, profile_annotation=loop_compare_fusion.2, launch dimensions=blocks: {12288, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    264: kKernel         [prev=263 (1)  | next=265 (1) ] kernel=loop_slice_fusion_5, profile_annotation=loop_slice_fusion.1, launch dimensions=blocks: {3072, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    265: kKernel         [prev=264 (1)  | next=267 (2) ] kernel=loop_slice_fusion_6, profile_annotation=loop_slice_fusion.2, launch dimensions=blocks: {192, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    266: kKernel         [source        | next=270 (4) ] kernel=loop_broadcast_fusion_2, profile_annotation=loop_broadcast_fusion, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    267: kKernel         [prev=265 (2)  | next=268 (1) ] kernel=loop_reduce_window_fusion_1, profile_annotation=loop_reduce_window_fusion, launch dimensions=blocks: {192, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    268: kKernel         [prev=267 (1)  | next=271 (3) ] kernel=loop_add_fusion_5, profile_annotation=loop_add_fusion, launch dimensions=blocks: {3072, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    269: kAsyncDone      [source        | sink         ] async_id=510083872
+    270: kKernel         [prev=266 (4)  | next=271 (1) ] kernel=input_scatter_fusion_3, profile_annotation=input_scatter_fusion.1, launch dimensions=blocks: {6144, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    271: kKernel         [prev=270 (1)  | next=272 (1) ] kernel=input_multiply_reduce_transpose_fusion, profile_annotation=input_multiply_reduce_transpose_fusion, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    272: kKernel         [prev=271 (1)  | next=274 (1) ] kernel=loop_slice_fusion, profile_annotation=loop_slice_fusion, launch dimensions=blocks: {786432, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    274: kAsyncStart     [prev=272 (1)  | next=283 (8) ] stream=communication_stream[0], async_id=628911664
+        273: kAllGather [source | sink] (no description)
+    275: kKernel         [prev=238 (34) | next=299 (21)] kernel=loop_convert_fusion_10, profile_annotation=loop_convert_fusion.10, launch dimensions=blocks: {1152, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    276: kKernel         [prev=270 (5)  | next=299 (20)] kernel=loop_convert_fusion_9, profile_annotation=loop_convert_fusion.9, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    277: kKernel         [prev=238 (36) | next=292 (13)] kernel=loop_convert_fusion, profile_annotation=loop_convert_fusion, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    278: kKernel         [prev=238 (37) | next=295 (15)] kernel=loop_convert_fusion_1, profile_annotation=loop_convert_fusion.1, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    279: kKernel         [prev=238 (38) | next=294 (13)] kernel=loop_convert_fusion, profile_annotation=loop_convert_fusion.2, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    280: kAsyncDone      [source        | sink         ] async_id=628911664
+    282: kAsyncStart     [prev=242 (36) | next=287 (4) ] stream=communication_stream[0], async_id=616770624
+        281: kAllGather [source | sink] (no description)
+    283: kKernel         [prev=274 (8)  | next=287 (3) ] kernel=loop_convert_dynamic_slice_fusion, profile_annotation=loop_convert_dynamic_slice_fusion, launch dimensions=blocks: {786432, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    284: kAsyncDone      [source        | sink         ] async_id=616770624
+    286: kAsyncStart     [source        | next=291 (5) ] stream=communication_stream[0], async_id=470038160
+        285: kAllGather [source | sink] (no description)
+    287: kCublasLtMatmul [prev=283 (3)  | next=289 (2) ] (no description)
+    288: kKernel         [prev=270 (15) | next=299 (10)] kernel=loop_convert_fusion_5, profile_annotation=loop_convert_fusion.5, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    289: kKernel         [prev=287 (2)  | next=292 (3) ] kernel=loop_transpose_fusion_6, profile_annotation=loop_transpose_fusion, launch dimensions=blocks: {393216, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    290: kAsyncDone      [source        | sink         ] async_id=470038160
+    291: kCublasLtMatmul [prev=287 (4)  | next=292 (1) ] (no description)
+    292: kCublasLtMatmul [prev=291 (1)  | next=294 (2) ] (no description)
+    293: kKernel         [prev=291 (2)  | next=295 (2) ] kernel=input_transpose_fusion, profile_annotation=input_transpose_fusion, launch dimensions=blocks: {196608, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+    294: kCublasLtMatmul [prev=292 (2)  | next=295 (1) ] (no description)
+    295: kCublasLtMatmul [prev=294 (1)  | next=297 (2) ] (no description)
+    296: kKernel         [prev=238 (53) | next=299 (2) ] kernel=loop_convert_fusion_8, profile_annotation=loop_convert_fusion.8, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    297: kKernel         [prev=295 (2)  | next=300 (2) ] kernel=loop_add_multiply_fusion_1, profile_annotation=loop_add_multiply_fusion.1, launch dimensions=blocks: {270336, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    299: kAsyncStart     [prev=296 (2)  | next=304 (4) ] stream=communication_stream[0], async_id=628798912
+        298: kAllGather [source | sink] (no description)
+    300: kCublasLtMatmul [prev=297 (2)  | next=303 (2) ] (no description)
+    301: kAsyncDone      [source        | sink         ] async_id=628798912
+    303: kAsyncStart     [prev=300 (2)  | next=335 (32)] stream=communication_stream[0], async_id=638255296
+        302: kAllGather [source | sink] (no description)
+    304: kKernel         [prev=299 (4)  | next=306 (2) ] kernel=input_not_reduce_fusion_1, profile_annotation=input_not_reduce_fusion, launch dimensions=blocks: {16384, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    305: kKernel         [prev=238 (60) | sink         ] kernel=loop_add_fusion_6, profile_annotation=loop_add_fusion.3, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+    306: kKernel         [prev=304 (2)  | next=309 (3) ] kernel=input_reduce_fusion_58, profile_annotation=input_reduce_fusion.1, launch dimensions=blocks: {4096, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    307: kKernel         [prev=304 (3)  | next=310 (3) ] kernel=input_reduce_fusion_138, profile_annotation=input_reduce_fusion.8, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    308: kKernel         [prev=238 (63) | next=316 (8) ] kernel=loop_convert_fusion_13, profile_annotation=loop_convert_fusion.12, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    309: kKernel         [prev=306 (3)  | next=320 (11)] kernel=input_concatenate_fusion_14, profile_annotation=input_concatenate_fusion.3, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+    310: kKernel         [prev=307 (3)  | next=312 (2) ] kernel=input_concatenate_fusion_13, profile_annotation=input_concatenate_fusion.2, launch dimensions=blocks: {1, 1, 1}, threads/block: {4, 1, 1}, cluster_dim=nullopt
+    311: kKernel         [prev=239 (65) | next=316 (5) ] kernel=loop_rsqrt_fusion_4, profile_annotation=loop_rsqrt_fusion, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    312: kKernel         [prev=310 (2)  | next=368 (53)] kernel=loop_add_fusion_8, profile_annotation=loop_add_fusion.2, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+    313: kKernel         [prev=238 (68) | next=349 (33)] kernel=loop_convert_fusion_4, profile_annotation=loop_convert_fusion.4, launch dimensions=blocks: {1536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    314: kCopy           [prev=306 (8)  | next=363 (46)] (no description)
+    315: kCopy           [source        | next=363 (45)] (no description)
+    316: kKernel         [prev=311 (5)  | next=357 (38)] kernel=loop_multiply_fusion_1, profile_annotation=loop_multiply_fusion.1, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    317: kCopy           [source        | next=363 (43)] (no description)
+    318: kCopy           [source        | next=363 (42)] (no description)
+    319: kCopy           [source        | next=340 (20)] (no description)
+    320: kCopy           [prev=309 (11) | next=363 (40)] (no description)
+    321: kCublasLtMatmul [prev=300 (20) | next=322 (1) ] (no description)
+    322: kCublasLtMatmul [prev=321 (1)  | next=325 (3) ] (no description)
+    323: kCublasLtMatmul [prev=300 (22) | next=325 (2) ] (no description)
+    324: kKernel         [prev=299 (24) | next=327 (3) ] kernel=loop_transpose_fusion_1, profile_annotation=loop_transpose_fusion.1, launch dimensions=blocks: {576, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    325: kKernel         [prev=323 (2)  | next=327 (2) ] kernel=loop_add_multiply_fusion, profile_annotation=loop_add_multiply_fusion, launch dimensions=blocks: {90112, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    326: kKernel         [prev=299 (26) | next=329 (3) ] kernel=loop_dynamic_slice_fusion_10, profile_annotation=loop_dynamic_slice_fusion.8, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    327: kCublasLtMatmul [prev=325 (2)  | next=328 (1) ] (no description)
+    328: kCublasLtMatmul [prev=327 (1)  | next=330 (2) ] (no description)
+    329: kCublasLtMatmul [prev=326 (3)  | next=330 (1) ] (no description)
+    330: kCublasLtMatmul [prev=329 (1)  | next=331 (1) ] (no description)
+    331: kCublasLtMatmul [prev=330 (1)  | next=333 (2) ] (no description)
+    332: kKernel         [prev=271 (56) | next=333 (1) ] kernel=input_reduce_fusion_7, profile_annotation=input_reduce_fusion.7, launch dimensions=blocks: {128, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    333: kKernel         [prev=332 (1)  | next=337 (3) ] kernel=loop_transpose_fusion_2, profile_annotation=loop_transpose_fusion.2, launch dimensions=blocks: {98304, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    334: kAsyncDone      [source        | sink         ] async_id=638255296
+    335: kKernel         [prev=303 (32) | next=338 (2) ] kernel=wrapped_transpose_14, profile_annotation=wrapped_transpose.14, launch dimensions=blocks: {1572864, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+    337: kAsyncStart     [prev=333 (3)  | next=346 (8) ] stream=communication_stream[0], async_id=313424432
+        336: kAllToAll [source | sink] (no description)
+    338: kCublasLtMatmul [prev=335 (2)  | next=339 (1) ] (no description)
+    339: kCublasLtMatmul [prev=338 (1)  | next=340 (1) ] (no description)
+    340: kKernel         [prev=339 (1)  | next=342 (2) ] kernel=fusion_334, profile_annotation=fusion.334, launch dimensions=blocks: {256, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    341: kKernel         [prev=339 (2)  | next=342 (1) ] kernel=input_reduce_fusion, profile_annotation=input_reduce_fusion, launch dimensions=blocks: {131072, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    342: kKernel         [prev=341 (1)  | next=345 (2) ] kernel=loop_select_fusion, profile_annotation=loop_select_fusion, launch dimensions=blocks: {1536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    343: kAsyncDone      [source        | sink         ] async_id=313424432
+    345: kAsyncStart     [prev=342 (2)  | next=350 (4) ] stream=communication_stream[0], async_id=391646544
+        344: kReduceScatter [source | sink] (no description)
+    346: kKernel         [prev=338 (7)  | next=353 (6) ] kernel=wrapped_transpose_15, profile_annotation=wrapped_transpose.15, launch dimensions=blocks: {393216, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    347: kAsyncDone      [source        | sink         ] async_id=391646544
+    349: kAsyncStart     [prev=339 (8)  | next=377 (28)] stream=communication_stream[0], async_id=357009872
+        348: kAllGather [source | sink] (no description)
+    350: kKernel         [prev=345 (4)  | next=352 (2) ] kernel=input_scatter_fusion, profile_annotation=input_scatter_fusion, launch dimensions=blocks: {768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    351: kCublasLtMatmul [prev=345 (5)  | next=353 (2) ] (no description)
+    352: kKernel         [prev=350 (2)  | next=354 (2) ] kernel=fusion_356, profile_annotation=fusion.356, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    353: kCublasLtMatmul [prev=351 (2)  | next=356 (3) ] (no description)
+    354: kCublasLtMatmul [prev=352 (2)  | next=356 (2) ] (no description)
+    355: kCopy           [prev=340 (13) | next=363 (8) ] (no description)
+    356: kKernel         [prev=354 (2)  | next=357 (1) ] kernel=input_add_reduce_fusion_1, profile_annotation=input_add_reduce_fusion.1, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    357: kCublasLtMatmul [prev=356 (1)  | next=362 (5) ] (no description)
+    358: kKernel         [prev=353 (5)  | next=362 (4) ] kernel=input_transpose_fusion_1, profile_annotation=input_transpose_fusion.1, launch dimensions=blocks: {196608, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+    359: kKernel         [prev=356 (3)  | next=360 (1) ] kernel=loop_multiply_fusion_2, profile_annotation=loop_multiply_fusion.2, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    360: kKernel         [prev=359 (1)  | next=361 (1) ] kernel=input_add_reduce_fusion, profile_annotation=input_add_reduce_fusion, launch dimensions=blocks: {2048, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+    361: kCublasLtMatmul [prev=360 (1)  | next=363 (2) ] (no description)
+    362: kCublasLtMatmul [prev=360 (2)  | next=370 (8) ] (no description)
+    363: kCustomCall     [prev=361 (2)  | next=364 (1) ] (no description)
+    364: kCublasLtMatmul [prev=363 (1)  | next=374 (10)] (no description)
+    365: kKernel         [prev=358 (7)  | next=366 (1) ] kernel=input_concatenate_fusion_5, profile_annotation=input_concatenate_fusion.5, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    366: kKernel         [prev=365 (1)  | next=367 (1) ] kernel=gemm_fusion_dot_133, profile_annotation=gemm_fusion_dot.133, launch dimensions=blocks: {256, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    367: kKernel         [prev=366 (1)  | next=369 (2) ] kernel=input_reduce_fusion_3, profile_annotation=input_reduce_fusion.3, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    368: kKernel         [prev=339 (27) | next=370 (2) ] kernel=loop_gather_multiply_fusion, profile_annotation=loop_gather_multiply_fusion, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    369: kKernel         [prev=367 (2)  | next=372 (3) ] kernel=loop_multiply_rsqrt_fusion, profile_annotation=loop_multiply_rsqrt_fusion, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    370: kKernel         [prev=368 (2)  | next=373 (3) ] kernel=loop_convert_fusion_3, profile_annotation=loop_convert_fusion.3, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    371: kKernel         [prev=368 (3)  | next=372 (1) ] kernel=loop_transpose_fusion_4, profile_annotation=loop_transpose_fusion.4, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    372: kKernel         [prev=371 (1)  | next=374 (2) ] kernel=input_concatenate_fusion, profile_annotation=input_concatenate_fusion, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    373: kKernel         [prev=370 (3)  | next=374 (1) ] kernel=loop_transpose_fusion_3, profile_annotation=loop_transpose_fusion.3, launch dimensions=blocks: {32768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    374: kCublasLtMatmul [prev=373 (1)  | next=377 (3) ] (no description)
+    375: kKernel         [prev=373 (2)  | next=377 (2) ] kernel=input_concatenate_fusion_1, profile_annotation=input_concatenate_fusion.1, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    376: kAsyncDone      [source        | sink         ] async_id=357009872
+    377: kCublasLtMatmul [prev=375 (2)  | next=378 (1) ] (no description)
+    378: kCublasLtMatmul [prev=377 (1)  | next=380 (2) ] (no description)
+    379: kKernel         [prev=377 (2)  | next=381 (2) ] kernel=input_reduce_fusion_2, profile_annotation=input_reduce_fusion.2, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    380: kKernel         [prev=378 (2)  | next=386 (6) ] kernel=input_multiply_reduce_fusion, profile_annotation=input_multiply_reduce_fusion, launch dimensions=blocks: {512, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+    381: kKernel         [prev=379 (2)  | next=382 (1) ] kernel=loop_multiply_fusion_12, profile_annotation=loop_multiply_fusion.3, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    382: kKernel         [prev=381 (1)  | next=387 (5) ] kernel=input_add_reduce_fusion_3, profile_annotation=input_add_reduce_fusion.3, launch dimensions=blocks: {2048, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+    383: kKernel         [prev=373 (10) | next=384 (1) ] kernel=gemm_fusion_dot_213, profile_annotation=gemm_fusion_dot.213, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    384: kKernel         [prev=383 (1)  | next=388 (4) ] kernel=loop_reduce_fusion_1, profile_annotation=loop_reduce_fusion.1, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    385: kKernel         [prev=360 (25) | next=388 (3) ] kernel=input_reduce_fusion_5, profile_annotation=input_reduce_fusion.5, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    386: kKernel         [prev=380 (6)  | next=388 (2) ] kernel=input_reduce_fusion_6, profile_annotation=input_reduce_fusion.6, launch dimensions=blocks: {32, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    387: kKernel         [prev=382 (5)  | next=388 (1) ] kernel=input_reduce_fusion_5, profile_annotation=input_reduce_fusion.4, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    388: kKernel         [prev=387 (1)  | next=390 (1) ] kernel=wrapped_concatenate, profile_annotation=wrapped_concatenate, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    390: kAsyncStart     [prev=388 (1)  | next=405 (14)] stream=communication_stream[0], async_id=342411984
+        389: kAllReduce [source | sink] (no description)
+    391: kCublasLtMatmul [prev=384 (6)  | next=392 (1) ] (no description)
+    392: kCublasLtMatmul [prev=391 (1)  | next=397 (4) ] (no description)
+    393: kKernel         [prev=391 (2)  | next=394 (1) ] kernel=loop_reduce_fusion, profile_annotation=loop_reduce_fusion, launch dimensions=blocks: {2304, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    394: kKernel         [prev=393 (1)  | next=397 (2) ] kernel=gemm_fusion_dot_147, profile_annotation=gemm_fusion_dot.147, launch dimensions=blocks: {128, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    395: kAsyncDone      [source        | sink         ] async_id=342411984
+    397: kAsyncStart     [prev=394 (2)  | next=414 (17)] stream=communication_stream[0], async_id=323148816
+        396: kReduceScatter [source | sink] (no description)
+    398: kKernel         [prev=362 (34) | next=399 (1) ] kernel=loop_dynamic_update_slice_fusion_3, profile_annotation=loop_dynamic_update_slice_fusion.3, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    399: kKernel         [prev=398 (1)  | next=401 (2) ] kernel=gemm_fusion_dot_140, profile_annotation=gemm_fusion_dot.140, launch dimensions=blocks: {704, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+    400: kKernel         [prev=364 (34) | sink         ] kernel=loop_dynamic_update_slice_fusion_3, profile_annotation=loop_dynamic_update_slice_fusion.2, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    401: kKernel         [prev=399 (2)  | sink         ] kernel=loop_dynamic_update_slice_fusion_4, profile_annotation=loop_dynamic_update_slice_fusion.4, launch dimensions=blocks: {45056, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    402: kKernel         [prev=345 (54) | sink         ] kernel=loop_dynamic_update_slice_fusion_6, profile_annotation=loop_dynamic_update_slice_fusion.6, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    403: kKernel         [prev=345 (55) | sink         ] kernel=loop_dynamic_update_slice_fusion_6, profile_annotation=loop_dynamic_update_slice_fusion.7, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    404: kKernel         [prev=345 (56) | sink         ] kernel=loop_dynamic_update_slice_fusion_1, profile_annotation=loop_dynamic_update_slice_fusion.1, launch dimensions=blocks: {1408, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    405: kKernel         [prev=390 (14) | next=411 (6) ] kernel=wrapped_slice_2, profile_annotation=wrapped_slice.2, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    406: kKernel         [prev=390 (15) | next=407 (1) ] kernel=wrapped_slice_1, profile_annotation=wrapped_slice.1, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    407: kKernel         [prev=406 (1)  | next=409 (2) ] kernel=loop_dynamic_update_slice_fusion_11, profile_annotation=loop_dynamic_update_slice_fusion.11, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    408: kKernel         [prev=390 (17) | next=412 (4) ] kernel=wrapped_slice, profile_annotation=wrapped_slice, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    409: kKernel         [prev=407 (2)  | next=410 (1) ] kernel=wrapped_slice_3, profile_annotation=wrapped_slice.3, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    410: kKernel         [prev=409 (1)  | sink         ] kernel=loop_dynamic_update_slice_fusion_13, profile_annotation=loop_dynamic_update_slice_fusion.13, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    411: kKernel         [prev=405 (6)  | sink         ] kernel=loop_dynamic_update_slice_fusion_11, profile_annotation=loop_dynamic_update_slice_fusion.12, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    412: kKernel         [prev=408 (4)  | sink         ] kernel=loop_dynamic_update_slice_fusion_10, profile_annotation=loop_dynamic_update_slice_fusion.10, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    413: kAsyncDone      [source        | sink         ] async_id=323148816
+    414: kKernel         [prev=397 (17) | sink         ] kernel=loop_dynamic_update_slice_fusion, profile_annotation=loop_dynamic_update_slice_fusion, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    415: kKernel         [prev=397 (18) | sink         ] kernel=loop_dynamic_update_slice_fusion_5, profile_annotation=loop_dynamic_update_slice_fusion.5, launch dimensions=blocks: {1536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    416: kKernel         [prev=397 (19) | sink         ] kernel=loop_dynamic_update_slice_fusion_8, profile_annotation=loop_dynamic_update_slice_fusion.8, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+    417: kKernel         [prev=397 (20) | sink         ] kernel=loop_dynamic_update_slice_fusion_9, profile_annotation=loop_dynamic_update_slice_fusion.9, launch dimensions=blocks: {1152, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+419: kAsyncStart     [prev=236 (1)   | next=433 (14) ] stream=communication_stream[0], async_id=331529632
+    418: kAllGather [source | sink] (no description)
+420: kCublasLtMatmul [prev=236 (2)   | next=422 (2)  ] (no description)
+421: kCopy           [prev=236 (3)   | next=424 (3)  ] (no description)
+422: kKernel         [prev=420 (2)   | next=425 (3)  ] kernel=loop_add_multiply_fusion_2, profile_annotation=loop_add_multiply_fusion.2, launch dimensions=blocks: {350208, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+423: kKernel         [source         | sink          ] kernel=loop_add_fusion_9, profile_annotation=loop_add_fusion.9, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+424: kKernel         [prev=421 (3)   | next=429 (5)  ] kernel=loop_select_fusion_10, profile_annotation=loop_select_fusion.10, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+425: kCublasLtMatmul [prev=422 (3)   | next=426 (1)  ] (no description)
+426: kCublasLtMatmul [prev=425 (1)   | next=428 (2)  ] (no description)
+427: kKernel         [prev=421 (6)   | next=429 (2)  ] kernel=loop_multiply_fusion_15, profile_annotation=loop_multiply_fusion.15, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+428: kKernel         [prev=426 (2)   | next=430 (2)  ] kernel=input_reduce_fusion_60, profile_annotation=input_reduce_fusion.60, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+429: kKernel         [prev=427 (2)   | next=531 (97) ] kernel=loop_select_subtract_fusion, profile_annotation=loop_select_subtract_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+430: kKernel         [prev=428 (2)   | next=431 (1)  ] kernel=loop_multiply_fusion_12, profile_annotation=loop_multiply_fusion.13, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+431: kKernel         [prev=430 (1)   | next=433 (2)  ] kernel=input_add_reduce_fusion_30, profile_annotation=input_add_reduce_fusion.30, launch dimensions=blocks: {2048, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+432: kAsyncDone      [source         | sink          ] async_id=331529632
+433: kCublasLtMatmul [prev=431 (2)   | next=434 (1)  ] (no description)
+434: kCublasLtMatmul [prev=433 (1)   | next=438 (4)  ] (no description)
+435: kCustomCall     [prev=433 (2)   | next=436 (1)  ] (no description)
+436: kCublasLtMatmul [prev=435 (1)   | next=438 (2)  ] (no description)
+437: kKernel         [prev=422 (15)  | next=438 (1)  ] kernel=loop_multiply_fusion_10, profile_annotation=loop_multiply_fusion.10, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+438: kKernel         [prev=437 (1)   | next=439 (1)  ] kernel=loop_transpose_fusion_8, profile_annotation=loop_transpose_fusion.8, launch dimensions=blocks: {32768, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+439: kKernel         [prev=438 (1)   | next=441 (2)  ] kernel=input_concatenate_fusion_1, profile_annotation=input_concatenate_fusion.12, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+440: kCublasLtMatmul [prev=434 (6)   | next=441 (1)  ] (no description)
+441: kCublasLtMatmul [prev=440 (1)   | next=443 (2)  ] (no description)
+442: kKernel         [prev=440 (2)   | next=444 (2)  ] kernel=input_concatenate_fusion_5, profile_annotation=input_concatenate_fusion.17, launch dimensions=blocks: {65536, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+443: kCublasLtMatmul [prev=441 (2)   | next=445 (2)  ] (no description)
+444: kKernel         [prev=442 (2)   | next=445 (1)  ] kernel=gemm_fusion_dot_133, profile_annotation=gemm_fusion_dot.172, launch dimensions=blocks: {256, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+445: kKernel         [prev=444 (1)   | next=447 (2)  ] kernel=input_reduce_fusion_64, profile_annotation=input_reduce_fusion.64, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+446: kKernel         [prev=422 (24)  | next=448 (2)  ] kernel=loop_multiply_fusion_7, profile_annotation=loop_multiply_fusion.7, launch dimensions=blocks: {1024, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+447: kKernel         [prev=445 (2)   | next=449 (2)  ] kernel=loop_multiply_rsqrt_fusion, profile_annotation=loop_multiply_rsqrt_fusion.1, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+448: kKernel         [prev=446 (2)   | next=449 (1)  ] kernel=loop_transpose_fusion_4, profile_annotation=loop_transpose_fusion.9, launch dimensions=blocks: {2048, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+449: kKernel         [prev=448 (1)   | next=451 (2)  ] kernel=input_concatenate_fusion_11, profile_annotation=input_concatenate_fusion.11, launch dimensions=blocks: {16384, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+450: kKernel         [prev=447 (3)   | next=451 (1)  ] kernel=input_multiply_reduce_fusion_1, profile_annotation=input_multiply_reduce_fusion.1, launch dimensions=blocks: {512, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+451: kCublasLtMatmul [prev=450 (1)   | next=452 (1)  ] (no description)
+452: kCublasLtMatmul [prev=451 (1)   | next=453 (1)  ] (no description)
+453: kCublasLtMatmul [prev=452 (1)   | next=454 (1)  ] (no description)
+454: kCublasLtMatmul [prev=453 (1)   | next=459 (4)  ] (no description)
+455: kKernel         [prev=453 (2)   | next=461 (5)  ] kernel=input_reduce_fusion_60, profile_annotation=input_reduce_fusion.61, launch dimensions=blocks: {8192, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+456: kKernel         [prev=453 (3)   | next=457 (1)  ] kernel=loop_reduce_fusion, profile_annotation=loop_reduce_fusion.2, launch dimensions=blocks: {2304, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+457: kKernel         [prev=456 (1)   | next=459 (1)  ] kernel=gemm_fusion_dot_147, profile_annotation=gemm_fusion_dot.178, launch dimensions=blocks: {128, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+459: kAsyncStart     [prev=457 (1)   | next=501 (40) ] stream=communication_stream[0], async_id=340446208
+    458: kReduceScatter [source | sink] (no description)
+460: kCublasLtMatmul [prev=457 (2)   | next=465 (4)  ] (no description)
+461: kKernel         [prev=455 (5)   | next=462 (1)  ] kernel=loop_multiply_fusion_12, profile_annotation=loop_multiply_fusion.14, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+462: kKernel         [prev=461 (1)   | next=466 (3)  ] kernel=input_add_reduce_fusion_30, profile_annotation=input_add_reduce_fusion.31, launch dimensions=blocks: {2048, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+463: kAsyncDone      [source         | sink          ] async_id=340446208
+465: kAsyncStart     [prev=460 (4)   | next=511 (44) ] stream=communication_stream[0], async_id=419825664
+    464: kReduceScatter [source | sink] (no description)
+466: kCublasLtMatmul [prev=462 (3)   | next=470 (3)  ] (no description)
+467: kKernel         [prev=236 (47)  | next=477 (9)  ] kernel=input_reduce_fusion_30, profile_annotation=input_reduce_fusion.30, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+468: kAsyncDone      [source         | sink          ] async_id=419825664
+470: kAsyncStart     [prev=466 (3)   | next=512 (41) ] stream=communication_stream[0], async_id=419822256
+    469: kReduceScatter [source | sink] (no description)
+471: kKernel         [prev=236 (50)  | next=478 (7)  ] kernel=input_reduce_fusion_30, profile_annotation=input_reduce_fusion.29, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+472: kKernel         [prev=462 (8)   | next=500 (28) ] kernel=input_reduce_fusion_5, profile_annotation=input_reduce_fusion.69, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+473: kKernel         [prev=462 (9)   | next=500 (27) ] kernel=input_reduce_fusion_5, profile_annotation=input_reduce_fusion.68, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+474: kKernel         [prev=462 (10)  | next=475 (1)  ] kernel=input_reduce_fusion_6, profile_annotation=input_reduce_fusion.70, launch dimensions=blocks: {32, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+475: kKernel         [prev=474 (1)   | next=479 (4)  ] kernel=input_reduce_fusion_28, profile_annotation=input_reduce_fusion.28, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+476: kKernel         [prev=474 (2)   | next=500 (24) ] kernel=input_reduce_fusion_5, profile_annotation=input_reduce_fusion.67, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+477: kKernel         [prev=474 (3)   | next=490 (13) ] kernel=input_reduce_fusion_48, profile_annotation=input_reduce_fusion.48, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+478: kKernel         [prev=474 (4)   | next=491 (13) ] kernel=input_reduce_fusion_48, profile_annotation=input_reduce_fusion.47, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+479: kKernel         [prev=475 (4)   | next=492 (13) ] kernel=input_reduce_fusion_48, profile_annotation=input_reduce_fusion.46, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+480: kKernel         [prev=474 (6)   | next=493 (13) ] kernel=input_reduce_fusion_20, profile_annotation=input_reduce_fusion.20, launch dimensions=blocks: {1024, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+481: kKernel         [prev=462 (17)  | next=494 (13) ] kernel=input_reduce_fusion_19, profile_annotation=input_reduce_fusion.19, launch dimensions=blocks: {2048, 1, 1}, threads/block: {224, 1, 1}, cluster_dim=nullopt
+482: kKernel         [prev=462 (18)  | next=483 (1)  ] kernel=input_transpose_fusion_9, profile_annotation=input_transpose_fusion.9, launch dimensions=blocks: {13312, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+483: kKernel         [prev=482 (1)   | next=484 (1)  ] kernel=input_reduce_fusion_22, profile_annotation=input_reduce_fusion.22, launch dimensions=blocks: {2048, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+484: kKernel         [prev=483 (1)   | next=485 (1)  ] kernel=input_transpose_fusion_4, profile_annotation=input_transpose_fusion.4, launch dimensions=blocks: {18304, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+485: kKernel         [prev=484 (1)   | next=499 (14) ] kernel=input_reduce_fusion_25, profile_annotation=input_reduce_fusion.25, launch dimensions=blocks: {4096, 1, 1}, threads/block: {288, 1, 1}, cluster_dim=nullopt
+486: kKernel         [prev=462 (22)  | next=495 (9)  ] kernel=input_reduce_fusion_27, profile_annotation=input_reduce_fusion.27, launch dimensions=blocks: {4096, 1, 1}, threads/block: {288, 1, 1}, cluster_dim=nullopt
+487: kKernel         [prev=462 (23)  | next=496 (9)  ] kernel=input_reduce_fusion_27, profile_annotation=input_reduce_fusion.26, launch dimensions=blocks: {4096, 1, 1}, threads/block: {288, 1, 1}, cluster_dim=nullopt
+488: kKernel         [prev=236 (67)  | next=497 (9)  ] kernel=input_reduce_fusion_21, profile_annotation=input_reduce_fusion.21, launch dimensions=blocks: {4096, 1, 1}, threads/block: {320, 1, 1}, cluster_dim=nullopt
+489: kKernel         [prev=461 (26)  | next=535 (44) ] kernel=input_reduce_fusion_65, profile_annotation=input_reduce_fusion.65, launch dimensions=blocks: {2048, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+490: kKernel         [prev=477 (13)  | next=505 (15) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.81, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+491: kKernel         [prev=478 (13)  | next=505 (14) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.82, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+492: kKernel         [prev=479 (13)  | next=505 (13) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.83, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+493: kKernel         [prev=480 (13)  | next=506 (13) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.91, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+494: kKernel         [prev=481 (13)  | next=495 (1)  ] kernel=input_reduce_fusion_92, profile_annotation=input_reduce_fusion.92, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+495: kKernel         [prev=494 (1)   | next=524 (28) ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.84, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+496: kKernel         [prev=494 (2)   | next=524 (27) ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.85, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+497: kKernel         [prev=488 (9)   | next=511 (13) ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.90, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+498: kKernel         [prev=483 (15)  | next=524 (25) ] kernel=input_reduce_fusion_92, profile_annotation=input_reduce_fusion.89, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+499: kKernel         [prev=494 (5)   | next=512 (12) ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.86, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+500: kKernel         [prev=476 (24)  | next=507 (7)  ] kernel=wrapped_concatenate_2, profile_annotation=wrapped_concatenate.2, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+501: kKernel         [prev=474 (27)  | next=514 (12) ] kernel=input_reduce_fusion_34, profile_annotation=input_reduce_fusion.34, launch dimensions=blocks: {64, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+502: kKernel         [prev=474 (28)  | next=516 (13) ] kernel=input_reduce_fusion_33, profile_annotation=input_reduce_fusion.33, launch dimensions=blocks: {64, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+503: kKernel         [prev=474 (29)  | next=517 (13) ] kernel=input_reduce_fusion_36, profile_annotation=input_reduce_fusion.36, launch dimensions=blocks: {128, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+504: kKernel         [prev=474 (30)  | next=515 (10) ] kernel=input_reduce_fusion_35, profile_annotation=input_reduce_fusion.35, launch dimensions=blocks: {256, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+505: kKernel         [prev=492 (13)  | next=518 (12) ] kernel=input_reduce_fusion_37, profile_annotation=input_reduce_fusion.37, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+506: kKernel         [prev=493 (13)  | next=519 (12) ] kernel=input_reduce_fusion_38, profile_annotation=input_reduce_fusion.38, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+507: kKernel         [prev=500 (7)   | next=520 (12) ] kernel=input_reduce_fusion_38, profile_annotation=input_reduce_fusion.39, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+508: kAsyncDone      [source         | sink          ] async_id=419822256
+510: kAsyncStart     [prev=500 (9)   | next=537 (26) ] stream=communication_stream[0], async_id=371614336
+    509: kAllReduce [source | sink] (no description)
+511: kKernel         [prev=497 (13)  | next=521 (10) ] kernel=input_reduce_fusion_32, profile_annotation=input_reduce_fusion.32, launch dimensions=blocks: {4096, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+512: kKernel         [prev=499 (12)  | next=522 (10) ] kernel=input_reduce_fusion_18, profile_annotation=input_reduce_fusion.18, launch dimensions=blocks: {4096, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+513: kKernel         [prev=479 (33)  | next=529 (15) ] kernel=wrapped_transpose_17, profile_annotation=wrapped_transpose.17, launch dimensions=blocks: {64, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+514: kKernel         [prev=501 (12)  | next=515 (1)  ] kernel=input_reduce_fusion_77, profile_annotation=input_reduce_fusion.77, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+515: kKernel         [prev=514 (1)   | next=524 (9)  ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.76, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+516: kKernel         [prev=514 (2)   | next=524 (8)  ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.78, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+517: kKernel         [prev=514 (3)   | next=524 (7)  ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.75, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+518: kKernel         [prev=514 (4)   | next=519 (1)  ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.74, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+519: kKernel         [prev=518 (1)   | next=520 (1)  ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.73, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+520: kKernel         [prev=519 (1)   | next=521 (1)  ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.72, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+521: kKernel         [prev=520 (1)   | next=524 (3)  ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.79, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+522: kKernel         [prev=512 (10)  | next=524 (2)  ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.93, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+523: kKernel         [prev=466 (55)  | next=530 (6)  ] kernel=wrapped_transpose_17, profile_annotation=wrapped_transpose.16, launch dimensions=blocks: {64, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+524: kKernel         [prev=522 (2)   | next=527 (2)  ] kernel=wrapped_concatenate_1, profile_annotation=wrapped_concatenate.1, launch dimensions=blocks: {1, 1, 1}, threads/block: {19, 1, 1}, cluster_dim=nullopt
+525: kAsyncDone      [source         | sink          ] async_id=371614336
+527: kAsyncStart     [prev=524 (2)   | next=542 (15) ] stream=communication_stream[0], async_id=635863872
+    526: kAllReduce [source | sink] (no description)
+528: kKernel         [prev=522 (5)   | next=534 (6)  ] kernel=input_reduce_fusion_31, profile_annotation=input_reduce_fusion.31, launch dimensions=blocks: {1024, 1, 1}, threads/block: {224, 1, 1}, cluster_dim=nullopt
+529: kKernel         [prev=522 (6)   | next=532 (3)  ] kernel=input_reduce_fusion_24, profile_annotation=input_reduce_fusion.24, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+530: kKernel         [prev=523 (6)   | next=533 (3)  ] kernel=input_reduce_fusion_24, profile_annotation=input_reduce_fusion.23, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+531: kKernel         [prev=429 (97)  | next=579 (48) ] kernel=loop_subtract_fusion, profile_annotation=loop_subtract_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+532: kKernel         [prev=529 (3)   | next=566 (34) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.87, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+533: kKernel         [prev=530 (3)   | next=566 (33) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.88, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+534: kKernel         [prev=528 (6)   | next=566 (32) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.80, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+535: kKernel         [prev=489 (44)  | next=567 (32) ] kernel=loop_select_fusion_9, profile_annotation=loop_select_fusion.9, launch dimensions=blocks: {128, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+536: kKernel         [prev=520 (15)  | next=665 (129)] kernel=input_reduce_fusion_51, profile_annotation=input_reduce_fusion.51, launch dimensions=blocks: {1, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+537: kKernel         [prev=520 (16)  | next=552 (15) ] kernel=wrapped_slice_20, profile_annotation=wrapped_slice.20, launch dimensions=blocks: {4, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+538: kKernel         [prev=521 (16)  | next=552 (14) ] kernel=wrapped_slice_25, profile_annotation=wrapped_slice.25, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+539: kKernel         [prev=521 (17)  | next=552 (13) ] kernel=wrapped_slice_22, profile_annotation=wrapped_slice.22, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+540: kKernel         [prev=521 (18)  | next=552 (12) ] kernel=wrapped_slice_21, profile_annotation=wrapped_slice.21, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+541: kAsyncDone      [source         | sink          ] async_id=635863872
+542: kKernel         [prev=527 (15)  | next=566 (24) ] kernel=wrapped_slice_26, profile_annotation=wrapped_slice.26, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+543: kKernel         [prev=527 (16)  | next=566 (23) ] kernel=wrapped_slice_24, profile_annotation=wrapped_slice.24, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+544: kKernel         [prev=527 (17)  | next=566 (22) ] kernel=wrapped_slice_23, profile_annotation=wrapped_slice.23, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+545: kKernel         [prev=527 (18)  | next=566 (21) ] kernel=wrapped_slice_19, profile_annotation=wrapped_slice.19, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+546: kKernel         [prev=527 (19)  | next=566 (20) ] kernel=wrapped_slice_18, profile_annotation=wrapped_slice.18, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+547: kKernel         [prev=527 (20)  | next=566 (19) ] kernel=wrapped_slice_17, profile_annotation=wrapped_slice.17, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+548: kKernel         [prev=527 (21)  | next=566 (18) ] kernel=wrapped_slice_16, profile_annotation=wrapped_slice.16, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+549: kKernel         [prev=527 (22)  | next=566 (17) ] kernel=wrapped_slice_15, profile_annotation=wrapped_slice.15, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+550: kKernel         [prev=527 (23)  | next=566 (16) ] kernel=wrapped_slice_14, profile_annotation=wrapped_slice.14, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+551: kKernel         [prev=527 (24)  | next=566 (15) ] kernel=wrapped_slice_13, profile_annotation=wrapped_slice.13, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+552: kKernel         [prev=540 (12)  | next=566 (14) ] kernel=wrapped_slice_12, profile_annotation=wrapped_slice.12, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+553: kKernel         [prev=540 (13)  | next=566 (13) ] kernel=wrapped_slice_11, profile_annotation=wrapped_slice.11, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+554: kKernel         [prev=540 (14)  | next=566 (12) ] kernel=wrapped_slice_10, profile_annotation=wrapped_slice.10, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+555: kKernel         [prev=540 (15)  | next=566 (11) ] kernel=wrapped_slice_9, profile_annotation=wrapped_slice.9, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+556: kKernel         [prev=540 (16)  | next=566 (10) ] kernel=wrapped_slice_8, profile_annotation=wrapped_slice.8, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+557: kKernel         [prev=540 (17)  | next=566 (9)  ] kernel=wrapped_slice_7, profile_annotation=wrapped_slice.7, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+558: kKernel         [prev=540 (18)  | next=566 (8)  ] kernel=wrapped_slice_6, profile_annotation=wrapped_slice.6, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+559: kKernel         [prev=540 (19)  | next=566 (7)  ] kernel=wrapped_slice_5, profile_annotation=wrapped_slice.5, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+560: kKernel         [prev=540 (20)  | next=566 (6)  ] kernel=wrapped_slice_4, profile_annotation=wrapped_slice.4, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+561: kKernel         [prev=540 (21)  | next=566 (5)  ] kernel=input_reduce_fusion_54, profile_annotation=input_reduce_fusion.54, launch dimensions=blocks: {1, 1, 1}, threads/block: {832, 1, 1}, cluster_dim=nullopt
+562: kKernel         [prev=540 (22)  | next=566 (4)  ] kernel=input_reduce_fusion_66, profile_annotation=input_reduce_fusion.66, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+563: kKernel         [prev=540 (23)  | next=566 (3)  ] kernel=input_reduce_fusion_57, profile_annotation=input_reduce_fusion.57, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+564: kKernel         [prev=540 (24)  | next=566 (2)  ] kernel=input_reduce_fusion_55, profile_annotation=input_reduce_fusion.55, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+565: kKernel         [prev=540 (25)  | next=566 (1)  ] kernel=input_reduce_fusion_57, profile_annotation=input_reduce_fusion.56, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+566: kKernel         [prev=565 (1)   | next=567 (1)  ] kernel=loop_compare_sqrt_fusion, profile_annotation=loop_compare_sqrt_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+567: kKernel         [prev=566 (1)   | next=665 (98) ] kernel=input_reduce_fusion_51, profile_annotation=input_reduce_fusion.53, launch dimensions=blocks: {1, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+568: kKernel         [prev=566 (2)   | next=651 (83) ] kernel=loop_select_fusion_5, profile_annotation=loop_select_fusion.5, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+569: kKernel         [prev=566 (3)   | next=645 (76) ] kernel=loop_select_fusion_6, profile_annotation=loop_select_fusion.6, launch dimensions=blocks: {39936, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+570: kKernel         [prev=566 (4)   | next=639 (69) ] kernel=loop_select_fusion_3, profile_annotation=loop_select_fusion.3, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+571: kKernel         [prev=566 (5)   | next=613 (42) ] kernel=loop_select_fusion_5, profile_annotation=loop_select_fusion.4, launch dimensions=blocks: {1171456, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+572: kKernel         [prev=566 (6)   | next=578 (6)  ] kernel=input_transpose_fusion_5, profile_annotation=input_transpose_fusion.5, launch dimensions=blocks: {18304, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+573: kKernel         [prev=566 (7)   | next=575 (2)  ] kernel=input_transpose_fusion_13, profile_annotation=input_transpose_fusion.13, launch dimensions=blocks: {2736, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+574: kKernel         [prev=566 (8)   | next=577 (3)  ] kernel=input_transpose_fusion_10, profile_annotation=input_transpose_fusion.10, launch dimensions=blocks: {13312, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+575: kKernel         [prev=573 (2)   | sink          ] kernel=wrapped_transpose_24, profile_annotation=wrapped_transpose.24, launch dimensions=blocks: {2736, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+576: kKernel         [prev=573 (3)   | sink          ] kernel=wrapped_transpose_24, profile_annotation=wrapped_transpose.21, launch dimensions=blocks: {2736, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+577: kKernel         [prev=574 (3)   | next=611 (34) ] kernel=input_transpose_fusion_8, profile_annotation=input_transpose_fusion.8, launch dimensions=blocks: {13312, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+578: kKernel         [prev=572 (6)   | next=612 (34) ] kernel=input_transpose_fusion_3, profile_annotation=input_transpose_fusion.3, launch dimensions=blocks: {18304, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+579: kKernel         [prev=573 (6)   | next=581 (2)  ] kernel=input_transpose_fusion_12, profile_annotation=input_transpose_fusion.12, launch dimensions=blocks: {2736, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+580: kKernel         [prev=566 (14)  | next=582 (2)  ] kernel=input_transpose_fusion_7, profile_annotation=input_transpose_fusion.7, launch dimensions=blocks: {25600, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+581: kKernel         [prev=579 (2)   | next=621 (40) ] kernel=input_reduce_fusion_14, profile_annotation=input_reduce_fusion.14, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+582: kKernel         [prev=580 (2)   | next=583 (1)  ] kernel=input_transpose_fusion_6, profile_annotation=input_transpose_fusion.6, launch dimensions=blocks: {25600, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+583: kKernel         [prev=582 (1)   | next=647 (64) ] kernel=input_reduce_fusion_12, profile_annotation=input_reduce_fusion.12, launch dimensions=blocks: {4096, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+584: kKernel         [prev=566 (18)  | next=585 (1)  ] kernel=input_add_reduce_fusion_19, profile_annotation=input_add_reduce_fusion.19, launch dimensions=blocks: {64, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+585: kKernel         [prev=584 (1)   | next=586 (1)  ] kernel=input_add_reduce_fusion_18, profile_annotation=input_add_reduce_fusion.18, launch dimensions=blocks: {64, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+586: kKernel         [prev=585 (1)   | next=587 (1)  ] kernel=input_add_reduce_fusion_20, profile_annotation=input_add_reduce_fusion.20, launch dimensions=blocks: {256, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+587: kKernel         [prev=586 (1)   | next=618 (31) ] kernel=input_add_reduce_fusion_34, profile_annotation=input_add_reduce_fusion.34, launch dimensions=blocks: {1024, 1, 1}, threads/block: {224, 1, 1}, cluster_dim=nullopt
+588: kKernel         [prev=586 (2)   | next=590 (2)  ] kernel=input_add_reduce_fusion_33, profile_annotation=input_add_reduce_fusion.33, launch dimensions=blocks: {1024, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+589: kKernel         [prev=579 (10)  | next=592 (3)  ] kernel=input_transpose_fusion_16, profile_annotation=input_transpose_fusion.16, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+590: kKernel         [prev=588 (2)   | next=620 (30) ] kernel=input_add_reduce_fusion_5, profile_annotation=input_add_reduce_fusion.5, launch dimensions=blocks: {1024, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+591: kKernel         [prev=586 (5)   | next=608 (17) ] kernel=input_add_reduce_fusion_32, profile_annotation=input_add_reduce_fusion.32, launch dimensions=blocks: {2048, 1, 1}, threads/block: {224, 1, 1}, cluster_dim=nullopt
+592: kKernel         [prev=589 (3)   | next=603 (11) ] kernel=input_reduce_fusion_15, profile_annotation=input_reduce_fusion.15, launch dimensions=blocks: {4096, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+593: kKernel         [prev=589 (4)   | next=602 (9)  ] kernel=input_reduce_fusion_17, profile_annotation=input_reduce_fusion.17, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+594: kKernel         [prev=586 (8)   | next=601 (7)  ] kernel=input_reduce_fusion_16, profile_annotation=input_reduce_fusion.16, launch dimensions=blocks: {128, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+595: kKernel         [prev=589 (6)   | next=607 (12) ] kernel=input_transpose_fusion_15, profile_annotation=input_transpose_fusion.15, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+596: kKernel         [prev=566 (30)  | next=638 (42) ] kernel=loop_select_fusion_8, profile_annotation=loop_select_fusion.8, launch dimensions=blocks: {1144, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+597: kKernel         [prev=566 (31)  | next=633 (36) ] kernel=loop_select_fusion_8, profile_annotation=loop_select_fusion.7, launch dimensions=blocks: {1144, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+598: kKernel         [prev=580 (18)  | sink          ] kernel=wrapped_transpose_26, profile_annotation=wrapped_transpose.26, launch dimensions=blocks: {102400, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+599: kKernel         [prev=580 (19)  | sink          ] kernel=wrapped_transpose_26, profile_annotation=wrapped_transpose.23, launch dimensions=blocks: {102400, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+600: kKernel         [prev=582 (18)  | sink          ] kernel=wrapped_transpose_26, profile_annotation=wrapped_transpose.20, launch dimensions=blocks: {102400, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+601: kKernel         [prev=594 (7)   | next=611 (10) ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.97, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+602: kKernel         [prev=593 (9)   | next=612 (10) ] kernel=input_reduce_fusion_96, profile_annotation=input_reduce_fusion.96, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+603: kKernel         [prev=592 (11)  | next=613 (10) ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.115, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+604: kKernel         [prev=584 (20)  | next=605 (1)  ] kernel=input_reduce_fusion_77, profile_annotation=input_reduce_fusion.99, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+605: kKernel         [prev=604 (1)   | next=606 (1)  ] kernel=input_reduce_fusion_77, profile_annotation=input_reduce_fusion.121, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+606: kKernel         [prev=605 (1)   | next=607 (1)  ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.100, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+607: kKernel         [prev=606 (1)   | next=615 (8)  ] kernel=input_reduce_fusion_13, profile_annotation=input_reduce_fusion.13, launch dimensions=blocks: {128, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+608: kKernel         [prev=591 (17)  | next=623 (15) ] kernel=input_add_reduce_fusion_4, profile_annotation=input_add_reduce_fusion.4, launch dimensions=blocks: {2048, 1, 1}, threads/block: {224, 1, 1}, cluster_dim=nullopt
+609: kKernel         [prev=586 (23)  | next=624 (15) ] kernel=input_add_reduce_fusion_21, profile_annotation=input_add_reduce_fusion.21, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+610: kKernel         [prev=586 (24)  | next=626 (16) ] kernel=input_add_reduce_fusion_21, profile_annotation=input_add_reduce_fusion.22, launch dimensions=blocks: {1024, 1, 1}, threads/block: {192, 1, 1}, cluster_dim=nullopt
+611: kKernel         [prev=601 (10)  | next=628 (17) ] kernel=input_add_reduce_fusion_7, profile_annotation=input_add_reduce_fusion.7, launch dimensions=blocks: {2048, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+612: kKernel         [prev=602 (10)  | next=630 (18) ] kernel=input_add_reduce_fusion_10, profile_annotation=input_add_reduce_fusion.10, launch dimensions=blocks: {4096, 1, 1}, threads/block: {288, 1, 1}, cluster_dim=nullopt
+613: kKernel         [prev=603 (10)  | next=631 (18) ] kernel=input_add_reduce_fusion_26, profile_annotation=input_add_reduce_fusion.26, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+614: kKernel         [prev=605 (9)   | next=665 (51) ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.122, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+615: kKernel         [prev=607 (8)   | next=665 (50) ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.119, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+616: kKernel         [prev=604 (12)  | next=665 (49) ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.98, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+617: kKernel         [prev=604 (13)  | next=665 (48) ] kernel=input_reduce_fusion_76, profile_annotation=input_reduce_fusion.120, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+618: kKernel         [prev=587 (31)  | next=747 (128)] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.102, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+619: kKernel         [prev=588 (31)  | next=665 (46) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.113, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+620: kKernel         [prev=590 (30)  | next=665 (45) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.135, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+621: kKernel         [prev=581 (40)  | next=665 (44) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.118, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+622: kKernel         [prev=591 (31)  | next=633 (11) ] kernel=input_reduce_fusion_92, profile_annotation=input_reduce_fusion.114, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+623: kKernel         [prev=608 (15)  | next=665 (42) ] kernel=input_reduce_fusion_92, profile_annotation=input_reduce_fusion.136, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+624: kKernel         [prev=609 (15)  | next=665 (41) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.95, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+625: kKernel         [prev=609 (16)  | next=665 (40) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.117, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+626: kKernel         [prev=610 (16)  | next=665 (39) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.94, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+627: kKernel         [prev=610 (17)  | next=665 (38) ] kernel=input_reduce_fusion_91, profile_annotation=input_reduce_fusion.116, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+628: kKernel         [prev=611 (17)  | next=665 (37) ] kernel=input_reduce_fusion_92, profile_annotation=input_reduce_fusion.111, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+629: kKernel         [prev=611 (18)  | next=633 (4)  ] kernel=input_reduce_fusion_92, profile_annotation=input_reduce_fusion.133, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+630: kKernel         [prev=612 (18)  | next=633 (3)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.108, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+631: kKernel         [prev=613 (18)  | next=632 (1)  ] kernel=input_reduce_fusion_44, profile_annotation=input_reduce_fusion.44, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+632: kKernel         [prev=631 (1)   | next=637 (5)  ] kernel=input_add_reduce_fusion_14, profile_annotation=input_add_reduce_fusion.14, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+633: kKernel         [prev=630 (3)   | next=636 (3)  ] kernel=input_add_reduce_fusion_11, profile_annotation=input_add_reduce_fusion.11, launch dimensions=blocks: {4096, 1, 1}, threads/block: {288, 1, 1}, cluster_dim=nullopt
+634: kKernel         [prev=612 (22)  | next=638 (4)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.130, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+635: kKernel         [prev=631 (4)   | next=637 (2)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.104, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+636: kKernel         [prev=633 (3)   | next=638 (2)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.107, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+637: kKernel         [prev=635 (2)   | next=639 (2)  ] kernel=input_reduce_fusion_44, profile_annotation=input_reduce_fusion.41, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+638: kKernel         [prev=636 (2)   | next=642 (4)  ] kernel=input_add_reduce_fusion_12, profile_annotation=input_add_reduce_fusion.12, launch dimensions=blocks: {4096, 1, 1}, threads/block: {288, 1, 1}, cluster_dim=nullopt
+639: kKernel         [prev=637 (2)   | next=643 (4)  ] kernel=input_add_reduce_fusion_28, profile_annotation=input_add_reduce_fusion.28, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+640: kKernel         [prev=633 (7)   | next=645 (5)  ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.129, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+641: kKernel         [prev=637 (4)   | next=643 (2)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.126, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+642: kKernel         [prev=638 (4)   | next=645 (3)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.106, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+643: kKernel         [prev=641 (2)   | next=644 (1)  ] kernel=input_reduce_fusion_44, profile_annotation=input_reduce_fusion.43, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+644: kKernel         [prev=643 (1)   | next=650 (6)  ] kernel=input_add_reduce_fusion_13, profile_annotation=input_add_reduce_fusion.13, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+645: kKernel         [prev=642 (3)   | next=649 (4)  ] kernel=input_add_reduce_fusion_6, profile_annotation=input_add_reduce_fusion.6, launch dimensions=blocks: {4096, 1, 1}, threads/block: {320, 1, 1}, cluster_dim=nullopt
+646: kKernel         [prev=638 (8)   | next=652 (6)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.128, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+647: kKernel         [prev=583 (64)  | next=665 (18) ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.137, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+648: kKernel         [prev=643 (5)   | next=650 (2)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.105, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+649: kKernel         [prev=645 (4)   | next=652 (3)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.112, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+650: kKernel         [prev=648 (2)   | next=651 (1)  ] kernel=input_reduce_fusion_44, profile_annotation=input_reduce_fusion.40, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+651: kKernel         [prev=650 (1)   | next=655 (4)  ] kernel=input_add_reduce_fusion_26, profile_annotation=input_add_reduce_fusion.27, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+652: kKernel         [prev=649 (3)   | next=656 (4)  ] kernel=input_add_reduce_fusion_17, profile_annotation=input_add_reduce_fusion.17, launch dimensions=blocks: {4096, 1, 1}, threads/block: {416, 1, 1}, cluster_dim=nullopt
+653: kKernel         [prev=645 (8)   | next=665 (12) ] kernel=input_reduce_fusion_84, profile_annotation=input_reduce_fusion.134, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+654: kKernel         [prev=650 (4)   | next=655 (1)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.127, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+655: kKernel         [prev=654 (1)   | next=657 (2)  ] kernel=input_reduce_fusion_44, profile_annotation=input_reduce_fusion.45, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+656: kKernel         [prev=652 (4)   | next=660 (4)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.101, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+657: kKernel         [prev=655 (2)   | next=661 (4)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.103, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+658: kKernel         [prev=655 (3)   | next=661 (3)  ] kernel=input_add_reduce_fusion_14, profile_annotation=input_add_reduce_fusion.15, launch dimensions=blocks: {36608, 1, 1}, threads/block: {1024, 1, 1}, cluster_dim=nullopt
+659: kKernel         [prev=652 (7)   | next=662 (3)  ] kernel=input_reduce_fusion_115, profile_annotation=input_reduce_fusion.123, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+660: kKernel         [prev=656 (4)   | next=673 (12) ] kernel=input_transpose_fusion_18, profile_annotation=input_transpose_fusion.18, launch dimensions=blocks: {16, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+661: kKernel         [prev=658 (3)   | next=663 (2)  ] kernel=input_reduce_fusion_44, profile_annotation=input_reduce_fusion.42, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+662: kKernel         [prev=659 (3)   | next=663 (1)  ] kernel=wrapped_transpose_25, profile_annotation=wrapped_transpose.25, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+663: kKernel         [prev=662 (1)   | next=665 (2)  ] kernel=input_reduce_fusion_125, profile_annotation=input_reduce_fusion.125, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+664: kKernel         [prev=661 (3)   | sink          ] kernel=wrapped_transpose_22, profile_annotation=wrapped_transpose.22, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+665: kKernel         [prev=663 (2)   | next=667 (1)  ] kernel=wrapped_concatenate_3, profile_annotation=wrapped_concatenate.3, launch dimensions=blocks: {1, 1, 1}, threads/block: {59, 1, 1}, cluster_dim=nullopt
+667: kAsyncStart     [prev=665 (1)   | next=684 (17) ] stream=communication_stream[0], async_id=607184048
+    666: kAllReduce [source | sink] (no description)
+668: kKernel         [prev=665 (2)   | next=703 (35) ] kernel=input_add_reduce_fusion_25, profile_annotation=input_add_reduce_fusion.25, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+669: kKernel         [prev=665 (3)   | next=703 (34) ] kernel=input_add_reduce_fusion_25, profile_annotation=input_add_reduce_fusion.24, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+670: kKernel         [prev=665 (4)   | next=675 (5)  ] kernel=input_add_reduce_fusion_8, profile_annotation=input_add_reduce_fusion.8, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+671: kKernel         [prev=665 (5)   | next=677 (6)  ] kernel=input_add_reduce_fusion_8, profile_annotation=input_add_reduce_fusion.9, launch dimensions=blocks: {16, 1, 1}, threads/block: {256, 1, 1}, cluster_dim=nullopt
+672: kKernel         [prev=665 (6)   | next=679 (7)  ] kernel=input_add_reduce_fusion_16, profile_annotation=input_add_reduce_fusion.16, launch dimensions=blocks: {1024, 1, 1}, threads/block: {224, 1, 1}, cluster_dim=nullopt
+673: kKernel         [prev=665 (7)   | next=678 (5)  ] kernel=input_add_reduce_fusion_35, profile_annotation=input_add_reduce_fusion.35, launch dimensions=blocks: {1, 1, 1}, threads/block: {832, 1, 1}, cluster_dim=nullopt
+674: kKernel         [prev=665 (8)   | next=703 (29) ] kernel=input_add_reduce_fusion_23, profile_annotation=input_add_reduce_fusion.23, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+675: kKernel         [prev=670 (5)   | next=676 (1)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.110, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+676: kKernel         [prev=675 (1)   | next=677 (1)  ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.132, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+677: kKernel         [prev=676 (1)   | next=700 (23) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.109, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+678: kKernel         [prev=676 (2)   | next=725 (47) ] kernel=input_reduce_fusion_52, profile_annotation=input_reduce_fusion.52, launch dimensions=blocks: {1, 1, 1}, threads/block: {832, 1, 1}, cluster_dim=nullopt
+679: kKernel         [prev=675 (4)   | next=682 (3)  ] kernel=input_reduce_fusion_96, profile_annotation=input_reduce_fusion.124, launch dimensions=blocks: {1, 1, 1}, threads/block: {64, 1, 1}, cluster_dim=nullopt
+680: kKernel         [prev=673 (7)   | sink          ] kernel=wrapped_transpose_22, profile_annotation=wrapped_transpose.19, launch dimensions=blocks: {512, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+681: kKernel         [prev=665 (15)  | next=703 (22) ] kernel=input_add_reduce_fusion_36, profile_annotation=input_add_reduce_fusion.36, launch dimensions=blocks: {1, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+682: kKernel         [prev=679 (3)   | sink          ] kernel=wrapped_transpose_24, profile_annotation=wrapped_transpose.18, launch dimensions=blocks: {2736, 1, 1}, threads/block: {128, 1, 1}, cluster_dim=nullopt
+683: kAsyncDone      [source         | sink          ] async_id=607184048
+684: kKernel         [prev=667 (17)  | next=723 (39) ] kernel=wrapped_slice_84, profile_annotation=wrapped_slice.84, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+685: kKernel         [prev=667 (18)  | next=723 (38) ] kernel=wrapped_slice_83, profile_annotation=wrapped_slice.83, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+686: kKernel         [prev=667 (19)  | next=723 (37) ] kernel=wrapped_slice_82, profile_annotation=wrapped_slice.82, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+687: kKernel         [prev=667 (20)  | next=723 (36) ] kernel=wrapped_slice_81, profile_annotation=wrapped_slice.81, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+688: kKernel         [prev=667 (21)  | next=723 (35) ] kernel=wrapped_slice_80, profile_annotation=wrapped_slice.80, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+689: kKernel         [prev=667 (22)  | next=723 (34) ] kernel=wrapped_slice_79, profile_annotation=wrapped_slice.79, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+690: kKernel         [prev=667 (23)  | next=723 (33) ] kernel=wrapped_slice_78, profile_annotation=wrapped_slice.78, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+691: kKernel         [prev=667 (24)  | next=723 (32) ] kernel=wrapped_slice_77, profile_annotation=wrapped_slice.77, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+692: kKernel         [prev=667 (25)  | next=723 (31) ] kernel=wrapped_slice_76, profile_annotation=wrapped_slice.76, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+693: kKernel         [prev=667 (26)  | next=723 (30) ] kernel=wrapped_slice_75, profile_annotation=wrapped_slice.75, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+694: kKernel         [prev=667 (27)  | next=723 (29) ] kernel=wrapped_slice_74, profile_annotation=wrapped_slice.74, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+695: kKernel         [prev=667 (28)  | next=723 (28) ] kernel=wrapped_slice_73, profile_annotation=wrapped_slice.73, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+696: kKernel         [prev=667 (29)  | next=723 (27) ] kernel=wrapped_slice_72, profile_annotation=wrapped_slice.72, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+697: kKernel         [prev=667 (30)  | next=723 (26) ] kernel=wrapped_slice_71, profile_annotation=wrapped_slice.71, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+698: kKernel         [prev=667 (31)  | next=723 (25) ] kernel=wrapped_slice_70, profile_annotation=wrapped_slice.70, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+699: kKernel         [prev=667 (32)  | next=723 (24) ] kernel=wrapped_slice_69, profile_annotation=wrapped_slice.69, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+700: kKernel         [prev=677 (23)  | next=723 (23) ] kernel=wrapped_slice_68, profile_annotation=wrapped_slice.68, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+701: kKernel         [prev=677 (24)  | next=723 (22) ] kernel=wrapped_slice_67, profile_annotation=wrapped_slice.67, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+702: kKernel         [prev=667 (35)  | next=723 (21) ] kernel=wrapped_slice_66, profile_annotation=wrapped_slice.66, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+703: kKernel         [prev=681 (22)  | next=725 (22) ] kernel=input_reduce_fusion_81, profile_annotation=input_reduce_fusion.131, launch dimensions=blocks: {1, 1, 1}, threads/block: {32, 1, 1}, cluster_dim=nullopt
+704: kKernel         [prev=667 (37)  | next=725 (21) ] kernel=wrapped_slice_65, profile_annotation=wrapped_slice.65, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+705: kKernel         [prev=667 (38)  | next=725 (20) ] kernel=wrapped_slice_64, profile_annotation=wrapped_slice.64, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+706: kKernel         [prev=667 (39)  | next=725 (19) ] kernel=wrapped_slice_63, profile_annotation=wrapped_slice.63, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+707: kKernel         [prev=667 (40)  | next=725 (18) ] kernel=wrapped_slice_62, profile_annotation=wrapped_slice.62, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+708: kKernel         [prev=667 (41)  | next=725 (17) ] kernel=wrapped_slice_61, profile_annotation=wrapped_slice.61, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+709: kKernel         [prev=667 (42)  | next=725 (16) ] kernel=wrapped_slice_60, profile_annotation=wrapped_slice.60, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+710: kKernel         [prev=667 (43)  | next=725 (15) ] kernel=wrapped_slice_59, profile_annotation=wrapped_slice.59, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+711: kKernel         [prev=667 (44)  | next=725 (14) ] kernel=wrapped_slice_58, profile_annotation=wrapped_slice.58, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+712: kKernel         [prev=667 (45)  | next=725 (13) ] kernel=wrapped_slice_57, profile_annotation=wrapped_slice.57, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+713: kKernel         [prev=667 (46)  | next=725 (12) ] kernel=wrapped_slice_56, profile_annotation=wrapped_slice.56, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+714: kKernel         [prev=667 (47)  | next=725 (11) ] kernel=wrapped_slice_55, profile_annotation=wrapped_slice.55, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+715: kKernel         [prev=667 (48)  | next=725 (10) ] kernel=wrapped_slice_54, profile_annotation=wrapped_slice.54, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+716: kKernel         [prev=667 (49)  | next=725 (9)  ] kernel=wrapped_slice_53, profile_annotation=wrapped_slice.53, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+717: kKernel         [prev=667 (50)  | next=725 (8)  ] kernel=wrapped_slice_52, profile_annotation=wrapped_slice.52, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+718: kKernel         [prev=667 (51)  | next=725 (7)  ] kernel=wrapped_slice_51, profile_annotation=wrapped_slice.51, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+719: kKernel         [prev=667 (52)  | next=725 (6)  ] kernel=wrapped_slice_50, profile_annotation=wrapped_slice.50, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+720: kKernel         [prev=681 (39)  | next=725 (5)  ] kernel=wrapped_slice_49, profile_annotation=wrapped_slice.49, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+721: kKernel         [prev=681 (40)  | next=725 (4)  ] kernel=wrapped_slice_48, profile_annotation=wrapped_slice.48, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+722: kKernel         [prev=681 (41)  | next=725 (3)  ] kernel=wrapped_slice_47, profile_annotation=wrapped_slice.47, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+723: kKernel         [prev=702 (21)  | next=724 (1)  ] kernel=loop_sqrt_fusion, profile_annotation=loop_sqrt_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+724: kKernel         [prev=723 (1)   | next=745 (21) ] kernel=wrapped_slice_85, profile_annotation=wrapped_slice.85, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+725: kKernel         [prev=722 (3)   | next=726 (1)  ] kernel=loop_sqrt_fusion_1, profile_annotation=loop_sqrt_fusion.1, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+726: kKernel         [prev=725 (1)   | next=747 (21) ] kernel=wrapped_slice_45, profile_annotation=wrapped_slice.45, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+727: kKernel         [prev=725 (2)   | next=747 (20) ] kernel=wrapped_slice_44, profile_annotation=wrapped_slice.44, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+728: kKernel         [prev=725 (3)   | next=747 (19) ] kernel=wrapped_slice_43, profile_annotation=wrapped_slice.43, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+729: kKernel         [prev=725 (4)   | next=747 (18) ] kernel=wrapped_slice_42, profile_annotation=wrapped_slice.42, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+730: kKernel         [prev=725 (5)   | next=747 (17) ] kernel=wrapped_slice_41, profile_annotation=wrapped_slice.41, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+731: kKernel         [prev=725 (6)   | next=747 (16) ] kernel=wrapped_slice_40, profile_annotation=wrapped_slice.40, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+732: kKernel         [prev=725 (7)   | next=747 (15) ] kernel=wrapped_slice_39, profile_annotation=wrapped_slice.39, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+733: kKernel         [prev=725 (8)   | next=747 (14) ] kernel=wrapped_slice_38, profile_annotation=wrapped_slice.38, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+734: kKernel         [prev=725 (9)   | next=747 (13) ] kernel=wrapped_slice_37, profile_annotation=wrapped_slice.37, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+735: kKernel         [prev=723 (12)  | next=747 (12) ] kernel=wrapped_slice_36, profile_annotation=wrapped_slice.36, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+736: kKernel         [prev=723 (13)  | next=747 (11) ] kernel=wrapped_slice_35, profile_annotation=wrapped_slice.35, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+737: kKernel         [prev=723 (14)  | next=747 (10) ] kernel=wrapped_slice_34, profile_annotation=wrapped_slice.34, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+738: kKernel         [prev=723 (15)  | next=747 (9)  ] kernel=wrapped_slice_33, profile_annotation=wrapped_slice.33, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+739: kKernel         [prev=725 (14)  | next=747 (8)  ] kernel=wrapped_slice_32, profile_annotation=wrapped_slice.32, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+740: kKernel         [prev=725 (15)  | next=747 (7)  ] kernel=wrapped_slice_31, profile_annotation=wrapped_slice.31, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+741: kKernel         [prev=725 (16)  | next=747 (6)  ] kernel=wrapped_slice_30, profile_annotation=wrapped_slice.30, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+742: kKernel         [prev=725 (17)  | next=747 (5)  ] kernel=wrapped_slice_29, profile_annotation=wrapped_slice.29, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+743: kKernel         [prev=725 (18)  | next=747 (4)  ] kernel=wrapped_slice_28, profile_annotation=wrapped_slice.28, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+744: kKernel         [prev=725 (19)  | next=747 (3)  ] kernel=wrapped_slice_27, profile_annotation=wrapped_slice.27, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+745: kKernel         [prev=725 (20)  | next=746 (1)  ] kernel=loop_divide_fusion, profile_annotation=loop_divide_fusion, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+746: kKernel         [prev=745 (1)   | next=748 (2)  ] kernel=wrapped_slice_46, profile_annotation=wrapped_slice.46, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+747: kKernel         [prev=744 (3)   | next=748 (1)  ] kernel=loop_sqrt_fusion_2, profile_annotation=loop_sqrt_fusion.2, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+748: kKernel         [prev=747 (1)   | sink          ] kernel=loop_add_multiply_fusion_3, profile_annotation=loop_add_multiply_fusion.3, launch dimensions=blocks: {1, 1, 1}, threads/block: {1, 1, 1}, cluster_dim=nullopt
+749: kCopy           [prev=747 (2)   | sink          ] (no description)
+750: kCopy           [prev=747 (3)   | sink          ] (no description)

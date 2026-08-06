@@ -2,14 +2,22 @@
 # this project, so the rule is to keep everything and exclude named heavy items, rather
 # than ignore the directory and try to negate paths back in.
 #
-# Measured on a ladder run (runs/*-tier-8gpu-verify), which is representative:
+# Measured on a ROCm ladder run (runs/*-tier-8gpu-verify):
 #
 #   19.7 MB  total per run
 #    6.5 MB  *.ll                          LLVM IR, excluded below
 #    2.5 MB  *-buffer-assignment-values.txt  per-value dump, excluded below
 #   10.7 MB  tracked
 #
-# What that 10.7 MB buys, and why it is worth it: module.mlir (the StableHLO PJRT
+# And on a full-depth CUDA run (runs/*-deepseek2-16b-h100-v266), which is the larger of
+# the two and the shape to plan against:
+#
+#   31.7 MB  total per run
+#   15.6 MB  *.ll                          excluded below
+#    2.3 MB  *-buffer-assignment-values.txt  excluded below
+#   13.8 MB  tracked, of which 3.5 MB is *.ptx (see the note on generated code below)
+#
+# What the tracked portion buys, and why it is worth it: module.mlir (the StableHLO PJRT
 # received), before_optimizations, after_spmd_partitioner and after_optimizations HLO,
 # autotune_results.pbtxt, gpu_target_config.pbtxt, the DebugOptions proto, the buffer
 # assignment summary, the live-range and memory-usage reports, the thunk sequence, plus
@@ -29,22 +37,105 @@
 # -memory-usage-report.txt, both of which are tracked.
 *-buffer-assignment-values.txt
 
-# --- excluded: profiler output, which has not been generated yet but will be ---
-# A five-step XSpace capture of an 8B model on eight devices was 28 MB, and rocprofv3's
-# SQLite is larger. These belong in git-lfs or an object store with the hash recorded in
-# git, per docs/plan.md. Excluded up front so the first profiling run does not
-# accidentally commit hundreds of megabytes.
+# --- deliberately NOT excluded: generated code ---
+# *.ptx is 1.85 MB per module and 3.5 MB per CUDA run, which is the second largest tracked
+# item. It stays because docs/plan.md Stage 2 names it explicitly: "the generated code as
+# text: PTX on NVIDIA, amdgcn ISA on ROCm". Know that this is asymmetric. On ROCm the
+# readable ISA is not dumped at all; the code object arrives as *.hsaco, which is binary
+# and is excluded below. So the NVIDIA side carries committed generated code and the ROCm
+# side does not, and any diff of the two has to account for that rather than assume the
+# ROCm dump was empty.
+
+# --- excluded: profiler output ---
+# Two pass-1 XPlane captures exist so far (runs/*-prof), at 15.3 MB of xplane.pb plus
+# 5.2 MB of trace.json.gz for five steps on eight devices at only five layers. A
+# full-depth capture will be several times that, and rocprofv3's SQLite is larger again.
+# These belong in git-lfs or an object store with the hash recorded in git, per
+# docs/plan.md.
+#
+# The list is deliberately wider than what has actually appeared. XProf writes its derived
+# protos only when the converters run, so a capture taken through the XProf UI or through
+# --xla_gpu_dump_xspace_to lands several files that MaxText's profiler: xplane never
+# produced here. Excluding them up front costs nothing and stops the first capture that
+# does produce them from committing hundreds of megabytes.
 *xplane.pb
 *trace.json.gz
+*.memory_profile.json.gz
+*hlo_proto.pb
+*op_stats*.pb
+*kernel_stats*.pb
+*input_pipeline*.pb
+*overview_page*.pb
+*tf_data_stats*.pb
+*.SSTABLE
+events.out.tfevents.*
+
+# Nsight Systems and Nsight Compute, pass 2 and pass 3 on the NVIDIA side. .ncu-rep in
+# particular is large because ncu replays each kernel once per counter set.
 *.nsys-rep
+*.ncu-rep
+*.qdrep
+*.qdstrm
+
+# rocprofv3, pass 2 on the ROCm side, plus any sqlite an exporter produces.
 *.rocpd
 *.db
+*.sqlite
+
+# GPU code objects. Binary, and regenerable from the tracked modules.
 *.hsaco
+*.cubin
 
 # Note on an apparent duplicate: each run dumps jit_train_step twice, as module_00NN and
 # module_01NN. They are the same computation from two call sites and differ only in
 # source-location metadata (line=659 against line=701), so git cannot dedupe them. If run
 # volume makes the repo uncomfortable, dropping one of the pair is safe.
+
+# --- excluded: HLO for archived runs ---
+# runs/archive/ holds probes, negative A/B results and superseded runs. Their numbers are
+# the evidence and their modules are not: keeping full dumps for all 21 of them costs
+# 175 MB against 61 MB for every primary run combined, which is the wrong ratio for
+# material that exists to record that something made no difference.
+#
+# Two exceptions are kept because docs/runs.md cites them directly: the DebugOptions
+# proto, which is what proves the NVIDIA flag recipe actually applied rather than being
+# silently dropped, and the memory-usage report, which is where the 68.87 GiB probe figure
+# comes from. Both are a few KB.
+#
+# If an archived run ever needs its module back, it is one re-run away, and the exact
+# invocation is in docs/runs.md. Or force-add: git add -f <path>
+runs/archive/*/hlo/*
+!runs/archive/*/hlo/*.debug_options
+!runs/archive/*/hlo/*-memory-usage-report.txt
+
+# --- excluded: things a run can write that are not results ---
+
+# MaxText's base_output_directory sits at runs/<run>/maxtext/. Today it holds only
+# device_info.json and the tensorboard tree, a couple of KB, because common.yml sets
+# enable_checkpointing: false. If checkpointing is ever turned on for a checkpoint-cost
+# measurement, Orbax will write model-sized state straight into a run directory.
+checkpoints/
+*.orbax-checkpoint-tmp-*
+_sharding
+ocdbt.process_*
+
+# Compilation and autotune caches. Disabled on CUDA via jax_cache_dir="" (see
+# docs/runs.md for why it has to be), but MaxText's base.yml default is ~/jax_cache and
+# anyone pointing it inside the repo would commit a cache that is both large and
+# machine-specific.
+jax_cache/
+*_autotune_cache_dir/
+
+# enroot squashfs images, 8.6 GB for the NGC JAX MaxText container. Keep them outside the
+# repo entirely; ~/images is the convention this project uses.
+*.sqsh
+*.sqfs
+
+# Crash artifacts. docs/plan.md notes that ROCm/xla's 8-GPU MaxText modules SIGSEGV on the
+# validated build, so these will show up eventually.
+core
+core.*
+*.core
 
 __pycache__/
 *.pyc

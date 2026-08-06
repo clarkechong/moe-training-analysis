@@ -47,7 +47,9 @@ scripts/
 docs/
   plan.md                             stages, deliverables, the ladder, metadata, multi-node
   model-selection.md                  the memory probe series and the model decision
+  runs.md                             what every run is for and what it showed
 runs/                                 one directory per run, selectively tracked
+  archive/                            probes, negative A/B results, superseded runs
 ```
 
 `runs/` is tracked, because the HLO and the StableHLO are the point of the project. Two
@@ -155,10 +157,21 @@ The sampler has already earned its place: during the measured steps the card hol
 settles at. That moves the achievable roofline for this workload from 990 to about
 865 TFLOP/s and the MFU from 14.7% to 16.8%, on the denominator alone.
 
-`runs/` holds the full-depth MI300X run plus all three ladder rungs. Sizing probes for
-other models and batch sizes were run and deleted; they are not part of the comparison and
-each is 14 to 20 MB of HLO. [docs/model-selection.md](docs/model-selection.md) records
-their numbers and the command to regenerate any of them.
+**DeepSeek-V2-Lite now also runs on 8x H100**, under MaxText `release/v26.6` in NVIDIA's
+`nvcr.io/nvidia/jax:26.05-maxtext-py3`. The config's sizing is confirmed on the target:
+XLA reports 61.12 GiB peak per device against the 61.19 GiB predicted from the MI300X
+buffer assignment. Normalised against each part's own roofline, H100 is 1.39x more
+efficient at one device, 1.71x at four and at parity at eight, and is behind only on the
+full-depth config, where a depth sweep locates a threshold between 21 and 39 GB per device
+past which efficiency halves and then stays flat. None of it is a cross-platform claim
+yet, because the MI300X side is still on v26.5.
+
+`runs/` holds the results those findings rest on; `runs/archive/` holds probes, negative
+A/B results and superseded runs. [docs/runs.md](docs/runs.md) says what every one of them
+is for, what it showed, and how the H100 runs were invoked. Sizing probes for other models
+and batch sizes were run and deleted; they are not part of the comparison and each is 14 to
+20 MB of HLO. [docs/model-selection.md](docs/model-selection.md) records their numbers and
+the command to regenerate any of them.
 
 Two MaxText traps found and worked around, both recorded in the files that hit them.
 `dump_hlo` always tries to upload to GCS, so the launcher drives `--xla_dump_to` itself.
@@ -168,15 +181,14 @@ config: `base_num_decoder_layers: 5` in a tier file resolved to 27, which is why
 count lives in `configs/models/deepseek-custom.yml` instead. MaxText's own
 `gpu/models/mixtral_8x1b.yml` appears to have exactly that bug.
 
-Not done: **no profiling of any kind has run yet.** No `rocprofv3`, no Nsight, and not
-even an XProf capture: `profiler` is empty in `common.yml` and `--profile` has never
-been passed, so every run so far is HLO, logs, metadata and the device sample series and
-nothing else. The approach is decided and written up in
+Profiling has started, barely: two pass-1 XPlane captures exist, at 4 and 8 devices on
+H100 under v26.5, and they are what identified the collective and overlap behaviour at
+eight devices. No `rocprofv3`, no Nsight, nothing on MI300X, and no capture on v26.6. The
+approach is decided and written up in
 [docs/plan.md](docs/plan.md#profiling-three-passes-one-tool-each-never-two-at-once):
 XPlane first and as the only cross-platform basis, then separate per-platform kernel
 traces, then counter tools on isolated kernels, never two tools in one process.
-Nothing has run on H100 either, so the H100 config is sized from MI300X
-buffer assignment and is unverified on the target. `jax.export` has not been exercised,
+`jax.export` has not been exercised,
 so Stage 1's StableHLO artifact is currently the incidental `module.mlir` from the dump
 rather than a versioned portable artifact. No replay through `hlo_runner_main`, and none
 of the day-one de-risking items in [docs/plan.md](docs/plan.md) have been worked

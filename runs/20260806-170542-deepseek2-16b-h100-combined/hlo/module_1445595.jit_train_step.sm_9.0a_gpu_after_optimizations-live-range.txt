@@ -1,0 +1,3300 @@
+HloLiveRange (max 1655):
+  InstructionSequence:
+    0:loop_add_fusion.8
+    1:loop_broadcast_fusion.23
+    2:loop_broadcast_fusion.24
+    3:loop_broadcast_fusion.10
+    4:loop_broadcast_fusion.12
+    5:loop_broadcast_fusion.11
+    6:param.20
+    7:input_transpose_fusion.18
+    8:param.17
+    9:input_transpose_fusion.21
+    10:param.10
+    11:input_transpose_fusion.15
+    12:param.35
+    13:wrapped_convert.7
+    14:param.18
+    15:wrapped_convert.6
+    16:param.19
+    17:wrapped_convert.5
+    18:param.12
+    19:wrapped_convert.2
+    20:param.16
+    21:wrapped_convert.4
+    22:param.15
+    23:wrapped_convert.3
+    24:param.9
+    25:loop_convert_fusion.29
+    26:param.13
+    27:loop_gather_fusion
+    28:loop_broadcast_fusion.6
+    29:param.31
+    30:wrapped_transpose.10
+    31:param.29
+    32:wrapped_transpose.8
+    33:param.23
+    34:wrapped_transpose.2
+    35:param.32
+    36:wrapped_transpose.11
+    37:param.33
+    38:wrapped_transpose.12
+    39:param.27
+    40:wrapped_transpose.6
+    41:loop_broadcast_fusion.16
+    42:bitcast.3470
+    43:bitcast.3471
+    44:bitcast.3469
+    45:bitcast.3472
+    46:bitcast.248.0
+    47:bitcast.250.0
+    48:bitcast.224.0
+    49:bitcast.236.0
+    50:bitcast.233.0
+    51:all-gather-start.5
+    52:param.30
+    53:wrapped_transpose.9
+    54:loop_broadcast_fusion.22
+    55:all-gather-done.5
+    56:get-tuple-element.1030
+    57:bitcast.3473
+    58:custom-call.61
+    59:param.26
+    60:wrapped_transpose.5
+    61:get-tuple-element.802.0
+    62:input_reduce_fusion.60
+    63:param.11
+    64:wrapped_convert.8
+    65:loop_rsqrt_fusion.4
+    66:loop_multiply_fusion.11
+    67:param.25
+    68:wrapped_transpose.4
+    69:loop_broadcast_fusion.21
+    70:loop_multiply_fusion.17
+    71:bitcast.2179.0
+    72:get-tuple-element.1032
+    73:custom-call.8
+    74:get-tuple-element.1031
+    75:bitcast.2178.0
+    76:custom-call.48
+    77:get-tuple-element.749.0
+    78:param.14
+    79:fusion.1018
+    80:get-tuple-element.789.0
+    81:input_concatenate_fusion.9
+    82:bitcast.2186.0
+    83:get-tuple-element.1033
+    84:bitcast.2185.0
+    85:custom-call.32
+    86:loop_convert_fusion.30
+    87:get-tuple-element.773.0
+    88:loop_slice_fusion.5
+    89:get-tuple-element.1003
+    90:get-tuple-element.1004
+    91:input_concatenate_fusion.10
+    92:constant_1477_0
+    93:constant_1478_0
+    94:te_fused_attn_forward_ffi.0
+    95:loop_broadcast_fusion.8
+    96:get-tuple-element.531.0
+    97:bitcast.2188.0
+    98:get-tuple-element.1034
+    99:bitcast.3033.0
+    100:custom-call.19
+    101:param.28
+    102:wrapped_transpose.7
+    103:partition-id.14.0
+    104:wrapped_iota.2
+    105:get-tuple-element.760.0
+    106:input_add_reduce_fusion.29
+    107:param.8
+    108:wrapped_convert.1
+    109:get-tuple-element.1001
+    110:loop_rsqrt_fusion.3
+    111:get-tuple-element.1002
+    112:loop_multiply_fusion.10
+    113:constant_1351_0
+    114:copy.430
+    115:bitcast.2191.0
+    116:get-tuple-element.1036
+    117:custom-call.57
+    118:get-tuple-element.1035
+    119:custom-call.58
+    120:param.34
+    121:wrapped_transpose.13
+    122:get-tuple-element.798.0
+    123:get-tuple-element.799.0
+    124:loop_multiply_fusion.8
+    125:param.21
+    126:wrapped_transpose
+    127:bitcast.2195.0
+    128:get-tuple-element.1037
+    129:bitcast.3475
+    130:custom-call.36
+    131:param.22
+    132:wrapped_transpose.1
+    133:get-tuple-element.777.0
+    134:wrapped_add
+    135:param.24
+    136:wrapped_transpose.3
+    137:copy.169
+    138:wrapped_iota
+    139:loop_broadcast_fusion.5
+    140:loop_add_fusion.7
+    141:loop_broadcast_fusion.20
+    142:wrapped_iota.1
+    143:loop_broadcast_fusion.7
+    144:bitcast.254.0
+    145:bitcast.3042.0
+    146:get-tuple-element.1555
+    147:get-tuple-element.1556
+    148:get-tuple-element.1557
+    149:get-tuple-element.1558
+    150:get-tuple-element.1559
+    151:get-tuple-element.1560
+    152:bitcast.3052.0
+    153:bitcast.3056.0
+    154:tuple.185
+    155:param.92
+    156:get-tuple-element.572.0
+    157:loop_compare_fusion.1
+    158:param.93
+    159:get-tuple-element.1184
+    160:copy.180
+    161:get-tuple-element.1229
+    162:loop_convert_fusion.3
+    163:get-tuple-element.1233
+    164:loop_convert_fusion.9
+    165:get-tuple-element.1232
+    166:loop_convert_fusion.10
+    167:get-tuple-element.1235
+    168:loop_convert_fusion.8
+    169:bitcast.145.0
+    170:bitcast.3460
+    171:bitcast.154.0
+    172:bitcast.151.0
+    173:get-tuple-element.1239
+    174:all-gather-start.1
+    175:get-tuple-element.1228
+    176:loop_convert_fusion.12
+    177:get-tuple-element.1185
+    178:fusion.504
+    179:all-gather-done.1
+    180:get-tuple-element.1006
+    181:bitcast.2058.0
+    182:custom-call.7
+    183:get-tuple-element.1231
+    184:loop_convert_fusion.14
+    185:loop_multiply_fusion.2
+    186:loop_broadcast_fusion.2
+    187:get-tuple-element.748.0
+    188:fusion.516
+    189:get-tuple-element.1234
+    190:loop_convert_fusion.7
+    191:bitcast.2065.0
+    192:get-tuple-element.1007
+    193:bitcast.2064.0
+    194:custom-call.31
+    195:get-tuple-element.1005
+    196:bitcast.2057.0
+    197:custom-call.47
+    198:get-tuple-element.772.0
+    199:get-tuple-element.844
+    200:get-tuple-element.845
+    201:input_concatenate_fusion.2
+    202:loop_slice_fusion
+    203:get-tuple-element.788.0
+    204:get-tuple-element.1230
+    205:input_concatenate_fusion.1
+    206:constant_1775_0
+    207:constant_1776_0
+    208:te_fused_attn_forward_ffi.4
+    209:get-tuple-element.1236
+    210:loop_convert_fusion.11
+    211:get-tuple-element.585.0
+    212:bitcast.2067.0
+    213:get-tuple-element.1008
+    214:bitcast.3005.0
+    215:custom-call.18
+    216:get-tuple-element.1227
+    217:loop_convert_fusion.13
+    218:get-tuple-element.759.0
+    219:fusion.503
+    220:bitcast.2069.0
+    221:bitcast.2068.0
+    222:gemm_fusion_dot.188
+    223:get-tuple-element.1242
+    224:loop_convert_fusion.2
+    225:triton_softmax.15
+    226:loop_broadcast_fusion.1
+    227:bitcast.168.0
+    228:fusion.97
+    229:get-tuple-element.1245
+    230:loop_convert_fusion.6
+    231:get-tuple-element.609.0
+    232:wrapped_slice.1
+    233:get-tuple-element.608.0
+    234:wrapped_slice
+    235:get-tuple-element.1246
+    236:loop_convert_fusion.5
+    237:fusion.98
+    238:get-tuple-element.1247
+    239:loop_convert_fusion.4
+    240:get-tuple-element.611.0
+    241:get-tuple-element.1237
+    242:get-tuple-element.1238
+    243:input_concatenate_fusion
+    244:all-gather-start
+    245:get-tuple-element.1243
+    246:loop_convert_fusion.1
+    247:get-tuple-element.1244
+    248:loop_convert_fusion
+    249:all-gather-done
+    250:get-tuple-element.1009
+    251:input_scatter_fusion.1
+    252:get-tuple-element.610.0
+    253:loop_select_fusion
+    254:bitcast.195.0
+    255:bitcast.197.0
+    256:bitcast.200.0
+    257:bitcast.203.0
+    258:bitcast.205.0
+    259:bitcast.3462
+    260:all-gather-start.2
+    261:get-tuple-element.1240
+    262:loop_compare_fusion.2
+    263:loop_slice_fusion.1
+    264:loop_slice_fusion.2
+    265:get-tuple-element.1194
+    266:loop_dynamic_update_slice_fusion.1
+    267:partition-id.24.0
+    268:loop_add_fusion.2
+    269:loop_broadcast_fusion
+    270:loop_reduce_window_fusion
+    271:loop_add_fusion.1
+    272:input_transpose_fusion
+    273:get-tuple-element.1188
+    274:loop_dynamic_update_slice_fusion.6
+    275:get-tuple-element.1187
+    276:loop_dynamic_update_slice_fusion.7
+    277:all-gather-done.2
+    278:get-tuple-element.1010
+    279:input_scatter_fusion
+    280:input_multiply_reduce_transpose_fusion
+    281:get-tuple-element.1193
+    282:loop_dynamic_update_slice_fusion.2
+    283:get-tuple-element.841
+    284:get-tuple-element.842
+    285:get-tuple-element.1241
+    286:loop_convert_slice_fusion
+    287:get-tuple-element.1192
+    288:loop_dynamic_update_slice_fusion.3
+    289:get-tuple-element.839
+    290:custom-call.3
+    291:get-tuple-element.1189
+    292:loop_dynamic_update_slice_fusion.5
+    293:triton_softmax.13
+    294:get-tuple-element.744.0
+    295:loop_transpose_fusion.1
+    296:get-tuple-element.587.0
+    297:get-tuple-element.1191
+    298:loop_dynamic_update_slice_fusion.4
+    299:input_reduce_fusion.1
+    300:bitcast.2075.0
+    301:get-tuple-element.1012
+    302:custom-call.41
+    303:get-tuple-element.1011
+    304:custom-call.42
+    305:get-tuple-element.586.0
+    306:get-tuple-element.1190
+    307:loop_dynamic_update_slice_fusion
+    308:get-tuple-element.782.0
+    309:get-tuple-element.783.0
+    310:loop_multiply_fusion.1
+    311:get-tuple-element.1015
+    312:custom-call.54
+    313:bitcast.2081.0
+    314:get-tuple-element.1013
+    315:custom-call.46
+    316:get-tuple-element.1014
+    317:custom-call.55
+    318:get-tuple-element.787.0
+    319:loop_transpose_fusion
+    320:get-tuple-element.843
+    321:input_reduce_fusion.2
+    322:get-tuple-element.795.0
+    323:get-tuple-element.796.0
+    324:loop_multiply_fusion
+    325:input_reduce_fusion
+    326:all-reduce-start
+    327:bitcast.2092.0
+    328:get-tuple-element.1016
+    329:bitcast.3463
+    330:custom-call.28
+    331:bitcast.2082.0
+    332:get-tuple-element.840
+    333:bitcast.2083.0
+    334:gemm_fusion_dot.196
+    335:get-tuple-element.769.0
+    336:loop_add_fusion
+    337:all-reduce-done
+    338:get-tuple-element.1186
+    339:loop_dynamic_update_slice_fusion.8
+    340:bitcast.3017.0
+    341:tuple.187
+    342:while.7
+    343:get-tuple-element.532.0
+    344:input_reduce_fusion.59
+    345:param.5
+    346:wrapped_convert
+    347:loop_rsqrt_fusion.2
+    348:loop_multiply_fusion.13
+    349:loop_broadcast_fusion.19
+    350:bitcast.2196.0
+    351:get-tuple-element.1038
+    352:custom-call.12
+    353:param.7
+    354:input_compare_reduce_fusion
+    355:get-tuple-element.753.0
+    356:input_reduce_fusion.48
+    357:input_reduce_fusion.135
+    358:input_reduce_fusion.47
+    359:input_reduce_fusion.68
+    360:get-tuple-element.997
+    361:all-reduce-start.2
+    362:all-reduce-done.2
+    363:get-tuple-element.998
+    364:loop_add_log_select_fusion
+    365:loop_broadcast_fusion.15
+    366:get-tuple-element.1000
+    367:get-tuple-element.995
+    368:get-tuple-element.999
+    369:param.36
+    370:input_convert_reduce_fusion
+    371:loop_broadcast_fusion.18
+    372:get-tuple-element.994
+    373:bitcast.2197.0
+    374:custom-call.64
+    375:loop_broadcast_fusion.17
+    376:get-tuple-element.805.0
+    377:input_reduce_fusion.56
+    378:loop_broadcast_fusion.9
+    379:loop_broadcast_fusion.14
+    380:loop_broadcast_fusion.13
+    381:loop_multiply_fusion.14
+    382:input_convert_reduce_fusion.1
+    383:get-tuple-element.1039
+    384:custom-call.59
+    385:get-tuple-element.1040
+    386:custom-call.60
+    387:get-tuple-element.1249
+    388:get-tuple-element.1265
+    389:get-tuple-element.1266
+    390:get-tuple-element.1274
+    391:get-tuple-element.1275
+    392:get-tuple-element.1276
+    393:get-tuple-element.1277
+    394:get-tuple-element.1278
+    395:get-tuple-element.1279
+    396:get-tuple-element.1561
+    397:get-tuple-element.1562
+    398:get-tuple-element.1563
+    399:get-tuple-element.1564
+    400:get-tuple-element.1565
+    401:get-tuple-element.1566
+    402:tuple.188
+    403:param.3
+    404:get-tuple-element.530.0
+    405:loop_compare_fusion
+    406:param.2
+    407:get-tuple-element.1287
+    408:copy.218
+    409:get-tuple-element.1343
+    410:get-tuple-element.1344
+    411:input_add_reduce_fusion.2
+    412:get-tuple-element.836
+    413:loop_rsqrt_fusion.1
+    414:get-tuple-element.1342
+    415:loop_convert_fusion.28
+    416:get-tuple-element.837
+    417:loop_multiply_fusion.3
+    418:get-tuple-element.1348
+    419:loop_convert_fusion.26
+    420:bitcast.2095.0
+    421:bitcast.2104.0
+    422:gemm_fusion_dot.120
+    423:fusion.310
+    424:bitcast.19.0
+    425:fusion.95
+    426:get-tuple-element.564.0
+    427:wrapped_slice.2
+    428:get-tuple-element.565.0
+    429:wrapped_slice.3
+    430:partition-id.2.0
+    431:fusion.96
+    432:loop_add_fusion.4
+    433:get-tuple-element.463.0
+    434:input_concatenate_fusion.5
+    435:all-gather-start.3
+    436:get-tuple-element.1349
+    437:loop_convert_fusion.17
+    438:get-tuple-element.1350
+    439:loop_convert_fusion.16
+    440:get-tuple-element.1362
+    441:loop_convert_fusion.25
+    442:get-tuple-element.1359
+    443:loop_convert_fusion.24
+    444:get-tuple-element.1358
+    445:loop_convert_fusion.23
+    446:get-tuple-element.1347
+    447:loop_convert_fusion.21
+    448:get-tuple-element.1346
+    449:loop_convert_fusion.20
+    450:get-tuple-element.1345
+    451:loop_convert_fusion.22
+    452:get-tuple-element.1364
+    453:loop_convert_fusion.19
+    454:loop_broadcast_fusion.4
+    455:get-tuple-element.1351
+    456:loop_convert_fusion.15
+    457:all-gather-done.3
+    458:get-tuple-element.1017
+    459:get-tuple-element.1018
+    460:input_scatter_fusion.4
+    461:get-tuple-element.462.0
+    462:loop_select_fusion.2
+    463:bitcast.44.0
+    464:bitcast.49.0
+    465:bitcast.52.0
+    466:bitcast.109.0
+    467:bitcast.11.0
+    468:bitcast.3464
+    469:bitcast.5.0
+    470:bitcast.3465
+    471:bitcast.82.0
+    472:bitcast.91.0
+    473:all-gather-start.4
+    474:loop_compare_fusion.3
+    475:loop_slice_fusion.3
+    476:loop_slice_fusion.4
+    477:loop_reduce_window_fusion.1
+    478:loop_broadcast_fusion.3
+    479:loop_add_fusion.3
+    480:input_transpose_fusion.5
+    481:all-gather-done.4
+    482:get-tuple-element.1019
+    483:input_scatter_fusion.3
+    484:input_multiply_transpose_fusion
+    485:get-tuple-element.833
+    486:get-tuple-element.834
+    487:input_convert_slice_transpose_fusion
+    488:get-tuple-element.831
+    489:custom-call.2
+    490:get-tuple-element.1352
+    491:loop_dynamic_slice_fusion.1
+    492:get-tuple-element.743.0
+    493:loop_transpose_fusion.2
+    494:get-tuple-element.832
+    495:bitcast.2124.0
+    496:get-tuple-element.1288
+    497:gemm_fusion_dot.123
+    498:get-tuple-element.1353
+    499:loop_dynamic_slice_fusion.2
+    500:input_transpose_fusion.2
+    501:bitcast.2111.0
+    502:get-tuple-element.1021
+    503:custom-call.40
+    504:get-tuple-element.1020
+    505:custom-call.39
+    506:bitcast.2117.0
+    507:get-tuple-element.1022
+    508:custom-call.20
+    509:get-tuple-element.1361
+    510:loop_convert_fusion.27
+    511:get-tuple-element.761.0
+    512:get-tuple-element.781.0
+    513:get-tuple-element.780.0
+    514:loop_add_multiply_fusion.1
+    515:get-tuple-element.838
+    516:loop_rsqrt_fusion
+    517:get-tuple-element.829
+    518:bitcast.2127.0
+    519:custom-call.45
+    520:loop_multiply_fusion.4
+    521:input_transpose_fusion.3
+    522:get-tuple-element.786.0
+    523:input_transpose_fusion.1
+    524:get-tuple-element.828
+    525:bitcast.2118.0
+    526:bitcast.2150.0
+    527:custom-call.34
+    528:get-tuple-element.827
+    529:bitcast.2122.0
+    530:custom-call.33
+    531:bitcast.2130.0
+    532:custom-call.35
+    533:get-tuple-element.1024
+    534:custom-call.52
+    535:get-tuple-element.1023
+    536:custom-call.53
+    537:get-tuple-element.1025
+    538:bitcast.3466
+    539:bitcast.2098.0
+    540:custom-call.15
+    541:get-tuple-element.776.0
+    542:input_transpose_fusion.4
+    543:get-tuple-element.793.0
+    544:get-tuple-element.794.0
+    545:get-tuple-element.756.0
+    546:loop_add_multiply_fusion
+    547:input_reduce_fusion.3
+    548:get-tuple-element.824
+    549:bitcast.2963.0
+    550:custom-call.49
+    551:get-tuple-element.825
+    552:bitcast.2103.0
+    553:bitcast.2959.0
+    554:custom-call.4
+    555:get-tuple-element.826
+    556:bitcast.2099.0
+    557:custom-call.5
+    558:constant_1044_0
+    559:loop_select_fusion.1
+    560:gemm_fusion_dot.140
+    561:get-tuple-element.775.0
+    562:get-tuple-element.774.0
+    563:get-tuple-element.745.0
+    564:get-tuple-element.746.0
+    565:get-tuple-element.790.0
+    566:bitcast.3478
+    567:param_0.3854
+    568:param_1.4397
+    569:param_2.2796
+    570:param_3.2148
+    571:param_4.1268
+    572:param_5.1039
+    573:param_6.783
+    574:reduce-scatter.24
+    575:reduce-scatter-start
+    576:custom-call.16
+    577:custom-call.17
+    578:get-tuple-element.835
+    579:input_reduce_fusion.9
+    580:get-tuple-element.757.0
+    581:get-tuple-element.758.0
+    582:loop_transpose_fusion.4
+    583:loop_transpose_fusion.3
+    584:fusion.320
+    585:bitcast.2123.0
+    586:get-tuple-element.830
+    587:custom-call.44
+    588:reduce-scatter-done
+    589:get-tuple-element.1132
+    590:input_scatter_fusion.2
+    591:custom-call.50
+    592:fusion.340
+    593:custom-call.51
+    594:bitcast.2134.0
+    595:custom-call.10
+    596:get-tuple-element.1357
+    597:loop_dynamic_slice_fusion.5
+    598:get-tuple-element.785.0
+    599:get-tuple-element.751.0
+    600:get-tuple-element.791.0
+    601:get-tuple-element.792.0
+    602:input_add_reduce_fusion.1
+    603:get-tuple-element.1354
+    604:loop_dynamic_slice_fusion.3
+    605:loop_multiply_fusion.7
+    606:loop_add_fusion.6
+    607:loop_add_fusion.5
+    608:get-tuple-element.822
+    609:loop_multiply_fusion.5
+    610:get-tuple-element.823
+    611:input_add_reduce_fusion
+    612:get-tuple-element.1355
+    613:loop_dynamic_slice_fusion
+    614:get-tuple-element.821
+    615:bitcast.2138.0
+    616:get-tuple-element.1026
+    617:bitcast.2137.0
+    618:custom-call.37
+    619:get-tuple-element.1356
+    620:loop_dynamic_slice_fusion.4
+    621:get-tuple-element.778.0
+    622:bitcast.2136.0
+    623:bitcast.76.0
+    624:bitcast.71.0
+    625:bitcast.72.0
+    626:bitcast.73.0
+    627:bitcast.74.0
+    628:bitcast.75.0
+    629:constant_1103_0
+    630:constant_1104_0
+    631:te_fused_attn_backward_ffi.7
+    632:get-tuple-element.1027
+    633:bitcast.2143.0
+    634:custom-call.6
+    635:get-tuple-element.507.0
+    636:get-tuple-element.1363
+    637:loop_gather_multiply_fusion
+    638:get-tuple-element.508.0
+    639:input_concatenate_fusion.6
+    640:get-tuple-element.819
+    641:get-tuple-element.514.0
+    642:loop_convert_fusion.18
+    643:bitcast.2140.0
+    644:get-tuple-element.1028
+    645:bitcast.2945.0
+    646:gemm_fusion_dot.133
+    647:get-tuple-element.747.0
+    648:get-tuple-element.1360
+    649:input_reduce_fusion.5
+    650:get-tuple-element.810
+    651:get-tuple-element.811
+    652:loop_transpose_fusion.5
+    653:get-tuple-element.816
+    654:get-tuple-element.817
+    655:loop_multiply_rsqrt_fusion
+    656:get-tuple-element.818
+    657:loop_transpose_fusion.6
+    658:get-tuple-element.815
+    659:get-tuple-element.814
+    660:input_concatenate_fusion.3
+    661:input_concatenate_fusion.4
+    662:bitcast.2144.0
+    663:custom-call.65
+    664:bitcast.2146.0
+    665:get-tuple-element.1029
+    666:bitcast.2953.0
+    667:custom-call.29
+    668:bitcast.2977.0
+    669:custom-call.21
+    670:get-tuple-element.770.0
+    671:get-tuple-element.806.0
+    672:input_reduce_fusion.4
+    673:input_multiply_reduce_fusion
+    674:loop_multiply_fusion.6
+    675:input_add_reduce_fusion.3
+    676:bitcast.2147.0
+    677:bitcast.2955.0
+    678:gemm_fusion_dot.211
+    679:loop_reduce_fusion.1
+    680:get-tuple-element.813
+    681:input_reduce_fusion.8
+    682:get-tuple-element.809
+    683:input_reduce_fusion.6
+    684:get-tuple-element.820
+    685:input_reduce_fusion.7
+    686:bitcast.3492
+    687:wrapped_concatenate
+    688:all-reduce-start.1
+    689:bitcast.2920.0
+    690:bitcast.2985.0
+    691:custom-call.23
+    692:get-tuple-element.812
+    693:bitcast.2172.0
+    694:bitcast.2989.0
+    695:custom-call.25
+    696:get-tuple-element.764.0
+    697:loop_reduce_fusion
+    698:bitcast.2973.0
+    699:bitcast.2163.0
+    700:gemm_fusion_dot.147
+    701:all-reduce-done.1
+    702:get-tuple-element.766.0
+    703:bitcast.3481
+    704:get-tuple-element.762.0
+    705:bitcast.3480
+    706:bitcast.2162.0
+    707:param_0.3855
+    708:param_1.4398
+    709:param_2.2797
+    710:param_3.2149
+    711:reduce-scatter.25
+    712:reduce-scatter-start.1
+    713:get-tuple-element.1133
+    714:get-tuple-element.1290
+    715:loop_dynamic_update_slice_fusion.11
+    716:get-tuple-element.1138
+    717:bitcast.3479
+    718:get-tuple-element.1295
+    719:loop_dynamic_update_slice_fusion.10
+    720:get-tuple-element.1136
+    721:get-tuple-element.1293
+    722:loop_dynamic_update_slice_fusion.15
+    723:get-tuple-element.1134
+    724:get-tuple-element.1291
+    725:loop_dynamic_update_slice_fusion.12
+    726:get-tuple-element.1135
+    727:get-tuple-element.1292
+    728:loop_dynamic_update_slice_fusion.13
+    729:get-tuple-element.1137
+    730:get-tuple-element.1294
+    731:loop_dynamic_update_slice_fusion.16
+    732:wrapped_slice.5
+    733:wrapped_slice.6
+    734:get-tuple-element.1296
+    735:loop_dynamic_update_slice_fusion.20
+    736:wrapped_slice.4
+    737:wrapped_slice.7
+    738:get-tuple-element.1298
+    739:loop_dynamic_update_slice_fusion.22
+    740:get-tuple-element.1297
+    741:loop_dynamic_update_slice_fusion.21
+    742:bitcast.3496
+    743:get-tuple-element.1289
+    744:loop_dynamic_update_slice_fusion.19
+    745:reduce-scatter-done.1
+    746:get-tuple-element.1140
+    747:bitcast.3482
+    748:get-tuple-element.1300
+    749:loop_dynamic_update_slice_fusion.14
+    750:get-tuple-element.1139
+    751:get-tuple-element.1299
+    752:loop_dynamic_update_slice_fusion.9
+    753:get-tuple-element.1142
+    754:bitcast.3483
+    755:get-tuple-element.1302
+    756:loop_dynamic_update_slice_fusion.17
+    757:get-tuple-element.1141
+    758:get-tuple-element.1301
+    759:loop_dynamic_update_slice_fusion.18
+    760:bitcast.2975.0
+    761:get-tuple-element.1327
+    762:bitcast.2969.0
+    763:tuple.190
+    764:while.6
+    765:get-tuple-element.541.0
+    766:bitcast.2200.0
+    767:get-tuple-element.1041
+    768:bitcast.3476
+    769:custom-call.27
+    770:get-tuple-element.768.0
+    771:get-tuple-element.800.0
+    772:get-tuple-element.801.0
+    773:loop_add_multiply_fusion.2
+    774:get-tuple-element.989
+    775:bitcast.2207.0
+    776:custom-call.14
+    777:get-tuple-element.990
+    778:bitcast.2209.0
+    779:custom-call.13
+    780:get-tuple-element.755.0
+    781:get-tuple-element.754.0
+    782:input_reduce_fusion.57
+    783:loop_multiply_fusion.15
+    784:input_add_reduce_fusion.30
+    785:get-tuple-element.986
+    786:bitcast.2218.0
+    787:get-tuple-element.1042
+    788:bitcast.2217.0
+    789:custom-call.38
+    790:get-tuple-element.779.0
+    791:bitcast.2216.0
+    792:get-tuple-element.542.0
+    793:get-tuple-element.543.0
+    794:te_fused_attn_backward_ffi.0
+    795:get-tuple-element.546.0
+    796:loop_multiply_fusion.12
+    797:loop_transpose_fusion.7
+    798:get-tuple-element.544.0
+    799:get-tuple-element.545.0
+    800:input_concatenate_fusion.11
+    801:get-tuple-element.1043
+    802:custom-call.9
+    803:bitcast.2220.0
+    804:get-tuple-element.1044
+    805:bitcast.3074.0
+    806:gemm_fusion_dot.172
+    807:get-tuple-element.750.0
+    808:input_reduce_fusion.61
+    809:loop_multiply_fusion.9
+    810:get-tuple-element.984
+    811:get-tuple-element.985
+    812:loop_multiply_rsqrt_fusion.1
+    813:loop_transpose_fusion.8
+    814:get-tuple-element.983
+    815:get-tuple-element.982
+    816:input_concatenate_fusion.7
+    817:input_concatenate_fusion.8
+    818:bitcast.2224.0
+    819:custom-call.66
+    820:bitcast.2226.0
+    821:get-tuple-element.1045
+    822:bitcast.3076.0
+    823:custom-call.30
+    824:bitcast.3062.0
+    825:custom-call.62
+    826:get-tuple-element.771.0
+    827:get-tuple-element.807.0
+    828:input_reduce_fusion.58
+    829:custom-call.63
+    830:loop_multiply_fusion.16
+    831:input_add_reduce_fusion.31
+    832:get-tuple-element.988
+    833:bitcast.3064.0
+    834:custom-call.43
+    835:bitcast.3100.0
+    836:custom-call.56
+    837:bitcast.2922.0
+    838:bitcast.3088.0
+    839:custom-call.24
+    840:input_multiply_reduce_fusion.1
+    841:get-tuple-element.978
+    842:bitcast.2242.0
+    843:bitcast.3109.0
+    844:custom-call.11
+    845:bitcast.3080.0
+    846:custom-call.22
+    847:get-tuple-element.980
+    848:bitcast.2238.0
+    849:bitcast.3092.0
+    850:custom-call.26
+    851:get-tuple-element.765.0
+    852:loop_reduce_fusion.2
+    853:bitcast.3078.0
+    854:gemm_fusion_dot.178
+    855:get-tuple-element.803.0
+    856:get-tuple-element.804.0
+    857:get-tuple-element.784.0
+    858:bitcast.3487
+    859:bitcast.2228.0
+    860:get-tuple-element.763.0
+    861:bitcast.3486
+    862:get-tuple-element.767.0
+    863:bitcast.3485
+    864:get-tuple-element.797.0
+    865:get-tuple-element.752.0
+    866:bitcast.3484
+    867:param_0.3856
+    868:param_1.4399
+    869:param_2.2798
+    870:param_3.2150
+    871:param_4.1269
+    872:param_5.1040
+    873:param_6.784
+    874:param_7.497
+    875:param_8.311
+    876:reduce-scatter.26
+    877:reduce-scatter-start.2
+    878:param.6
+    879:copy.336
+    880:param.4
+    881:loop_add_fusion.9
+    882:loop_select_fusion.10
+    883:loop_multiply_fusion.18
+    884:param.38
+    885:loop_select_subtract_fusion
+    886:input_transpose_fusion.6
+    887:get-tuple-element.981
+    888:input_reduce_fusion.67
+    889:get-tuple-element.979
+    890:input_reduce_fusion.64
+    891:get-tuple-element.987
+    892:input_reduce_fusion.65
+    893:get-tuple-element.550.0
+    894:input_reduce_fusion.26
+    895:get-tuple-element.549.0
+    896:input_reduce_fusion.27
+    897:get-tuple-element.548.0
+    898:input_reduce_fusion.28
+    899:get-tuple-element.991
+    900:input_reduce_fusion.66
+    901:input_reduce_fusion.44
+    902:input_reduce_fusion.45
+    903:input_reduce_fusion.46
+    904:get-tuple-element.559.0
+    905:input_reduce_fusion.18
+    906:get-tuple-element.557.0
+    907:input_transpose_fusion.13
+    908:input_reduce_fusion.20
+    909:get-tuple-element.553.0
+    910:input_transpose_fusion.8
+    911:input_reduce_fusion.23
+    912:get-tuple-element.552.0
+    913:input_reduce_fusion.24
+    914:get-tuple-element.558.0
+    915:input_reduce_fusion.19
+    916:constant_1362_0
+    917:input_reduce_fusion.80
+    918:input_reduce_fusion.79
+    919:input_reduce_fusion.78
+    920:input_reduce_fusion.88
+    921:wrapped_concatenate.2
+    922:input_reduce_fusion.86
+    923:input_reduce_fusion.83
+    924:input_reduce_fusion.87
+    925:input_reduce_fusion.82
+    926:get-tuple-element.993
+    927:input_reduce_fusion.62
+    928:get-tuple-element.560.0
+    929:input_reduce_fusion.17
+    930:get-tuple-element.551.0
+    931:input_reduce_fusion.25
+    932:reduce-scatter-done.2
+    933:all-reduce-start.4
+    934:get-tuple-element.1143
+    935:bitcast.3488
+    936:input_reduce_fusion.16
+    937:get-tuple-element.1145
+    938:bitcast.3489
+    939:input_reduce_fusion.31
+    940:get-tuple-element.1148
+    941:input_reduce_fusion.34
+    942:get-tuple-element.1146
+    943:input_reduce_fusion.32
+    944:get-tuple-element.1147
+    945:bitcast.3490
+    946:input_reduce_fusion.33
+    947:get-tuple-element.1149
+    948:bitcast.3491
+    949:input_reduce_fusion.35
+    950:get-tuple-element.1150
+    951:input_reduce_fusion.36
+    952:get-tuple-element.1151
+    953:input_reduce_fusion.37
+    954:get-tuple-element.1144
+    955:input_reduce_fusion.30
+    956:get-tuple-element.554.0
+    957:wrapped_transpose.15
+    958:input_reduce_fusion.89
+    959:input_reduce_fusion.81
+    960:input_reduce_fusion.71
+    961:input_reduce_fusion.70
+    962:input_reduce_fusion.69
+    963:input_reduce_fusion.75
+    964:input_reduce_fusion.73
+    965:input_reduce_fusion.74
+    966:input_reduce_fusion.90
+    967:input_reduce_fusion.76
+    968:input_reduce_fusion.72
+    969:get-tuple-element.555.0
+    970:wrapped_transpose.14
+    971:bitcast.3500
+    972:bitcast.3511
+    973:bitcast.3516
+    974:bitcast.3517
+    975:bitcast.3518
+    976:bitcast.3512
+    977:bitcast.3514
+    978:bitcast.3515
+    979:bitcast.3513
+    980:bitcast.3505
+    981:bitcast.3504
+    982:bitcast.3508
+    983:bitcast.3509
+    984:bitcast.3510
+    985:bitcast.3503
+    986:bitcast.3506
+    987:bitcast.3507
+    988:bitcast.3501
+    989:bitcast.3502
+    990:wrapped_concatenate.1
+    991:all-reduce-done.4
+    992:all-reduce-start.3
+    993:get-tuple-element.547.0
+    994:input_reduce_fusion.29
+    995:input_reduce_fusion.22
+    996:input_reduce_fusion.21
+    997:get-tuple-element.1488
+    998:loop_subtract_fusion
+    999:input_reduce_fusion.84
+    1000:input_reduce_fusion.85
+    1001:input_reduce_fusion.77
+    1002:loop_select_fusion.9
+    1003:get-tuple-element.556.0
+    1004:input_reduce_fusion.52
+    1005:wrapped_slice.24
+    1006:wrapped_slice.25
+    1007:wrapped_slice.26
+    1008:wrapped_slice.29
+    1009:all-reduce-done.3
+    1010:wrapped_slice.8
+    1011:wrapped_slice.9
+    1012:wrapped_slice.10
+    1013:wrapped_slice.11
+    1014:wrapped_slice.12
+    1015:wrapped_slice.13
+    1016:wrapped_slice.14
+    1017:wrapped_slice.15
+    1018:wrapped_slice.16
+    1019:wrapped_slice.17
+    1020:wrapped_slice.18
+    1021:wrapped_slice.19
+    1022:wrapped_slice.20
+    1023:wrapped_slice.21
+    1024:wrapped_slice.22
+    1025:wrapped_slice.23
+    1026:wrapped_slice.27
+    1027:wrapped_slice.28
+    1028:wrapped_slice.30
+    1029:input_reduce_fusion.51
+    1030:input_reduce_fusion.54
+    1031:input_reduce_fusion.55
+    1032:input_reduce_fusion.63
+    1033:input_reduce_fusion.53
+    1034:bitcast.3519
+    1035:bitcast.3520
+    1036:bitcast.3521
+    1037:bitcast.3522
+    1038:bitcast.3523
+    1039:bitcast.3524
+    1040:bitcast.3525
+    1041:bitcast.3526
+    1042:bitcast.3527
+    1043:bitcast.3528
+    1044:bitcast.3529
+    1045:bitcast.3530
+    1046:bitcast.3531
+    1047:bitcast.3532
+    1048:bitcast.3533
+    1049:bitcast.3534
+    1050:bitcast.3535
+    1051:bitcast.3536
+    1052:bitcast.3537
+    1053:loop_compare_sqrt_fusion
+    1054:get-tuple-element.996
+    1055:input_reduce_fusion.49
+    1056:get-tuple-element.949
+    1057:get-tuple-element.950
+    1058:loop_select_fusion.6
+    1059:loop_select_fusion.7
+    1060:loop_select_fusion.8
+    1061:loop_select_fusion.3
+    1062:loop_select_fusion.4
+    1063:loop_select_fusion.5
+    1064:param.90
+    1065:param.91
+    1066:input_transpose_fusion.11
+    1067:input_transpose_fusion.9
+    1068:input_transpose_fusion.14
+    1069:get-tuple-element.976
+    1070:get-tuple-element.977
+    1071:get-tuple-element.945
+    1072:input_transpose_fusion.10
+    1073:input_reduce_fusion.10
+    1074:input_transpose_fusion.12
+    1075:input_transpose_fusion.7
+    1076:param.88
+    1077:param.89
+    1078:input_add_reduce_fusion.32
+    1079:param.86
+    1080:param.87
+    1081:input_add_reduce_fusion.33
+    1082:param.44
+    1083:param.45
+    1084:input_transpose_fusion.17
+    1085:input_reduce_fusion.13
+    1086:get-tuple-element.954
+    1087:get-tuple-element.955
+    1088:input_transpose_fusion.16
+    1089:wrapped_transpose.19
+    1090:get-tuple-element.1513
+    1091:get-tuple-element.1540
+    1092:input_add_reduce_fusion.5
+    1093:param.68
+    1094:param.69
+    1095:input_add_reduce_fusion.28
+    1096:wrapped_transpose.16
+    1097:get-tuple-element.1504
+    1098:get-tuple-element.1531
+    1099:input_add_reduce_fusion.13
+    1100:param.66
+    1101:param.67
+    1102:input_add_reduce_fusion.26
+    1103:input_reduce_fusion.15
+    1104:input_reduce_fusion.14
+    1105:get-tuple-element.1503
+    1106:get-tuple-element.1530
+    1107:input_add_reduce_fusion.14
+    1108:input_reduce_fusion.12
+    1109:wrapped_transpose.18
+    1110:wrapped_transpose.21
+    1111:input_reduce_fusion.93
+    1112:input_reduce_fusion.94
+    1113:get-tuple-element.851
+    1114:input_reduce_fusion.132
+    1115:get-tuple-element.890
+    1116:input_reduce_fusion.38
+    1117:get-tuple-element.893
+    1118:input_reduce_fusion.41
+    1119:get-tuple-element.895
+    1120:input_reduce_fusion.39
+    1121:get-tuple-element.1514
+    1122:get-tuple-element.1541
+    1123:input_add_reduce_fusion.4
+    1124:param.64
+    1125:param.65
+    1126:input_add_reduce_fusion.27
+    1127:get-tuple-element.972
+    1128:input_reduce_fusion.110
+    1129:input_reduce_fusion.124
+    1130:input_reduce_fusion.102
+    1131:input_reduce_fusion.123
+    1132:get-tuple-element.898
+    1133:input_reduce_fusion.42
+    1134:get-tuple-element.849
+    1135:input_reduce_fusion.133
+    1136:get-tuple-element.1502
+    1137:get-tuple-element.1529
+    1138:input_add_reduce_fusion.15
+    1139:param.82
+    1140:param.83
+    1141:input_add_reduce_fusion.7
+    1142:get-tuple-element.975
+    1143:input_reduce_fusion.111
+    1144:input_reduce_fusion.101
+    1145:get-tuple-element.862
+    1146:input_reduce_fusion.108
+    1147:get-tuple-element.900
+    1148:input_reduce_fusion.40
+    1149:param.84
+    1150:param.85
+    1151:input_add_reduce_fusion.6
+    1152:get-tuple-element.858
+    1153:input_reduce_fusion.130
+    1154:input_transpose_fusion.22
+    1155:input_reduce_fusion.112
+    1156:input_reduce_fusion.134
+    1157:get-tuple-element.857
+    1158:input_reduce_fusion.109
+    1159:input_reduce_fusion.122
+    1160:get-tuple-element.903
+    1161:input_reduce_fusion.43
+    1162:param.58
+    1163:param.59
+    1164:input_add_reduce_fusion.18
+    1165:param.56
+    1166:param.57
+    1167:input_add_reduce_fusion.19
+    1168:param.74
+    1169:param.75
+    1170:input_add_reduce_fusion.10
+    1171:get-tuple-element.853
+    1172:input_reduce_fusion.131
+    1173:input_reduce_fusion.100
+    1174:get-tuple-element.963
+    1175:input_reduce_fusion.97
+    1176:get-tuple-element.879
+    1177:input_reduce_fusion.105
+    1178:get-tuple-element.962
+    1179:input_reduce_fusion.96
+    1180:get-tuple-element.915
+    1181:input_reduce_fusion.118
+    1182:param.54
+    1183:param.55
+    1184:input_add_reduce_fusion.20
+    1185:param.52
+    1186:param.53
+    1187:input_transpose_fusion.20
+    1188:param.72
+    1189:param.73
+    1190:input_add_reduce_fusion.11
+    1191:get-tuple-element.911
+    1192:input_reduce_fusion.119
+    1193:get-tuple-element.875
+    1194:input_reduce_fusion.127
+    1195:get-tuple-element.961
+    1196:input_reduce_fusion.95
+    1197:get-tuple-element.919
+    1198:input_reduce_fusion.117
+    1199:get-tuple-element.884
+    1200:input_reduce_fusion.104
+    1201:get-tuple-element.959
+    1202:get-tuple-element.960
+    1203:input_transpose_fusion.19
+    1204:param.70
+    1205:param.71
+    1206:input_add_reduce_fusion.12
+    1207:get-tuple-element.880
+    1208:input_reduce_fusion.126
+    1209:input_reduce_fusion.11
+    1210:get-tuple-element.889
+    1211:input_reduce_fusion.103
+    1212:input_reduce_fusion.116
+    1213:param.60
+    1214:param.61
+    1215:input_add_reduce_fusion.17
+    1216:param.42
+    1217:param.43
+    1218:input_add_reduce_fusion.21
+    1219:get-tuple-element.885
+    1220:input_reduce_fusion.125
+    1221:input_reduce_fusion.115
+    1222:get-tuple-element.964
+    1223:input_reduce_fusion.98
+    1224:get-tuple-element.953
+    1225:input_reduce_fusion.92
+    1226:param.40
+    1227:param.41
+    1228:input_add_reduce_fusion.22
+    1229:get-tuple-element.935
+    1230:input_reduce_fusion.114
+    1231:get-tuple-element.907
+    1232:input_reduce_fusion.120
+    1233:get-tuple-element.951
+    1234:input_reduce_fusion.91
+    1235:get-tuple-element.939
+    1236:input_reduce_fusion.113
+    1237:param.78
+    1238:param.79
+    1239:input_add_reduce_fusion.8
+    1240:param.76
+    1241:param.77
+    1242:input_add_reduce_fusion.9
+    1243:param.62
+    1244:param.63
+    1245:input_add_reduce_fusion.34
+    1246:wrapped_transpose.17
+    1247:get-tuple-element.1501
+    1248:get-tuple-element.1528
+    1249:input_add_reduce_fusion.16
+    1250:param.80
+    1251:param.81
+    1252:input_add_reduce_fusion.35
+    1253:wrapped_transpose.20
+    1254:bitcast.3565
+    1255:bitcast.3562
+    1256:bitcast.3561
+    1257:bitcast.3546
+    1258:bitcast.3566
+    1259:bitcast.3567
+    1260:bitcast.3547
+    1261:bitcast.3568
+    1262:bitcast.3548
+    1263:bitcast.3549
+    1264:bitcast.3569
+    1265:bitcast.3550
+    1266:bitcast.3570
+    1267:bitcast.3551
+    1268:bitcast.3571
+    1269:bitcast.3552
+    1270:bitcast.3572
+    1271:bitcast.3553
+    1272:bitcast.3573
+    1273:bitcast.3574
+    1274:bitcast.3554
+    1275:bitcast.3575
+    1276:bitcast.3555
+    1277:bitcast.3576
+    1278:bitcast.3556
+    1279:bitcast.3557
+    1280:bitcast.3577
+    1281:bitcast.3558
+    1282:bitcast.3578
+    1283:bitcast.3559
+    1284:bitcast.3579
+    1285:bitcast.3560
+    1286:bitcast.3580
+    1287:bitcast.3581
+    1288:bitcast.3582
+    1289:bitcast.3563
+    1290:bitcast.3583
+    1291:bitcast.3564
+    1292:bitcast.3584
+    1293:bitcast.3585
+    1294:bitcast.3596
+    1295:bitcast.3601
+    1296:bitcast.3602
+    1297:bitcast.3603
+    1298:bitcast.3597
+    1299:bitcast.3599
+    1300:bitcast.3600
+    1301:bitcast.3598
+    1302:bitcast.3590
+    1303:bitcast.3589
+    1304:bitcast.3593
+    1305:bitcast.3594
+    1306:bitcast.3595
+    1307:bitcast.3588
+    1308:bitcast.3591
+    1309:bitcast.3592
+    1310:bitcast.3586
+    1311:bitcast.3587
+    1312:bitcast.3604
+    1313:wrapped_concatenate.3
+    1314:all-reduce-start.5
+    1315:wrapped_transpose.24
+    1316:get-tuple-element.867
+    1317:input_reduce_fusion.129
+    1318:get-tuple-element.871
+    1319:input_reduce_fusion.128
+    1320:get-tuple-element.1482
+    1321:input_reduce_fusion.50
+    1322:get-tuple-element.905
+    1323:input_reduce_fusion.121
+    1324:get-tuple-element.969
+    1325:input_reduce_fusion.107
+    1326:param.50
+    1327:param.51
+    1328:input_add_reduce_fusion.23
+    1329:param.48
+    1330:param.49
+    1331:input_add_reduce_fusion.24
+    1332:param.46
+    1333:param.47
+    1334:input_add_reduce_fusion.25
+    1335:get-tuple-element.968
+    1336:input_reduce_fusion.106
+    1337:wrapped_transpose.23
+    1338:param.37
+    1339:param.39
+    1340:input_add_reduce_fusion.36
+    1341:wrapped_transpose.22
+    1342:all-reduce-done.5
+    1343:wrapped_slice.70
+    1344:wrapped_slice.71
+    1345:wrapped_slice.72
+    1346:wrapped_slice.73
+    1347:wrapped_slice.74
+    1348:wrapped_slice.75
+    1349:wrapped_slice.76
+    1350:wrapped_slice.77
+    1351:wrapped_slice.78
+    1352:wrapped_slice.79
+    1353:wrapped_slice.80
+    1354:wrapped_slice.81
+    1355:wrapped_slice.82
+    1356:wrapped_slice.83
+    1357:wrapped_slice.84
+    1358:wrapped_slice.85
+    1359:wrapped_slice.86
+    1360:wrapped_slice.87
+    1361:wrapped_slice.88
+    1362:get-tuple-element.967
+    1363:input_reduce_fusion.99
+    1364:wrapped_slice.50
+    1365:bitcast.3644
+    1366:bitcast.3645
+    1367:bitcast.3646
+    1368:bitcast.3647
+    1369:bitcast.3648
+    1370:bitcast.3649
+    1371:bitcast.3650
+    1372:bitcast.3651
+    1373:bitcast.3652
+    1374:bitcast.3653
+    1375:bitcast.3654
+    1376:bitcast.3655
+    1377:bitcast.3656
+    1378:bitcast.3657
+    1379:bitcast.3658
+    1380:bitcast.3659
+    1381:bitcast.3660
+    1382:bitcast.3661
+    1383:bitcast.3662
+    1384:loop_sqrt_fusion
+    1385:wrapped_slice.51
+    1386:wrapped_slice.52
+    1387:wrapped_slice.53
+    1388:wrapped_slice.54
+    1389:wrapped_slice.55
+    1390:wrapped_slice.56
+    1391:wrapped_slice.57
+    1392:wrapped_slice.58
+    1393:wrapped_slice.59
+    1394:wrapped_slice.60
+    1395:wrapped_slice.61
+    1396:wrapped_slice.62
+    1397:wrapped_slice.63
+    1398:wrapped_slice.64
+    1399:wrapped_slice.65
+    1400:wrapped_slice.66
+    1401:wrapped_slice.67
+    1402:wrapped_slice.68
+    1403:wrapped_slice.69
+    1404:bitcast.3624
+    1405:get-tuple-element.561.0
+    1406:loop_add_divide_multiply_fusion
+    1407:bitcast.3625
+    1408:bitcast.3626
+    1409:bitcast.3627
+    1410:bitcast.3628
+    1411:bitcast.3629
+    1412:bitcast.3630
+    1413:bitcast.3631
+    1414:bitcast.3632
+    1415:bitcast.3633
+    1416:bitcast.3634
+    1417:bitcast.3635
+    1418:bitcast.3636
+    1419:bitcast.3637
+    1420:bitcast.3638
+    1421:bitcast.3639
+    1422:bitcast.3640
+    1423:bitcast.3641
+    1424:bitcast.3642
+    1425:bitcast.3643
+    1426:get-tuple-element.923
+    1427:get-tuple-element.927
+    1428:get-tuple-element.931
+    1429:get-tuple-element.943
+    1430:loop_sqrt_fusion.1
+    1431:wrapped_slice.31
+    1432:wrapped_slice.32
+    1433:wrapped_slice.33
+    1434:wrapped_slice.34
+    1435:wrapped_slice.35
+    1436:wrapped_slice.36
+    1437:wrapped_slice.37
+    1438:wrapped_slice.38
+    1439:wrapped_slice.39
+    1440:wrapped_slice.40
+    1441:wrapped_slice.41
+    1442:wrapped_slice.42
+    1443:wrapped_slice.43
+    1444:wrapped_slice.44
+    1445:wrapped_slice.45
+    1446:wrapped_slice.46
+    1447:wrapped_slice.47
+    1448:wrapped_slice.48
+    1449:wrapped_slice.49
+    1450:get-tuple-element.1546
+    1451:wrapped_exponential
+    1452:wrapped_slice.89
+    1453:bitcast.3605
+    1454:bitcast.3606
+    1455:bitcast.3607
+    1456:bitcast.3608
+    1457:bitcast.3609
+    1458:bitcast.3610
+    1459:bitcast.3611
+    1460:bitcast.3612
+    1461:bitcast.3613
+    1462:bitcast.3614
+    1463:bitcast.3615
+    1464:bitcast.3616
+    1465:bitcast.3617
+    1466:bitcast.3618
+    1467:bitcast.3619
+    1468:bitcast.3620
+    1469:bitcast.3621
+    1470:bitcast.3622
+    1471:bitcast.3623
+    1472:get-tuple-element.866
+    1473:get-tuple-element.958
+    1474:get-tuple-element.957
+    1475:get-tuple-element.956
+    1476:get-tuple-element.952
+    1477:loop_sqrt_fusion.2
+    1478:bitcast.3663
+    1479:loop_divide_fusion
+    1480:get-tuple-element.1547
+    1481:get-tuple-element.1548
+    1482:get-tuple-element.1486
+    1483:get-tuple-element.1485
+    1484:get-tuple-element.1484
+    1485:get-tuple-element.1512
+    1486:get-tuple-element.1539
+    1487:get-tuple-element.1483
+    1488:get-tuple-element.1511
+    1489:get-tuple-element.1538
+    1490:get-tuple-element.1510
+    1491:get-tuple-element.1537
+    1492:get-tuple-element.1481
+    1493:get-tuple-element.1509
+    1494:get-tuple-element.1536
+    1495:get-tuple-element.1480
+    1496:get-tuple-element.1508
+    1497:get-tuple-element.1535
+    1498:get-tuple-element.1479
+    1499:get-tuple-element.1507
+    1500:get-tuple-element.1534
+    1501:get-tuple-element.1478
+    1502:get-tuple-element.1506
+    1503:get-tuple-element.1533
+    1504:get-tuple-element.1477
+    1505:get-tuple-element.1505
+    1506:get-tuple-element.1532
+    1507:get-tuple-element.1476
+    1508:get-tuple-element.1475
+    1509:get-tuple-element.1474
+    1510:get-tuple-element.1473
+    1511:get-tuple-element.1472
+    1512:get-tuple-element.1500
+    1513:get-tuple-element.1527
+    1514:get-tuple-element.912
+    1515:bitcast.1883.0
+    1516:get-tuple-element.914
+    1517:bitcast.1888.0
+    1518:get-tuple-element.913
+    1519:bitcast.1893.0
+    1520:get-tuple-element.916
+    1521:bitcast.1878.0
+    1522:get-tuple-element.918
+    1523:bitcast.1887.0
+    1524:get-tuple-element.917
+    1525:bitcast.1892.0
+    1526:get-tuple-element.920
+    1527:bitcast.1873.0
+    1528:get-tuple-element.922
+    1529:bitcast.1886.0
+    1530:get-tuple-element.921
+    1531:bitcast.1891.0
+    1532:get-tuple-element.1467
+    1533:get-tuple-element.1495
+    1534:get-tuple-element.1522
+    1535:get-tuple-element.1466
+    1536:get-tuple-element.1494
+    1537:get-tuple-element.1521
+    1538:get-tuple-element.1465
+    1539:get-tuple-element.1493
+    1540:get-tuple-element.1520
+    1541:get-tuple-element.936
+    1542:bitcast.1868.0
+    1543:get-tuple-element.938
+    1544:bitcast.1885.0
+    1545:get-tuple-element.937
+    1546:bitcast.1890.0
+    1547:get-tuple-element.940
+    1548:bitcast.1863.0
+    1549:get-tuple-element.942
+    1550:bitcast.1884.0
+    1551:get-tuple-element.941
+    1552:bitcast.1889.0
+    1553:get-tuple-element.1461
+    1554:get-tuple-element.1489
+    1555:get-tuple-element.1516
+    1556:tuple.192
+    1557:get-tuple-element.1567
+    1558:get-tuple-element.1568
+    1559:get-tuple-element.1569
+    1560:get-tuple-element.1570
+    1561:get-tuple-element.1571
+    1562:get-tuple-element.1572
+    1563:get-tuple-element.1573
+    1564:get-tuple-element.1574
+    1565:get-tuple-element.1575
+    1566:get-tuple-element.1576
+    1567:get-tuple-element.1577
+    1568:get-tuple-element.1578
+    1569:get-tuple-element.1579
+    1570:get-tuple-element.1580
+    1571:get-tuple-element.1581
+    1572:get-tuple-element.1582
+    1573:get-tuple-element.1583
+    1574:get-tuple-element.1584
+    1575:get-tuple-element.1585
+    1576:get-tuple-element.1586
+    1577:get-tuple-element.1587
+    1578:get-tuple-element.1588
+    1579:get-tuple-element.1589
+    1580:get-tuple-element.1590
+    1581:get-tuple-element.1591
+    1582:get-tuple-element.1592
+    1583:get-tuple-element.1593
+    1584:get-tuple-element.1594
+    1585:get-tuple-element.1595
+    1586:get-tuple-element.1596
+    1587:get-tuple-element.1597
+    1588:get-tuple-element.1598
+    1589:get-tuple-element.1599
+    1590:get-tuple-element.1600
+    1591:get-tuple-element.1601
+    1592:get-tuple-element.1602
+    1593:get-tuple-element.1603
+    1594:get-tuple-element.1604
+    1595:get-tuple-element.1605
+    1596:get-tuple-element.1606
+    1597:get-tuple-element.1607
+    1598:get-tuple-element.1608
+    1599:get-tuple-element.1609
+    1600:get-tuple-element.1610
+    1601:get-tuple-element.1611
+    1602:get-tuple-element.1612
+    1603:get-tuple-element.1613
+    1604:get-tuple-element.1614
+    1605:get-tuple-element.1615
+    1606:get-tuple-element.1616
+    1607:get-tuple-element.1617
+    1608:get-tuple-element.1618
+    1609:get-tuple-element.1619
+    1610:get-tuple-element.1620
+    1611:get-tuple-element.1621
+    1612:get-tuple-element.1622
+    1613:get-tuple-element.1623
+    1614:get-tuple-element.1624
+    1615:get-tuple-element.1625
+    1616:get-tuple-element.1626
+    1617:get-tuple-element.1627
+    1618:get-tuple-element.1628
+    1619:get-tuple-element.1629
+    1620:get-tuple-element.1630
+    1621:get-tuple-element.1631
+    1622:get-tuple-element.1632
+    1623:get-tuple-element.1633
+    1624:get-tuple-element.1634
+    1625:get-tuple-element.1635
+    1626:get-tuple-element.1636
+    1627:get-tuple-element.1637
+    1628:get-tuple-element.1638
+    1629:get-tuple-element.1639
+    1630:get-tuple-element.1640
+    1631:get-tuple-element.1641
+    1632:get-tuple-element.1642
+    1633:get-tuple-element.1643
+    1634:get-tuple-element.1644
+    1635:get-tuple-element.1645
+    1636:get-tuple-element.1646
+    1637:get-tuple-element.1647
+    1638:get-tuple-element.1648
+    1639:get-tuple-element.1649
+    1640:get-tuple-element.1650
+    1641:get-tuple-element.1651
+    1642:get-tuple-element.1652
+    1643:get-tuple-element.1653
+    1644:get-tuple-element.1654
+    1645:get-tuple-element.1655
+    1646:get-tuple-element.1656
+    1647:get-tuple-element.1657
+    1648:get-tuple-element.1658
+    1649:get-tuple-element.1659
+    1650:get-tuple-element.1660
+    1651:get-tuple-element.1661
+    1652:copy.431
+    1653:copy.432
+    1654:tuple.199
+  BufferLiveRange:
+    loop_compare_fusion{}:405-406
+    loop_compare_fusion.1{}:157-158
+    reduce-scatter.24{}:574-588
+    reduce-scatter.24{0}:574-590
+    reduce-scatter.24{1}:574-715
+    reduce-scatter.24{2}:574-725
+    reduce-scatter.24{3}:574-728
+    reduce-scatter.24{4}:574-722
+    reduce-scatter.24{5}:574-731
+    reduce-scatter.24{6}:574-719
+    reduce-scatter.25{}:711-745
+    reduce-scatter.25{0}:711-752
+    reduce-scatter.25{1}:711-749
+    reduce-scatter.25{2}:711-759
+    reduce-scatter.25{3}:711-756
+    reduce-scatter.26{}:876-932
+    reduce-scatter.26{0}:876-1085
+    reduce-scatter.26{1}:876-1215
+    reduce-scatter.26{2}:876-1164
+    reduce-scatter.26{3}:876-1167
+    reduce-scatter.26{4}:876-1184
+    reduce-scatter.26{5}:876-1187
+    reduce-scatter.26{6}:876-1103
+    reduce-scatter.26{7}:876-1218
+    reduce-scatter.26{8}:876-1228
+    copy.180{}:160-339
+    loop_add_fusion.2{}:268-342
+    loop_convert_fusion.13{}:217-219
+    loop_convert_fusion.12{}:176-178
+    fusion.504{}:178-197
+    loop_convert_fusion.3{}:162-179
+    loop_convert_fusion.10{}:166-179
+    loop_convert_fusion.9{}:164-179
+    loop_convert_fusion.8{}:168-179
+    all-gather-start.1{}:174-179
+    all-gather-start.1{0}:174-179
+    all-gather-start.1{1}:174-179
+    all-gather-start.1{1,0}:174-197
+    all-gather-start.1{1,1}:174-182
+    all-gather-start.1{1,2}:174-194
+    all-gather-start.1{1,3}:174-215
+    all-gather-start.1{1,4}:174-251
+    all-gather-done.1{}:179-250
+    custom-call.47{}:197-203
+    custom-call.47{0}:197-205
+    custom-call.47{1}:197-197
+    input_concatenate_fusion.1{}:205-276
+    loop_convert_fusion.14{}:184-188
+    custom-call.7{}:182-187
+    custom-call.7{0}:182-190
+    custom-call.7{1}:182-182
+    fusion.516{}:188-194
+    custom-call.31{}:194-198
+    custom-call.31{0}:194-202
+    custom-call.31{1}:194-194
+    loop_convert_fusion.7{}:190-200
+    loop_convert_fusion.7{0}:190-201
+    loop_convert_fusion.7{1}:190-201
+    input_concatenate_fusion.2{}:201-274
+    loop_slice_fusion{}:202-292
+    constant_1775_0{}:206-208
+    constant_1776_0{}:207-208
+    loop_broadcast_fusion.2{}:186-208
+    loop_multiply_fusion.2{}:185-208
+    te_fused_attn_forward_ffi.4{}:208-305
+    te_fused_attn_forward_ffi.4{0}:208-288
+    te_fused_attn_forward_ffi.4{1}:208-307
+    te_fused_attn_forward_ffi.4{2}:208-298
+    te_fused_attn_forward_ffi.4{3}:208-208
+    custom-call.18{}:215-218
+    custom-call.18{0}:215-336
+    custom-call.18{1}:215-215
+    fusion.503{}:219-317
+    loop_convert_fusion.11{}:210-222
+    gemm_fusion_dot.188{}:222-225
+    triton_softmax.15{}:225-293
+    fusion.97{}:228-233
+    fusion.97{0}:228-234
+    fusion.97{1}:228-232
+    wrapped_slice{}:234-237
+    wrapped_slice.1{}:232-237
+    fusion.98{}:237-252
+    fusion.98{0}:237-253
+    fusion.98{1}:237-262
+    fusion.98{2}:237-237
+    loop_compare_fusion.2{}:262-280
+    loop_slice_fusion.1{}:263-271
+    loop_slice_fusion.2{}:264-270
+    loop_reduce_window_fusion{}:270-271
+    loop_add_fusion.1{}:271-280
+    input_transpose_fusion{}:272-280
+    loop_broadcast_fusion{}:269-279
+    loop_broadcast_fusion.1{}:226-251
+    input_concatenate_fusion{}:243-253
+    all-gather-start{}:244-249
+    all-gather-start{1}:244-279
+    input_scatter_fusion.1{}:251-253
+    loop_select_fusion{}:253-277
+    loop_convert_fusion.1{}:246-277
+    loop_convert_fusion.2{}:224-277
+    loop_convert_fusion{}:248-277
+    loop_convert_fusion.5{}:236-277
+    loop_convert_fusion.6{}:230-277
+    loop_convert_fusion.4{}:239-277
+    all-gather-start.2{}:260-277
+    all-gather-start.2{0}:260-277
+    all-gather-start.2{1}:260-277
+    all-gather-start.2{1,0}:260-279
+    all-gather-start.2{1,1}:260-304
+    all-gather-start.2{1,2}:260-302
+    all-gather-start.2{1,3}:260-315
+    all-gather-start.2{1,4}:260-317
+    all-gather-start.2{1,5}:260-312
+    all-gather-start.2{1,6}:260-330
+    all-gather-done.2{}:277-328
+    partition-id.24.0{}:267-279
+    input_scatter_fusion{}:279-280
+    input_multiply_reduce_transpose_fusion{}:280-320
+    input_multiply_reduce_transpose_fusion{0}:280-286
+    input_multiply_reduce_transpose_fusion{1}:280-286
+    input_multiply_reduce_transpose_fusion{2}:280-321
+    loop_convert_slice_fusion{}:286-332
+    loop_convert_slice_fusion{0}:286-290
+    loop_convert_slice_fusion{1}:286-334
+    custom-call.3{}:290-294
+    custom-call.3{0}:290-295
+    custom-call.3{1}:290-290
+    loop_transpose_fusion.1{}:295-304
+    custom-call.42{}:304-309
+    custom-call.42{0}:304-310
+    custom-call.42{1}:304-304
+    custom-call.41{}:302-308
+    custom-call.41{0}:302-310
+    custom-call.41{1}:302-302
+    loop_multiply_fusion.1{}:310-315
+    custom-call.46{}:315-318
+    custom-call.46{0}:315-319
+    custom-call.46{1}:315-315
+    loop_transpose_fusion{}:319-334
+    gemm_fusion_dot.196{}:334-336
+    custom-call.55{}:317-323
+    custom-call.55{0}:317-324
+    custom-call.55{1}:317-317
+    custom-call.54{}:312-322
+    custom-call.54{0}:312-324
+    custom-call.54{1}:312-312
+    loop_multiply_fusion{}:324-330
+    custom-call.28{}:330-335
+    custom-call.28{0}:330-336
+    custom-call.28{1}:330-330
+    loop_add_fusion{}:336-342
+    triton_softmax.13{}:293-299
+    input_reduce_fusion.1{}:299-325
+    input_reduce_fusion.2{}:321-325
+    input_reduce_fusion{}:325-326
+    all-reduce-start{}:326-339
+    loop_dynamic_update_slice_fusion.8{}:339-342
+    loop_dynamic_update_slice_fusion.7{}:276-342
+    loop_dynamic_update_slice_fusion.6{}:274-342
+    loop_dynamic_update_slice_fusion.5{}:292-342
+    loop_dynamic_update_slice_fusion{}:307-342
+    loop_dynamic_update_slice_fusion.4{}:298-342
+    loop_dynamic_update_slice_fusion.3{}:288-342
+    loop_dynamic_update_slice_fusion.2{}:282-342
+    loop_dynamic_update_slice_fusion.1{}:266-342
+    tuple.187{}:341-342
+    copy.218{}:408-759
+    loop_add_fusion.6{}:606-764
+    input_add_reduce_fusion.2{}:411-515
+    input_add_reduce_fusion.2{0}:411-609
+    input_add_reduce_fusion.2{1}:411-611
+    input_add_reduce_fusion.2{2}:411-674
+    loop_convert_fusion.28{}:415-611
+    loop_rsqrt_fusion.1{}:413-611
+    loop_multiply_fusion.3{}:417-678
+    loop_convert_fusion.26{}:419-595
+    gemm_fusion_dot.120{}:422-592
+    fusion.310{}:423-425
+    fusion.95{}:425-428
+    fusion.95{0}:425-427
+    fusion.95{1}:425-429
+    wrapped_slice.2{}:427-431
+    wrapped_slice.3{}:429-431
+    fusion.96{}:431-461
+    fusion.96{0}:431-462
+    fusion.96{1}:431-583
+    fusion.96{2}:431-431
+    loop_compare_fusion.3{}:474-484
+    loop_slice_fusion.3{}:475-479
+    loop_slice_fusion.4{}:476-477
+    loop_reduce_window_fusion.1{}:477-479
+    loop_add_fusion.3{}:479-484
+    input_transpose_fusion.5{}:480-559
+    loop_broadcast_fusion.3{}:478-483
+    partition-id.2.0{}:430-559
+    loop_add_fusion.4{}:432-590
+    loop_broadcast_fusion.4{}:454-460
+    input_concatenate_fusion.5{}:434-590
+    all-gather-start.3{}:435-457
+    all-gather-start.3{0}:435-457
+    all-gather-start.3{1}:435-457
+    all-gather-start.3{1,0}:435-460
+    all-gather-start.3{1,1}:435-559
+    all-gather-done.3{}:457-459
+    input_scatter_fusion.4{}:460-590
+    loop_select_fusion.2{}:462-481
+    loop_convert_fusion.17{}:437-481
+    loop_convert_fusion.15{}:456-481
+    loop_convert_fusion.16{}:439-481
+    loop_convert_fusion.21{}:447-481
+    loop_convert_fusion.22{}:451-481
+    loop_convert_fusion.20{}:449-481
+    loop_convert_fusion.23{}:445-481
+    loop_convert_fusion.25{}:441-481
+    loop_convert_fusion.24{}:443-481
+    loop_convert_fusion.19{}:453-481
+    all-gather-start.4{}:473-481
+    all-gather-start.4{0}:473-481
+    all-gather-start.4{1}:473-481
+    all-gather-start.4{1,0}:473-483
+    all-gather-start.4{1,1}:473-577
+    all-gather-start.4{1,2}:473-576
+    all-gather-start.4{1,3}:473-519
+    all-gather-start.4{1,4}:473-591
+    all-gather-start.4{1,5}:473-593
+    all-gather-start.4{1,6}:473-540
+    all-gather-start.4{1,7}:473-618
+    all-gather-start.4{1,8}:473-663
+    all-gather-start.4{1,9}:473-646
+    all-gather-start.4{1,10}:473-667
+    all-gather-done.4{}:481-665
+    input_scatter_fusion.3{}:483-484
+    input_multiply_transpose_fusion{}:484-578
+    input_multiply_transpose_fusion{0}:484-547
+    input_multiply_transpose_fusion{1}:484-487
+    input_multiply_transpose_fusion{2}:484-579
+    input_reduce_fusion.9{}:579-584
+    fusion.320{}:584-590
+    loop_transpose_fusion.3{}:583-590
+    constant_1044_0{}:558-590
+    input_convert_slice_transpose_fusion{}:487-586
+    input_convert_slice_transpose_fusion{0}:487-587
+    input_convert_slice_transpose_fusion{1}:487-489
+    input_convert_slice_transpose_fusion{2}:487-497
+    custom-call.2{}:489-492
+    custom-call.2{0}:489-521
+    custom-call.2{1}:489-489
+    loop_transpose_fusion.2{}:493-505
+    custom-call.39{}:505-513
+    custom-call.39{0}:505-514
+    custom-call.39{1}:505-505
+    custom-call.40{}:503-512
+    custom-call.40{0}:503-514
+    custom-call.40{1}:503-503
+    gemm_fusion_dot.123{}:497-500
+    input_transpose_fusion.2{}:500-560
+    custom-call.20{}:508-511
+    custom-call.20{0}:508-514
+    custom-call.20{1}:508-508
+    loop_add_multiply_fusion.1{}:514-528
+    loop_add_multiply_fusion.1{0}:514-577
+    loop_add_multiply_fusion.1{1}:514-576
+    loop_add_multiply_fusion.1{2}:514-560
+    custom-call.45{}:519-522
+    custom-call.45{0}:519-523
+    custom-call.45{1}:519-519
+    input_transpose_fusion.1{}:523-532
+    custom-call.35{}:532-541
+    custom-call.35{0}:532-542
+    custom-call.35{1}:532-532
+    input_transpose_fusion.4{}:542-547
+    input_reduce_fusion.3{}:547-559
+    loop_select_fusion.1{}:559-588
+    input_transpose_fusion.3{}:521-530
+    custom-call.33{}:530-562
+    custom-call.33{0}:530-588
+    custom-call.33{1}:530-530
+    custom-call.34{}:527-561
+    custom-call.34{0}:527-588
+    custom-call.34{1}:527-527
+    gemm_fusion_dot.140{}:560-588
+    custom-call.53{}:536-544
+    custom-call.53{0}:536-546
+    custom-call.53{1}:536-536
+    custom-call.52{}:534-543
+    custom-call.52{0}:534-546
+    custom-call.52{1}:534-534
+    custom-call.15{}:540-545
+    custom-call.15{0}:540-546
+    custom-call.15{1}:540-540
+    loop_add_multiply_fusion{}:546-555
+    loop_add_multiply_fusion{0}:546-550
+    loop_add_multiply_fusion{1}:546-593
+    loop_add_multiply_fusion{2}:546-591
+    custom-call.4{}:554-563
+    custom-call.4{0}:554-588
+    custom-call.4{1}:554-554
+    custom-call.5{}:557-564
+    custom-call.5{0}:557-588
+    custom-call.5{1}:557-557
+    custom-call.49{}:550-565
+    custom-call.49{0}:550-588
+    custom-call.49{1}:550-550
+    reduce-scatter-start{}:575-588
+    reduce-scatter-start{0}:575-588
+    reduce-scatter-start{1}:575-588
+    reduce-scatter-done{}:588-729
+    input_scatter_fusion.2{}:590-592
+    fusion.340{}:592-678
+    custom-call.10{}:595-599
+    custom-call.10{0}:595-602
+    custom-call.10{1}:595-595
+    custom-call.16{}:576-580
+    custom-call.16{0}:576-582
+    custom-call.16{1}:576-576
+    custom-call.17{}:577-581
+    custom-call.17{0}:577-582
+    custom-call.17{1}:577-577
+    loop_transpose_fusion.4{}:582-587
+    custom-call.44{}:587-598
+    custom-call.44{0}:587-602
+    custom-call.44{1}:587-587
+    custom-call.50{}:591-600
+    custom-call.50{0}:591-602
+    custom-call.50{1}:591-591
+    custom-call.51{}:593-601
+    custom-call.51{0}:593-602
+    custom-call.51{1}:593-593
+    input_add_reduce_fusion.1{}:602-610
+    input_add_reduce_fusion.1{0}:602-609
+    input_add_reduce_fusion.1{1}:602-611
+    loop_multiply_fusion.5{}:609-611
+    input_add_reduce_fusion{}:611-684
+    input_add_reduce_fusion{0}:611-685
+    input_add_reduce_fusion{1}:611-700
+    loop_convert_fusion.27{}:510-675
+    loop_dynamic_slice_fusion.1{}:491-631
+    loop_dynamic_slice_fusion.2{}:499-631
+    loop_dynamic_slice_fusion.3{}:604-631
+    constant_1103_0{}:629-631
+    constant_1104_0{}:630-631
+    loop_dynamic_slice_fusion{}:613-631
+    loop_dynamic_slice_fusion.4{}:620-631
+    loop_dynamic_slice_fusion.5{}:597-700
+    custom-call.37{}:618-621
+    custom-call.37{0}:618-631
+    custom-call.37{1}:618-618
+    loop_multiply_fusion.7{}:605-631
+    te_fused_attn_backward_ffi.7{}:631-641
+    te_fused_attn_backward_ffi.7{0}:631-661
+    te_fused_attn_backward_ffi.7{1}:631-639
+    te_fused_attn_backward_ffi.7{2}:631-639
+    te_fused_attn_backward_ffi.7{3}:631-631
+    te_fused_attn_backward_ffi.7{4}:631-631
+    te_fused_attn_backward_ffi.7{5}:631-631
+    loop_add_fusion.5{}:607-637
+    loop_gather_multiply_fusion{}:637-656
+    loop_gather_multiply_fusion{0}:637-657
+    loop_gather_multiply_fusion{1}:637-642
+    loop_transpose_fusion.6{}:657-660
+    loop_rsqrt_fusion{}:516-675
+    loop_multiply_fusion.4{}:520-691
+    custom-call.6{}:634-647
+    custom-call.6{0}:634-673
+    custom-call.6{1}:634-634
+    input_concatenate_fusion.6{}:639-695
+    gemm_fusion_dot.133{}:646-673
+    input_reduce_fusion.5{}:649-654
+    input_reduce_fusion.5{0}:649-655
+    input_reduce_fusion.5{1}:649-655
+    loop_multiply_rsqrt_fusion{}:655-659
+    loop_multiply_rsqrt_fusion{0}:655-660
+    loop_multiply_rsqrt_fusion{1}:655-673
+    input_concatenate_fusion.3{}:660-691
+    custom-call.65{}:663-671
+    custom-call.65{0}:663-675
+    custom-call.65{1}:663-663
+    loop_convert_fusion.18{}:642-651
+    loop_convert_fusion.18{0}:642-652
+    loop_convert_fusion.18{1}:642-652
+    loop_transpose_fusion.5{}:652-661
+    input_concatenate_fusion.4{}:661-669
+    custom-call.29{}:667-670
+    custom-call.29{0}:667-675
+    custom-call.29{1}:667-667
+    input_reduce_fusion.4{}:672-674
+    loop_multiply_fusion.6{}:674-675
+    input_add_reduce_fusion.3{}:675-761
+    input_add_reduce_fusion.3{0}:675-764
+    input_add_reduce_fusion.3{1}:675-683
+    gemm_fusion_dot.211{}:678-679
+    loop_reduce_fusion.1{}:679-687
+    input_reduce_fusion.7{}:685-687
+    input_reduce_fusion.6{}:683-687
+    input_multiply_reduce_fusion{}:673-692
+    input_multiply_reduce_fusion{0}:673-695
+    input_multiply_reduce_fusion{1}:673-681
+    input_reduce_fusion.8{}:681-687
+    wrapped_concatenate{}:687-688
+    all-reduce-start.1{}:688-737
+    wrapped_slice.4{}:736-744
+    loop_dynamic_update_slice_fusion.19{}:744-764
+    loop_dynamic_update_slice_fusion.11{}:715-764
+    loop_dynamic_update_slice_fusion.12{}:725-764
+    loop_dynamic_update_slice_fusion.13{}:728-764
+    loop_dynamic_update_slice_fusion.15{}:722-764
+    loop_dynamic_update_slice_fusion.16{}:731-764
+    loop_dynamic_update_slice_fusion.10{}:719-764
+    wrapped_slice.5{}:732-735
+    loop_dynamic_update_slice_fusion.20{}:735-764
+    wrapped_slice.6{}:733-741
+    loop_dynamic_update_slice_fusion.21{}:741-764
+    wrapped_slice.7{}:737-739
+    loop_dynamic_update_slice_fusion.22{}:739-764
+    gemm_fusion_dot.147{}:700-745
+    custom-call.21{}:669-704
+    custom-call.21{0}:669-745
+    custom-call.21{1}:669-669
+    custom-call.23{}:691-696
+    custom-call.23{0}:691-697
+    custom-call.23{1}:691-691
+    loop_reduce_fusion{}:697-745
+    custom-call.25{}:695-702
+    custom-call.25{0}:695-745
+    custom-call.25{1}:695-695
+    reduce-scatter-start.1{}:712-745
+    reduce-scatter-start.1{0}:712-745
+    reduce-scatter-start.1{1}:712-745
+    reduce-scatter-done.1{}:745-757
+    loop_dynamic_update_slice_fusion.9{}:752-764
+    loop_dynamic_update_slice_fusion.14{}:749-764
+    loop_dynamic_update_slice_fusion.18{}:759-764
+    loop_dynamic_update_slice_fusion.17{}:756-764
+    tuple.190{}:763-764
+    param.4{}:0-881
+    loop_add_fusion.9{}:881-1655
+    param.5{}:0-1340
+    param.38{}:0-885
+    loop_select_subtract_fusion{}:885-1071
+    loop_select_subtract_fusion{0}:885-1340
+    loop_select_subtract_fusion{1}:885-1655
+    loop_subtract_fusion{}:998-1340
+    param.6{}:0-879
+    copy.336{}:879-883
+    loop_multiply_fusion.18{}:883-1340
+    param.39{}:0-1340
+    param.9{}:0-1655
+    loop_convert_fusion.29{}:25-844
+    constant_1351_0{}:113-114
+    copy.430{}:114-403
+    param.7{}:0-1655
+    input_compare_reduce_fusion{}:354-363
+    input_compare_reduce_fusion{0}:354-361
+    input_compare_reduce_fusion{1}:354-1002
+    all-reduce-start.2{}:361-1655
+    wrapped_convert{}:346-382
+    copy.169{}:137-155
+    param.8{}:0-1334
+    wrapped_convert.1{}:108-784
+    param.10{}:0-1072
+    input_transpose_fusion.15{}:11-55
+    param.12{}:0-1184
+    wrapped_convert.2{}:19-55
+    param.15{}:0-1167
+    wrapped_convert.3{}:23-55
+    param.16{}:0-1164
+    wrapped_convert.4{}:21-55
+    param.17{}:0-1203
+    input_transpose_fusion.21{}:9-55
+    param.19{}:0-1218
+    wrapped_convert.5{}:17-55
+    param.18{}:0-1228
+    wrapped_convert.6{}:15-55
+    param.20{}:0-1088
+    input_transpose_fusion.18{}:7-55
+    param.35{}:0-1215
+    wrapped_convert.7{}:13-55
+    all-gather-start.5{}:51-55
+    all-gather-start.5{0}:51-55
+    all-gather-start.5{1}:51-55
+    all-gather-start.5{1,0}:51-58
+    all-gather-start.5{1,1}:51-76
+    all-gather-start.5{1,2}:51-73
+    all-gather-start.5{1,3}:51-85
+    all-gather-start.5{1,4}:51-100
+    all-gather-start.5{1,5}:51-119
+    all-gather-start.5{1,6}:51-117
+    all-gather-start.5{1,7}:51-130
+    all-gather-start.5{1,8}:51-374
+    all-gather-start.5{1,9}:51-779
+    all-gather-start.5{1,10}:51-776
+    all-gather-start.5{1,11}:51-769
+    all-gather-start.5{1,12}:51-789
+    all-gather-start.5{1,13}:51-819
+    all-gather-start.5{1,14}:51-806
+    all-gather-start.5{1,15}:51-823
+    all-gather-done.5{}:55-821
+    custom-call.61{}:58-61
+    custom-call.61{0}:58-831
+    custom-call.61{1}:58-58
+    param.11{}:0-1331
+    wrapped_convert.8{}:64-831
+    input_reduce_fusion.60{}:62-830
+    loop_rsqrt_fusion.4{}:65-831
+    loop_multiply_fusion.11{}:66-846
+    custom-call.48{}:76-80
+    custom-call.48{0}:76-81
+    custom-call.48{1}:76-76
+    loop_add_fusion.8{}:0-27
+    param.13{}:0-1655
+    loop_gather_fusion{}:27-809
+    input_concatenate_fusion.9{}:81-794
+    custom-call.8{}:73-77
+    custom-call.8{0}:73-86
+    custom-call.8{1}:73-73
+    param.14{}:0-1328
+    fusion.1018{}:79-85
+    custom-call.32{}:85-87
+    custom-call.32{0}:85-91
+    custom-call.32{1}:85-85
+    loop_convert_fusion.30{}:86-90
+    loop_convert_fusion.30{0}:86-91
+    loop_convert_fusion.30{1}:86-91
+    input_concatenate_fusion.10{}:91-794
+    loop_slice_fusion.5{}:88-794
+    constant_1477_0{}:92-794
+    constant_1478_0{}:93-794
+    loop_broadcast_fusion.21{}:69-94
+    loop_multiply_fusion.17{}:70-794
+    te_fused_attn_forward_ffi.0{}:94-793
+    te_fused_attn_forward_ffi.0{0}:94-854
+    te_fused_attn_forward_ffi.0{1}:94-794
+    te_fused_attn_forward_ffi.0{2}:94-794
+    te_fused_attn_forward_ffi.0{3}:94-94
+    custom-call.19{}:100-105
+    custom-call.19{0}:100-106
+    custom-call.19{1}:100-100
+    input_add_reduce_fusion.29{}:106-111
+    input_add_reduce_fusion.29{0}:106-783
+    input_add_reduce_fusion.29{1}:106-784
+    loop_rsqrt_fusion.3{}:110-784
+    loop_multiply_fusion.10{}:112-829
+    custom-call.58{}:119-123
+    custom-call.58{0}:119-124
+    custom-call.58{1}:119-119
+    custom-call.57{}:117-122
+    custom-call.57{0}:117-124
+    custom-call.57{1}:117-117
+    loop_multiply_fusion.8{}:124-130
+    custom-call.36{}:130-133
+    custom-call.36{0}:130-134
+    custom-call.36{1}:130-130
+    wrapped_add{}:134-155
+    loop_broadcast_fusion.7{}:143-155
+    loop_broadcast_fusion.22{}:54-147
+    loop_broadcast_fusion.22{0}:54-155
+    loop_broadcast_fusion.22{1}:54-155
+    loop_broadcast_fusion.23{}:1-149
+    loop_broadcast_fusion.23{0}:1-155
+    loop_broadcast_fusion.23{1}:1-155
+    loop_broadcast_fusion.8{}:95-155
+    loop_broadcast_fusion.20{}:141-155
+    loop_broadcast_fusion.24{}:2-151
+    loop_broadcast_fusion.24{0}:2-155
+    loop_broadcast_fusion.24{1}:2-155
+    param.21{}:0-1242
+    wrapped_transpose{}:126-764
+    param.22{}:0-1239
+    wrapped_transpose.1{}:132-764
+    param.23{}:0-1151
+    wrapped_transpose.2{}:34-764
+    loop_broadcast_fusion.6{}:28-796
+    param.24{}:0-1252
+    wrapped_transpose.3{}:136-764
+    param.25{}:0-1092
+    wrapped_transpose.4{}:68-764
+    param.26{}:0-1123
+    wrapped_transpose.5{}:60-764
+    param.27{}:0-1141
+    wrapped_transpose.6{}:40-764
+    param.28{}:0-1249
+    wrapped_transpose.7{}:102-764
+    partition-id.14.0{}:103-140
+    loop_broadcast_fusion.5{}:139-342
+    wrapped_iota{}:138-342
+    loop_add_fusion.7{}:140-342
+    wrapped_iota.1{}:142-342
+    wrapped_iota.2{}:104-342
+    param.29{}:0-1138
+    wrapped_transpose.8{}:32-764
+    param.30{}:0-1107
+    wrapped_transpose.9{}:53-764
+    param.31{}:0-1099
+    wrapped_transpose.10{}:30-764
+    param.32{}:0-1206
+    wrapped_transpose.11{}:36-764
+    param.33{}:0-1190
+    wrapped_transpose.12{}:38-764
+    param.34{}:0-1170
+    wrapped_transpose.13{}:121-764
+    tuple.185{}:154-155
+    input_reduce_fusion.59{}:344-381
+    loop_rsqrt_fusion.2{}:347-382
+    loop_multiply_fusion.13{}:348-836
+    custom-call.12{}:352-355
+    custom-call.12{0}:352-370
+    custom-call.12{1}:352-352
+    input_reduce_fusion.48{}:356-357
+    input_reduce_fusion.135{}:357-1002
+    input_reduce_fusion.47{}:358-359
+    input_reduce_fusion.68{}:359-370
+    loop_add_log_select_fusion{}:364-1054
+    loop_add_log_select_fusion{0}:364-370
+    loop_add_log_select_fusion{1}:364-1055
+    loop_add_log_select_fusion{2}:364-370
+    loop_add_log_select_fusion{3}:364-1002
+    param.36{}:0-1655
+    input_convert_reduce_fusion{}:370-926
+    input_convert_reduce_fusion{0}:370-927
+    input_convert_reduce_fusion{1}:370-836
+    custom-call.64{}:374-376
+    custom-call.64{0}:374-382
+    custom-call.64{1}:374-374
+    input_reduce_fusion.56{}:377-381
+    loop_multiply_fusion.14{}:381-382
+    input_convert_reduce_fusion.1{}:382-899
+    input_convert_reduce_fusion.1{0}:382-900
+    input_convert_reduce_fusion.1{1}:382-403
+    loop_broadcast_fusion.9{}:378-403
+    loop_broadcast_fusion.10{}:3-397
+    loop_broadcast_fusion.10{0}:3-403
+    loop_broadcast_fusion.10{1}:3-403
+    loop_broadcast_fusion.11{}:5-403
+    loop_broadcast_fusion.12{}:4-399
+    loop_broadcast_fusion.12{0}:4-403
+    loop_broadcast_fusion.12{1}:4-403
+    loop_broadcast_fusion.19{}:349-403
+    loop_broadcast_fusion.13{}:380-401
+    loop_broadcast_fusion.13{0}:380-403
+    loop_broadcast_fusion.13{1}:380-403
+    loop_broadcast_fusion.14{}:379-403
+    loop_broadcast_fusion.15{}:365-403
+    loop_broadcast_fusion.16{}:41-403
+    loop_broadcast_fusion.17{}:375-403
+    loop_broadcast_fusion.18{}:371-403
+    tuple.188{}:402-403
+    custom-call.59{}:384-771
+    custom-call.59{0}:384-773
+    custom-call.59{1}:384-384
+    custom-call.60{}:386-772
+    custom-call.60{0}:386-773
+    custom-call.60{1}:386-386
+    custom-call.27{}:769-770
+    custom-call.27{0}:769-773
+    custom-call.27{1}:769-769
+    loop_add_multiply_fusion.2{}:773-832
+    loop_add_multiply_fusion.2{0}:773-834
+    loop_add_multiply_fusion.2{1}:773-825
+    loop_add_multiply_fusion.2{2}:773-829
+    custom-call.13{}:779-781
+    custom-call.13{0}:779-784
+    custom-call.13{1}:779-779
+    custom-call.14{}:776-780
+    custom-call.14{0}:776-784
+    custom-call.14{1}:776-776
+    input_reduce_fusion.57{}:782-783
+    loop_multiply_fusion.15{}:783-784
+    input_add_reduce_fusion.30{}:784-891
+    input_add_reduce_fusion.30{0}:784-854
+    input_add_reduce_fusion.30{1}:784-892
+    custom-call.38{}:789-790
+    custom-call.38{0}:789-794
+    custom-call.38{1}:789-789
+    te_fused_attn_backward_ffi.0{}:794-799
+    te_fused_attn_backward_ffi.0{0}:794-817
+    te_fused_attn_backward_ffi.0{1}:794-809
+    te_fused_attn_backward_ffi.0{2}:794-800
+    te_fused_attn_backward_ffi.0{3}:794-794
+    te_fused_attn_backward_ffi.0{4}:794-794
+    te_fused_attn_backward_ffi.0{5}:794-794
+    loop_multiply_fusion.9{}:809-813
+    loop_transpose_fusion.8{}:813-816
+    custom-call.9{}:802-807
+    custom-call.9{0}:802-840
+    custom-call.9{1}:802-802
+    input_concatenate_fusion.11{}:800-850
+    gemm_fusion_dot.172{}:806-840
+    input_reduce_fusion.61{}:808-811
+    input_reduce_fusion.61{0}:808-812
+    input_reduce_fusion.61{1}:808-812
+    loop_multiply_rsqrt_fusion.1{}:812-815
+    loop_multiply_rsqrt_fusion.1{0}:812-816
+    loop_multiply_rsqrt_fusion.1{1}:812-840
+    input_concatenate_fusion.7{}:816-839
+    custom-call.66{}:819-827
+    custom-call.66{0}:819-831
+    custom-call.66{1}:819-819
+    loop_multiply_fusion.12{}:796-797
+    loop_transpose_fusion.7{}:797-817
+    input_concatenate_fusion.8{}:817-846
+    custom-call.30{}:823-826
+    custom-call.30{0}:823-831
+    custom-call.30{1}:823-823
+    input_reduce_fusion.58{}:828-830
+    loop_multiply_fusion.16{}:830-831
+    input_add_reduce_fusion.31{}:831-889
+    input_add_reduce_fusion.31{0}:831-844
+    input_add_reduce_fusion.31{1}:831-890
+    custom-call.11{}:844-865
+    custom-call.11{0}:844-932
+    custom-call.11{1}:844-844
+    custom-call.56{}:836-864
+    custom-call.56{0}:836-932
+    custom-call.56{1}:836-836
+    input_multiply_reduce_fusion.1{}:840-887
+    input_multiply_reduce_fusion.1{0}:840-850
+    input_multiply_reduce_fusion.1{1}:840-888
+    custom-call.26{}:850-862
+    custom-call.26{0}:850-932
+    custom-call.26{1}:850-850
+    custom-call.24{}:839-851
+    custom-call.24{0}:839-852
+    custom-call.24{1}:839-839
+    loop_reduce_fusion.2{}:852-932
+    custom-call.22{}:846-860
+    custom-call.22{0}:846-932
+    custom-call.22{1}:846-846
+    gemm_fusion_dot.178{}:854-932
+    custom-call.43{}:834-857
+    custom-call.43{0}:834-932
+    custom-call.43{1}:834-834
+    custom-call.63{}:829-856
+    custom-call.63{0}:829-932
+    custom-call.63{1}:829-829
+    custom-call.62{}:825-855
+    custom-call.62{0}:825-932
+    custom-call.62{1}:825-825
+    reduce-scatter-start.2{}:877-932
+    reduce-scatter-start.2{0}:877-932
+    reduce-scatter-start.2{1}:877-932
+    reduce-scatter-done.2{}:932-954
+    input_reduce_fusion.16{}:936-966
+    input_reduce_fusion.90{}:966-1313
+    input_reduce_fusion.17{}:929-958
+    input_reduce_fusion.89{}:958-1313
+    input_reduce_fusion.18{}:905-920
+    input_reduce_fusion.88{}:920-1313
+    input_reduce_fusion.19{}:915-924
+    input_reduce_fusion.87{}:924-1313
+    input_transpose_fusion.13{}:907-908
+    input_reduce_fusion.20{}:908-922
+    input_reduce_fusion.86{}:922-1313
+    input_transpose_fusion.8{}:910-911
+    input_reduce_fusion.23{}:911-923
+    input_reduce_fusion.83{}:923-1313
+    input_reduce_fusion.24{}:913-925
+    input_reduce_fusion.82{}:925-1313
+    input_reduce_fusion.25{}:931-959
+    input_reduce_fusion.81{}:959-1313
+    input_reduce_fusion.26{}:894-901
+    input_reduce_fusion.44{}:901-917
+    input_reduce_fusion.80{}:917-1313
+    input_reduce_fusion.27{}:896-902
+    input_reduce_fusion.45{}:902-918
+    input_reduce_fusion.79{}:918-1313
+    input_reduce_fusion.28{}:898-903
+    input_reduce_fusion.46{}:903-919
+    input_reduce_fusion.78{}:919-1313
+    input_reduce_fusion.30{}:955-967
+    input_reduce_fusion.76{}:967-1313
+    input_reduce_fusion.31{}:939-963
+    input_reduce_fusion.75{}:963-1313
+    input_reduce_fusion.32{}:943-965
+    input_reduce_fusion.74{}:965-1313
+    input_reduce_fusion.33{}:946-964
+    input_reduce_fusion.73{}:964-1313
+    input_reduce_fusion.34{}:941-968
+    input_reduce_fusion.72{}:968-1313
+    input_reduce_fusion.35{}:949-960
+    input_reduce_fusion.71{}:960-1313
+    input_reduce_fusion.36{}:951-961
+    input_reduce_fusion.70{}:961-1313
+    input_reduce_fusion.37{}:953-962
+    input_reduce_fusion.69{}:962-1313
+    wrapped_concatenate.1{}:990-992
+    all-reduce-start.3{}:992-1028
+    wrapped_slice.8{}:1010-1053
+    wrapped_slice.9{}:1011-1053
+    wrapped_slice.10{}:1012-1053
+    wrapped_slice.11{}:1013-1053
+    wrapped_slice.12{}:1014-1053
+    input_reduce_fusion.52{}:1004-1384
+    wrapped_transpose.14{}:970-1239
+    input_reduce_fusion.21{}:996-1000
+    input_reduce_fusion.85{}:1000-1384
+    wrapped_transpose.15{}:957-1242
+    input_reduce_fusion.22{}:995-999
+    input_reduce_fusion.84{}:999-1384
+    wrapped_slice.13{}:1015-1053
+    wrapped_slice.14{}:1016-1053
+    wrapped_slice.15{}:1017-1053
+    wrapped_slice.16{}:1018-1053
+    wrapped_slice.17{}:1019-1053
+    wrapped_slice.18{}:1020-1053
+    input_reduce_fusion.29{}:994-1001
+    input_reduce_fusion.77{}:1001-1384
+    wrapped_slice.19{}:1021-1053
+    wrapped_slice.20{}:1022-1053
+    wrapped_slice.21{}:1023-1053
+    wrapped_slice.22{}:1024-1053
+    wrapped_slice.23{}:1025-1053
+    input_reduce_fusion.67{}:888-921
+    input_reduce_fusion.64{}:890-921
+    input_reduce_fusion.65{}:892-921
+    input_reduce_fusion.66{}:900-921
+    wrapped_concatenate.2{}:921-933
+    all-reduce-start.4{}:933-1008
+    wrapped_slice.24{}:1005-1328
+    input_reduce_fusion.53{}:1033-1384
+    wrapped_slice.25{}:1006-1331
+    input_reduce_fusion.54{}:1030-1384
+    wrapped_slice.26{}:1007-1334
+    input_reduce_fusion.55{}:1031-1384
+    wrapped_slice.27{}:1026-1053
+    wrapped_slice.28{}:1027-1053
+    wrapped_slice.29{}:1008-1340
+    input_reduce_fusion.63{}:1032-1384
+    wrapped_slice.30{}:1028-1053
+    loop_compare_sqrt_fusion{}:1053-1057
+    loop_compare_sqrt_fusion{0}:1053-1340
+    loop_compare_sqrt_fusion{1}:1053-1340
+    param.37{}:0-1340
+    input_add_reduce_fusion.36{}:1340-1555
+    input_add_reduce_fusion.36{0}:1340-1430
+    input_add_reduce_fusion.36{1}:1340-1655
+    input_add_reduce_fusion.36{2}:1340-1655
+    input_add_reduce_fusion.36{3}:1340-1655
+    input_add_reduce_fusion.36{4}:1340-1477
+    param.41{}:0-1228
+    param.40{}:0-1228
+    input_add_reduce_fusion.22{}:1228-1551
+    input_add_reduce_fusion.22{0}:1228-1236
+    input_add_reduce_fusion.22{1}:1228-1655
+    input_add_reduce_fusion.22{2}:1228-1655
+    input_add_reduce_fusion.22{3}:1228-1655
+    input_add_reduce_fusion.22{4}:1228-1234
+    param.43{}:0-1218
+    param.42{}:0-1218
+    input_add_reduce_fusion.21{}:1218-1545
+    input_add_reduce_fusion.21{0}:1218-1230
+    input_add_reduce_fusion.21{1}:1218-1655
+    input_add_reduce_fusion.21{2}:1218-1655
+    input_add_reduce_fusion.21{3}:1218-1655
+    input_add_reduce_fusion.21{4}:1218-1225
+    param.45{}:0-1084
+    param.44{}:0-1084
+    input_transpose_fusion.17{}:1084-1087
+    input_transpose_fusion.17{0}:1084-1341
+    input_transpose_fusion.17{1}:1084-1089
+    input_transpose_fusion.16{}:1088-1108
+    wrapped_transpose.16{}:1096-1655
+    param.47{}:0-1334
+    param.46{}:0-1334
+    input_add_reduce_fusion.25{}:1334-1540
+    input_add_reduce_fusion.25{0}:1334-1430
+    input_add_reduce_fusion.25{1}:1334-1655
+    input_add_reduce_fusion.25{2}:1334-1655
+    input_add_reduce_fusion.25{3}:1334-1655
+    input_add_reduce_fusion.25{4}:1334-1477
+    param.49{}:0-1331
+    param.48{}:0-1331
+    input_add_reduce_fusion.24{}:1331-1537
+    input_add_reduce_fusion.24{0}:1331-1430
+    input_add_reduce_fusion.24{1}:1331-1655
+    input_add_reduce_fusion.24{2}:1331-1655
+    input_add_reduce_fusion.24{3}:1331-1655
+    input_add_reduce_fusion.24{4}:1331-1477
+    param.51{}:0-1328
+    param.50{}:0-1328
+    input_add_reduce_fusion.23{}:1328-1534
+    input_add_reduce_fusion.23{0}:1328-1430
+    input_add_reduce_fusion.23{1}:1328-1655
+    input_add_reduce_fusion.23{2}:1328-1655
+    input_add_reduce_fusion.23{3}:1328-1655
+    input_add_reduce_fusion.23{4}:1328-1477
+    param.53{}:0-1187
+    param.52{}:0-1187
+    input_transpose_fusion.20{}:1187-1202
+    input_transpose_fusion.20{0}:1187-1337
+    input_transpose_fusion.20{1}:1187-1253
+    input_transpose_fusion.19{}:1203-1246
+    wrapped_transpose.17{}:1246-1655
+    param.55{}:0-1184
+    param.54{}:0-1184
+    input_add_reduce_fusion.20{}:1184-1530
+    input_add_reduce_fusion.20{0}:1184-1198
+    input_add_reduce_fusion.20{1}:1184-1655
+    input_add_reduce_fusion.20{2}:1184-1655
+    input_add_reduce_fusion.20{3}:1184-1655
+    input_add_reduce_fusion.20{4}:1184-1196
+    param.57{}:0-1167
+    param.56{}:0-1167
+    input_add_reduce_fusion.19{}:1167-1524
+    input_add_reduce_fusion.19{0}:1167-1181
+    input_add_reduce_fusion.19{1}:1167-1655
+    input_add_reduce_fusion.19{2}:1167-1655
+    input_add_reduce_fusion.19{3}:1167-1655
+    input_add_reduce_fusion.19{4}:1167-1179
+    param.59{}:0-1164
+    param.58{}:0-1164
+    input_add_reduce_fusion.18{}:1164-1518
+    input_add_reduce_fusion.18{0}:1164-1192
+    input_add_reduce_fusion.18{1}:1164-1655
+    input_add_reduce_fusion.18{2}:1164-1655
+    input_add_reduce_fusion.18{3}:1164-1655
+    input_add_reduce_fusion.18{4}:1164-1175
+    param.61{}:0-1215
+    param.60{}:0-1215
+    input_add_reduce_fusion.17{}:1215-1513
+    input_add_reduce_fusion.17{0}:1215-1232
+    input_add_reduce_fusion.17{1}:1215-1655
+    input_add_reduce_fusion.17{2}:1215-1655
+    input_add_reduce_fusion.17{3}:1215-1655
+    input_add_reduce_fusion.17{4}:1215-1223
+    param.63{}:0-1245
+    param.62{}:0-1245
+    input_add_reduce_fusion.34{}:1245-1362
+    input_add_reduce_fusion.34{0}:1245-1655
+    input_add_reduce_fusion.34{1}:1245-1655
+    input_add_reduce_fusion.34{2}:1245-1363
+    input_add_reduce_fusion.16{}:1249-1510
+    input_add_reduce_fusion.16{0}:1249-1323
+    input_add_reduce_fusion.16{1}:1249-1655
+    param.64{}:0-1126
+    loop_select_fusion.5{}:1063-1126
+    param.65{}:0-1126
+    input_add_reduce_fusion.27{}:1126-1160
+    input_add_reduce_fusion.27{0}:1126-1655
+    input_add_reduce_fusion.27{1}:1126-1161
+    input_add_reduce_fusion.27{2}:1126-1655
+    input_add_reduce_fusion.15{}:1138-1509
+    input_add_reduce_fusion.15{0}:1138-1148
+    input_add_reduce_fusion.15{1}:1138-1655
+    param.66{}:0-1102
+    loop_select_fusion.4{}:1062-1102
+    param.67{}:0-1102
+    input_add_reduce_fusion.26{}:1102-1132
+    input_add_reduce_fusion.26{0}:1102-1655
+    input_add_reduce_fusion.26{1}:1102-1133
+    input_add_reduce_fusion.26{2}:1102-1655
+    input_add_reduce_fusion.14{}:1107-1508
+    input_add_reduce_fusion.14{0}:1107-1120
+    input_add_reduce_fusion.14{1}:1107-1655
+    loop_select_fusion.3{}:1061-1095
+    param.68{}:0-1095
+    param.69{}:0-1095
+    input_add_reduce_fusion.28{}:1095-1117
+    input_add_reduce_fusion.28{0}:1095-1655
+    input_add_reduce_fusion.28{1}:1095-1118
+    input_add_reduce_fusion.28{2}:1095-1655
+    input_add_reduce_fusion.13{}:1099-1507
+    input_add_reduce_fusion.13{0}:1099-1116
+    input_add_reduce_fusion.13{1}:1099-1655
+    param.71{}:0-1206
+    loop_select_fusion.8{}:1060-1206
+    param.70{}:0-1206
+    input_add_reduce_fusion.12{}:1206-1506
+    input_add_reduce_fusion.12{0}:1206-1220
+    input_add_reduce_fusion.12{1}:1206-1655
+    input_add_reduce_fusion.12{2}:1206-1655
+    input_add_reduce_fusion.12{3}:1206-1655
+    input_add_reduce_fusion.12{4}:1206-1211
+    param.73{}:0-1190
+    loop_select_fusion.7{}:1059-1190
+    param.72{}:0-1190
+    input_add_reduce_fusion.11{}:1190-1503
+    input_add_reduce_fusion.11{0}:1190-1208
+    input_add_reduce_fusion.11{1}:1190-1655
+    input_add_reduce_fusion.11{2}:1190-1655
+    input_add_reduce_fusion.11{3}:1190-1655
+    input_add_reduce_fusion.11{4}:1190-1200
+    param.75{}:0-1170
+    input_transpose_fusion.9{}:1067-1075
+    input_transpose_fusion.7{}:1075-1170
+    param.74{}:0-1170
+    input_add_reduce_fusion.10{}:1170-1500
+    input_add_reduce_fusion.10{0}:1170-1194
+    input_add_reduce_fusion.10{1}:1170-1655
+    input_add_reduce_fusion.10{2}:1170-1655
+    input_add_reduce_fusion.10{3}:1170-1655
+    input_add_reduce_fusion.10{4}:1170-1177
+    param.77{}:0-1242
+    param.76{}:0-1242
+    input_add_reduce_fusion.9{}:1242-1497
+    input_add_reduce_fusion.9{0}:1242-1319
+    input_add_reduce_fusion.9{1}:1242-1655
+    input_add_reduce_fusion.9{2}:1242-1655
+    input_add_reduce_fusion.9{3}:1242-1655
+    input_add_reduce_fusion.9{4}:1242-1336
+    param.79{}:0-1239
+    param.78{}:0-1239
+    input_add_reduce_fusion.8{}:1239-1494
+    input_add_reduce_fusion.8{0}:1239-1317
+    input_add_reduce_fusion.8{1}:1239-1655
+    input_add_reduce_fusion.8{2}:1239-1655
+    input_add_reduce_fusion.8{3}:1239-1655
+    input_add_reduce_fusion.8{4}:1239-1325
+    param.81{}:0-1252
+    input_transpose_fusion.22{}:1154-1252
+    param.80{}:0-1252
+    input_add_reduce_fusion.35{}:1252-1491
+    input_add_reduce_fusion.35{0}:1252-1655
+    input_add_reduce_fusion.35{1}:1252-1655
+    input_add_reduce_fusion.35{2}:1252-1655
+    input_add_reduce_fusion.35{3}:1252-1477
+    param.83{}:0-1141
+    input_transpose_fusion.14{}:1068-1074
+    input_transpose_fusion.12{}:1074-1141
+    param.82{}:0-1141
+    input_add_reduce_fusion.7{}:1141-1489
+    input_add_reduce_fusion.7{0}:1141-1153
+    input_add_reduce_fusion.7{1}:1141-1655
+    input_add_reduce_fusion.7{2}:1141-1655
+    input_add_reduce_fusion.7{3}:1141-1655
+    input_add_reduce_fusion.7{4}:1141-1146
+    param.85{}:0-1151
+    loop_select_fusion.6{}:1058-1151
+    param.84{}:0-1151
+    input_add_reduce_fusion.6{}:1151-1486
+    input_add_reduce_fusion.6{0}:1151-1172
+    input_add_reduce_fusion.6{1}:1151-1655
+    input_add_reduce_fusion.6{2}:1151-1655
+    input_add_reduce_fusion.6{3}:1151-1655
+    input_add_reduce_fusion.6{4}:1151-1158
+    param.87{}:0-1081
+    param.86{}:0-1081
+    input_add_reduce_fusion.33{}:1081-1127
+    input_add_reduce_fusion.33{0}:1081-1655
+    input_add_reduce_fusion.33{1}:1081-1655
+    input_add_reduce_fusion.33{2}:1081-1128
+    input_add_reduce_fusion.5{}:1092-1483
+    input_add_reduce_fusion.5{0}:1092-1114
+    input_add_reduce_fusion.5{1}:1092-1655
+    param.89{}:0-1078
+    param.88{}:0-1078
+    input_add_reduce_fusion.32{}:1078-1142
+    input_add_reduce_fusion.32{0}:1078-1655
+    input_add_reduce_fusion.32{1}:1078-1655
+    input_add_reduce_fusion.32{2}:1078-1143
+    input_add_reduce_fusion.4{}:1123-1482
+    input_add_reduce_fusion.4{0}:1123-1135
+    input_add_reduce_fusion.4{1}:1123-1655
+    input_transpose_fusion.6{}:886-1072
+    param.91{}:0-1066
+    param.90{}:0-1066
+    input_transpose_fusion.11{}:1066-1070
+    input_transpose_fusion.11{0}:1066-1315
+    input_transpose_fusion.11{1}:1066-1110
+    input_transpose_fusion.10{}:1072-1109
+    wrapped_transpose.18{}:1109-1655
+    wrapped_transpose.19{}:1089-1655
+    wrapped_transpose.20{}:1253-1655
+    wrapped_transpose.21{}:1110-1655
+    wrapped_transpose.22{}:1341-1655
+    wrapped_transpose.23{}:1337-1655
+    wrapped_transpose.24{}:1315-1655
+    loop_select_fusion.10{}:882-1655
+    input_reduce_fusion.13{}:1085-1155
+    input_reduce_fusion.112{}:1155-1313
+    input_reduce_fusion.111{}:1143-1313
+    input_reduce_fusion.110{}:1128-1313
+    input_reduce_fusion.109{}:1158-1313
+    input_reduce_fusion.108{}:1146-1313
+    input_reduce_fusion.105{}:1177-1313
+    input_reduce_fusion.104{}:1200-1313
+    input_reduce_fusion.103{}:1211-1313
+    input_reduce_fusion.41{}:1118-1130
+    input_reduce_fusion.102{}:1130-1313
+    input_reduce_fusion.42{}:1133-1144
+    input_reduce_fusion.101{}:1144-1313
+    input_reduce_fusion.43{}:1161-1173
+    input_reduce_fusion.100{}:1173-1313
+    input_reduce_fusion.98{}:1223-1313
+    input_reduce_fusion.97{}:1175-1313
+    input_reduce_fusion.96{}:1179-1313
+    input_reduce_fusion.95{}:1196-1313
+    input_reduce_fusion.14{}:1104-1112
+    input_reduce_fusion.94{}:1112-1313
+    input_reduce_fusion.15{}:1103-1111
+    input_reduce_fusion.93{}:1111-1313
+    input_reduce_fusion.92{}:1225-1313
+    input_reduce_fusion.91{}:1234-1313
+    input_reduce_fusion.62{}:927-1002
+    loop_select_fusion.9{}:1002-1029
+    input_reduce_fusion.51{}:1029-1313
+    input_reduce_fusion.10{}:1073-1156
+    input_reduce_fusion.134{}:1156-1313
+    input_reduce_fusion.133{}:1135-1313
+    input_reduce_fusion.132{}:1114-1313
+    input_reduce_fusion.131{}:1172-1313
+    input_reduce_fusion.130{}:1153-1313
+    input_reduce_fusion.127{}:1194-1313
+    input_reduce_fusion.126{}:1208-1313
+    input_reduce_fusion.125{}:1220-1313
+    input_reduce_fusion.38{}:1116-1129
+    input_reduce_fusion.124{}:1129-1313
+    input_reduce_fusion.39{}:1120-1131
+    input_reduce_fusion.123{}:1131-1313
+    input_reduce_fusion.40{}:1148-1159
+    input_reduce_fusion.122{}:1159-1313
+    input_reduce_fusion.120{}:1232-1313
+    input_reduce_fusion.119{}:1192-1313
+    input_reduce_fusion.118{}:1181-1313
+    input_reduce_fusion.117{}:1198-1313
+    input_reduce_fusion.11{}:1209-1212
+    input_reduce_fusion.116{}:1212-1313
+    input_reduce_fusion.12{}:1108-1221
+    input_reduce_fusion.115{}:1221-1313
+    input_reduce_fusion.114{}:1230-1313
+    input_reduce_fusion.113{}:1236-1313
+    input_reduce_fusion.49{}:1055-1313
+    wrapped_concatenate.3{}:1313-1314
+    all-reduce-start.5{}:1314-1452
+    wrapped_slice.31{}:1431-1477
+    wrapped_slice.32{}:1432-1477
+    wrapped_slice.33{}:1433-1477
+    wrapped_slice.34{}:1434-1477
+    wrapped_slice.35{}:1435-1477
+    input_reduce_fusion.107{}:1325-1477
+    input_reduce_fusion.106{}:1336-1477
+    wrapped_slice.36{}:1436-1477
+    wrapped_slice.37{}:1437-1477
+    wrapped_slice.38{}:1438-1477
+    wrapped_slice.39{}:1439-1477
+    wrapped_slice.40{}:1440-1477
+    wrapped_slice.41{}:1441-1477
+    input_reduce_fusion.99{}:1363-1477
+    wrapped_slice.42{}:1442-1477
+    wrapped_slice.43{}:1443-1477
+    wrapped_slice.44{}:1444-1477
+    wrapped_slice.45{}:1445-1477
+    wrapped_slice.46{}:1446-1477
+    wrapped_slice.47{}:1447-1477
+    wrapped_slice.48{}:1448-1477
+    wrapped_slice.49{}:1449-1477
+    loop_sqrt_fusion.2{}:1477-1655
+    constant_1362_0{}:916-1653
+    wrapped_slice.50{}:1364-1406
+    loop_add_divide_multiply_fusion{}:1406-1481
+    loop_add_divide_multiply_fusion{0}:1406-1655
+    loop_add_divide_multiply_fusion{1}:1406-1655
+    loop_add_divide_multiply_fusion{2}:1406-1655
+    wrapped_slice.51{}:1385-1430
+    wrapped_slice.52{}:1386-1430
+    wrapped_slice.53{}:1387-1430
+    wrapped_slice.54{}:1388-1430
+    wrapped_slice.55{}:1389-1430
+    input_reduce_fusion.50{}:1321-1430
+    input_reduce_fusion.129{}:1317-1430
+    input_reduce_fusion.128{}:1319-1430
+    wrapped_slice.56{}:1390-1430
+    wrapped_slice.57{}:1391-1430
+    wrapped_slice.58{}:1392-1430
+    wrapped_slice.59{}:1393-1430
+    wrapped_slice.60{}:1394-1430
+    wrapped_slice.61{}:1395-1430
+    input_reduce_fusion.121{}:1323-1430
+    wrapped_slice.62{}:1396-1430
+    wrapped_slice.63{}:1397-1430
+    wrapped_slice.64{}:1398-1430
+    wrapped_slice.65{}:1399-1430
+    wrapped_slice.66{}:1400-1430
+    wrapped_slice.67{}:1401-1430
+    wrapped_slice.68{}:1402-1430
+    wrapped_slice.69{}:1403-1430
+    loop_sqrt_fusion.1{}:1430-1655
+    wrapped_exponential{}:1451-1655
+    wrapped_slice.70{}:1343-1384
+    wrapped_slice.71{}:1344-1384
+    wrapped_slice.72{}:1345-1384
+    wrapped_slice.73{}:1346-1384
+    wrapped_slice.74{}:1347-1384
+    wrapped_slice.75{}:1348-1384
+    wrapped_slice.76{}:1349-1384
+    wrapped_slice.77{}:1350-1384
+    wrapped_slice.78{}:1351-1384
+    wrapped_slice.79{}:1352-1384
+    wrapped_slice.80{}:1353-1384
+    wrapped_slice.81{}:1354-1384
+    wrapped_slice.82{}:1355-1384
+    wrapped_slice.83{}:1356-1384
+    wrapped_slice.84{}:1357-1384
+    wrapped_slice.85{}:1358-1384
+    wrapped_slice.86{}:1359-1384
+    wrapped_slice.87{}:1360-1384
+    wrapped_slice.88{}:1361-1384
+    loop_sqrt_fusion{}:1384-1655
+    wrapped_slice.89{}:1452-1479
+    loop_divide_fusion{}:1479-1655
+    tuple.192{}:1556-1651
+    copy.431{}:1652-1655
+    copy.432{}:1653-1655
+    tuple.199{}:1654-1655
+    param.92{}:155-158
+    param.93{}:158-338
+    param.92{0}:155-158
+    param.92{1}:155-158
+    param.92{2}:155-158
+    param.92{3}:155-158
+    param.92{4}:155-158
+    param.92{5}:155-158
+    param.92{6}:155-158
+    param.92{7}:155-158
+    param.92{8}:155-158
+    param.92{9}:155-158
+    param.92{10}:155-158
+    param.93{0}:158-160
+    param.93{1}:158-336
+    param.93{2}:158-339
+    param.93{3}:158-276
+    param.93{4}:158-274
+    param.93{5}:158-292
+    param.93{6}:158-307
+    param.93{7}:158-298
+    param.93{8}:158-288
+    param.93{9}:158-282
+    param.93{10}:158-266
+    while.7{}:342-1405
+    while.7{0}:342-342
+    while.7{1}:342-382
+    while.7{2}:342-1406
+    while.7{3}:342-764
+    while.7{4}:342-764
+    while.7{5}:342-764
+    while.7{6}:342-764
+    while.7{7}:342-764
+    while.7{8}:342-764
+    while.7{9}:342-764
+    while.7{10}:342-764
+    param.3{}:403-406
+    param.2{}:406-758
+    param.3{0}:403-406
+    param.3{1}:403-406
+    param.3{2}:403-406
+    param.3{3}:403-406
+    param.3{4}:403-406
+    param.3{5}:403-406
+    param.3{6}:403-406
+    param.3{7}:403-406
+    param.3{8}:403-406
+    param.3{9}:403-406
+    param.3{10}:403-406
+    param.3{11}:403-406
+    param.3{12}:403-406
+    param.3{13}:403-406
+    param.3{14}:403-406
+    param.3{15}:403-406
+    param.2{0}:406-408
+    param.2{1}:406-611
+    param.2{2}:406-744
+    param.2{3}:406-715
+    param.2{4}:406-725
+    param.2{5}:406-728
+    param.2{6}:406-722
+    param.2{7}:406-731
+    param.2{8}:406-719
+    param.2{9}:406-735
+    param.2{10}:406-741
+    param.2{11}:406-739
+    param.2{12}:406-752
+    param.2{13}:406-749
+    param.2{14}:406-759
+    param.2{15}:406-756
+    while.6{}:764-1003
+    while.6{0}:764-764
+    while.6{1}:764-834
+    while.6{2}:764-1245
+    while.6{3}:764-1063
+    while.6{4}:764-1062
+    while.6{5}:764-1061
+    while.6{6}:764-1060
+    while.6{7}:764-1059
+    while.6{8}:764-1075
+    while.6{9}:764-957
+    while.6{10}:764-970
+    while.6{11}:764-1154
+    while.6{12}:764-1074
+    while.6{13}:764-1058
+    while.6{14}:764-1081
+    while.6{15}:764-1078
+  Live ranges at 324 (peak):
+    loop_convert_fusion.29{}: 3355443200 bytes (cumulative: 3355443200 bytes)
+    loop_dynamic_update_slice_fusion.6{}: 2617245696 bytes (cumulative: 5972688896 bytes)
+    loop_dynamic_update_slice_fusion.7{}: 2617245696 bytes (cumulative: 8589934592 bytes)
+    loop_broadcast_fusion.10{0}: 2399141888 bytes (cumulative: 10989076480 bytes)
+    loop_broadcast_fusion.10{1}: 2399141888 bytes (cumulative: 13388218368 bytes)
+    loop_broadcast_fusion.11{}: 2399141888 bytes (cumulative: 15787360256 bytes)
+    param.29{}: 2399141888 bytes (cumulative: 18186502144 bytes)
+    param.30{}: 2399141888 bytes (cumulative: 20585644032 bytes)
+    param.31{}: 2399141888 bytes (cumulative: 22984785920 bytes)
+    param.64{}: 2399141888 bytes (cumulative: 25383927808 bytes)
+    param.65{}: 2399141888 bytes (cumulative: 27783069696 bytes)
+    param.66{}: 2399141888 bytes (cumulative: 30182211584 bytes)
+    param.67{}: 2399141888 bytes (cumulative: 32581353472 bytes)
+    param.68{}: 2399141888 bytes (cumulative: 34980495360 bytes)
+    param.69{}: 2399141888 bytes (cumulative: 37379637248 bytes)
+    wrapped_transpose.10{}: 2399141888 bytes (cumulative: 39778779136 bytes)
+    wrapped_transpose.8{}: 2399141888 bytes (cumulative: 42177921024 bytes)
+    wrapped_transpose.9{}: 2399141888 bytes (cumulative: 44577062912 bytes)
+    loop_dynamic_update_slice_fusion.1{}: 1744830464 bytes (cumulative: 46321893376 bytes)
+    loop_dynamic_update_slice_fusion.2{}: 1744830464 bytes (cumulative: 48066723840 bytes)
+    loop_dynamic_update_slice_fusion.3{}: 1744830464 bytes (cumulative: 49811554304 bytes)
+    loop_dynamic_update_slice_fusion.5{}: 1744830464 bytes (cumulative: 51556384768 bytes)
+    loop_convert_slice_fusion{1}: 805306368 bytes (cumulative: 52361691136 bytes)
+    all-gather-start.5{1,8}: 419430400 bytes (cumulative: 52781121536 bytes)
+    loop_transpose_fusion{}: 402653184 bytes (cumulative: 53183774720 bytes)
+    param.10{}: 104857600 bytes (cumulative: 53288632320 bytes)
+    param.35{}: 104857600 bytes (cumulative: 53393489920 bytes)
+    param.60{}: 104857600 bytes (cumulative: 53498347520 bytes)
+    param.61{}: 104857600 bytes (cumulative: 53603205120 bytes)
+    param.90{}: 104857600 bytes (cumulative: 53708062720 bytes)
+    param.91{}: 104857600 bytes (cumulative: 53812920320 bytes)
+    input_concatenate_fusion.10{}: 100663296 bytes (cumulative: 53913583616 bytes)
+    input_concatenate_fusion.9{}: 100663296 bytes (cumulative: 54014246912 bytes)
+    custom-call.54{0}: 92274688 bytes (cumulative: 54106521600 bytes)
+    custom-call.55{0}: 92274688 bytes (cumulative: 54198796288 bytes)
+    loop_multiply_fusion{}: 92274688 bytes (cumulative: 54291070976 bytes)
+    loop_broadcast_fusion.16{}: 81788928 bytes (cumulative: 54372859904 bytes)
+    param.23{}: 81788928 bytes (cumulative: 54454648832 bytes)
+    param.84{}: 81788928 bytes (cumulative: 54536437760 bytes)
+    param.85{}: 81788928 bytes (cumulative: 54618226688 bytes)
+    wrapped_transpose.2{}: 81788928 bytes (cumulative: 54700015616 bytes)
+    loop_broadcast_fusion.12{0}: 74973184 bytes (cumulative: 54774988800 bytes)
+    loop_broadcast_fusion.12{1}: 74973184 bytes (cumulative: 54849961984 bytes)
+    param.32{}: 74973184 bytes (cumulative: 54924935168 bytes)
+    param.33{}: 74973184 bytes (cumulative: 54999908352 bytes)
+    param.34{}: 74973184 bytes (cumulative: 55074881536 bytes)
+    param.70{}: 74973184 bytes (cumulative: 55149854720 bytes)
+    param.71{}: 74973184 bytes (cumulative: 55224827904 bytes)
+    param.72{}: 74973184 bytes (cumulative: 55299801088 bytes)
+    param.73{}: 74973184 bytes (cumulative: 55374774272 bytes)
+    param.74{}: 74973184 bytes (cumulative: 55449747456 bytes)
+    param.75{}: 74973184 bytes (cumulative: 55524720640 bytes)
+    wrapped_transpose.11{}: 74973184 bytes (cumulative: 55599693824 bytes)
+    wrapped_transpose.12{}: 74973184 bytes (cumulative: 55674667008 bytes)
+    wrapped_transpose.13{}: 74973184 bytes (cumulative: 55749640192 bytes)
+    custom-call.18{0}: 67108864 bytes (cumulative: 55816749056 bytes)
+    custom-call.61{0}: 67108864 bytes (cumulative: 55883857920 bytes)
+    input_add_reduce_fusion.29{1}: 67108864 bytes (cumulative: 55950966784 bytes)
+    loop_broadcast_fusion.6{}: 67108864 bytes (cumulative: 56018075648 bytes)
+    loop_multiply_fusion.10{}: 67108864 bytes (cumulative: 56085184512 bytes)
+    loop_multiply_fusion.11{}: 67108864 bytes (cumulative: 56152293376 bytes)
+    loop_slice_fusion.5{}: 67108864 bytes (cumulative: 56219402240 bytes)
+    param.93{1}: 67108864 bytes (cumulative: 56286511104 bytes)
+    te_fused_attn_forward_ffi.0{0}: 67108864 bytes (cumulative: 56353619968 bytes)
+    param.27{}: 54525952 bytes (cumulative: 56408145920 bytes)
+    param.82{}: 54525952 bytes (cumulative: 56462671872 bytes)
+    param.83{}: 54525952 bytes (cumulative: 56517197824 bytes)
+    wrapped_transpose.6{}: 54525952 bytes (cumulative: 56571723776 bytes)
+    all-gather-start.5{1,9}: 44826624 bytes (cumulative: 56616550400 bytes)
+    all-gather-start.5{1,10}: 44826624 bytes (cumulative: 56661377024 bytes)
+    all-gather-start.5{1,11}: 44826624 bytes (cumulative: 56706203648 bytes)
+    loop_dynamic_update_slice_fusion{}: 27262976 bytes (cumulative: 56733466624 bytes)
+    param.26{}: 27262976 bytes (cumulative: 56760729600 bytes)
+    param.88{}: 27262976 bytes (cumulative: 56787992576 bytes)
+    param.89{}: 27262976 bytes (cumulative: 56815255552 bytes)
+    wrapped_transpose.5{}: 27262976 bytes (cumulative: 56842518528 bytes)
+    param.25{}: 15335424 bytes (cumulative: 56857853952 bytes)
+    param.86{}: 15335424 bytes (cumulative: 56873189376 bytes)
+    param.87{}: 15335424 bytes (cumulative: 56888524800 bytes)
+    wrapped_transpose.4{}: 15335424 bytes (cumulative: 56903860224 bytes)
+    param.28{}: 13631488 bytes (cumulative: 56917491712 bytes)
+    param.62{}: 13631488 bytes (cumulative: 56931123200 bytes)
+    param.63{}: 13631488 bytes (cumulative: 56944754688 bytes)
+    wrapped_transpose.7{}: 13631488 bytes (cumulative: 56958386176 bytes)
+    all-gather-start.5{1,15}: 12582912 bytes (cumulative: 56970969088 bytes)
+    all-gather-start.2{1,6}: 11534336 bytes (cumulative: 56982503424 bytes)
+    param.18{}: 11206656 bytes (cumulative: 56993710080 bytes)
+    param.19{}: 11206656 bytes (cumulative: 57004916736 bytes)
+    param.20{}: 11206656 bytes (cumulative: 57016123392 bytes)
+    param.40{}: 11206656 bytes (cumulative: 57027330048 bytes)
+    param.41{}: 11206656 bytes (cumulative: 57038536704 bytes)
+    param.42{}: 11206656 bytes (cumulative: 57049743360 bytes)
+    param.43{}: 11206656 bytes (cumulative: 57060950016 bytes)
+    param.44{}: 11206656 bytes (cumulative: 57072156672 bytes)
+    param.45{}: 11206656 bytes (cumulative: 57083363328 bytes)
+    all-gather-start.5{1,12}: 8388608 bytes (cumulative: 57091751936 bytes)
+    all-gather-start.5{1,14}: 4194304 bytes (cumulative: 57095946240 bytes)
+    loop_gather_fusion{}: 4194304 bytes (cumulative: 57100140544 bytes)
+    param.12{}: 3145728 bytes (cumulative: 57103286272 bytes)
+    param.54{}: 3145728 bytes (cumulative: 57106432000 bytes)
+    param.55{}: 3145728 bytes (cumulative: 57109577728 bytes)
+    all-gather-start.5{1,13}: 2359296 bytes (cumulative: 57111937024 bytes)
+    param.17{}: 2097152 bytes (cumulative: 57114034176 bytes)
+    param.52{}: 2097152 bytes (cumulative: 57116131328 bytes)
+    param.53{}: 2097152 bytes (cumulative: 57118228480 bytes)
+    param.16{}: 1048576 bytes (cumulative: 57119277056 bytes)
+    param.58{}: 1048576 bytes (cumulative: 57120325632 bytes)
+    param.59{}: 1048576 bytes (cumulative: 57121374208 bytes)
+    te_fused_attn_forward_ffi.0{1}: 1048576 bytes (cumulative: 57122422784 bytes)
+    param.15{}: 589824 bytes (cumulative: 57123012608 bytes)
+    param.56{}: 589824 bytes (cumulative: 57123602432 bytes)
+    param.57{}: 589824 bytes (cumulative: 57124192256 bytes)
+    loop_add_fusion.7{}: 393216 bytes (cumulative: 57124585472 bytes)
+    loop_broadcast_fusion.5{}: 393216 bytes (cumulative: 57124978688 bytes)
+    wrapped_iota{}: 393216 bytes (cumulative: 57125371904 bytes)
+    param.21{}: 212992 bytes (cumulative: 57125584896 bytes)
+    param.22{}: 212992 bytes (cumulative: 57125797888 bytes)
+    param.76{}: 212992 bytes (cumulative: 57126010880 bytes)
+    param.77{}: 212992 bytes (cumulative: 57126223872 bytes)
+    param.78{}: 212992 bytes (cumulative: 57126436864 bytes)
+    param.79{}: 212992 bytes (cumulative: 57126649856 bytes)
+    wrapped_transpose{}: 212992 bytes (cumulative: 57126862848 bytes)
+    wrapped_transpose.1{}: 212992 bytes (cumulative: 57127075840 bytes)
+    input_add_reduce_fusion.29{0}: 65536 bytes (cumulative: 57127141376 bytes)
+    input_reduce_fusion.60{}: 65536 bytes (cumulative: 57127206912 bytes)
+    loop_rsqrt_fusion.3{}: 65536 bytes (cumulative: 57127272448 bytes)
+    loop_rsqrt_fusion.4{}: 65536 bytes (cumulative: 57127337984 bytes)
+    param.13{}: 65536 bytes (cumulative: 57127403520 bytes)
+    param.36{}: 65536 bytes (cumulative: 57127469056 bytes)
+    param.7{}: 65536 bytes (cumulative: 57127534592 bytes)
+    param.9{}: 65536 bytes (cumulative: 57127600128 bytes)
+    param.24{}: 53248 bytes (cumulative: 57127653376 bytes)
+    param.80{}: 53248 bytes (cumulative: 57127706624 bytes)
+    param.81{}: 53248 bytes (cumulative: 57127759872 bytes)
+    wrapped_transpose.3{}: 53248 bytes (cumulative: 57127813120 bytes)
+    param.11{}: 8192 bytes (cumulative: 57127821312 bytes)
+    param.37{}: 8192 bytes (cumulative: 57127829504 bytes)
+    param.39{}: 8192 bytes (cumulative: 57127837696 bytes)
+    param.46{}: 8192 bytes (cumulative: 57127845888 bytes)
+    param.47{}: 8192 bytes (cumulative: 57127854080 bytes)
+    param.48{}: 8192 bytes (cumulative: 57127862272 bytes)
+    param.49{}: 8192 bytes (cumulative: 57127870464 bytes)
+    param.5{}: 8192 bytes (cumulative: 57127878656 bytes)
+    param.8{}: 8192 bytes (cumulative: 57127886848 bytes)
+    wrapped_convert.1{}: 4096 bytes (cumulative: 57127890944 bytes)
+    wrapped_convert.8{}: 4096 bytes (cumulative: 57127895040 bytes)
+    param.14{}: 2048 bytes (cumulative: 57127897088 bytes)
+    param.50{}: 2048 bytes (cumulative: 57127899136 bytes)
+    param.51{}: 2048 bytes (cumulative: 57127901184 bytes)
+    wrapped_iota.2{}: 1540 bytes (cumulative: 57127902724 bytes)
+    input_reduce_fusion.1{}: 1024 bytes (cumulative: 57127903748 bytes)
+    input_reduce_fusion.2{}: 1024 bytes (cumulative: 57127904772 bytes)
+    loop_dynamic_update_slice_fusion.4{}: 832 bytes (cumulative: 57127905604 bytes)
+    param.93{}: 256 bytes (cumulative: 57127905860 bytes)
+    wrapped_iota.1{}: 256 bytes (cumulative: 57127906116 bytes)
+    loop_multiply_fusion.17{}: 132 bytes (cumulative: 57127906248 bytes)
+    all-gather-done.5{}: 128 bytes (cumulative: 57127906376 bytes)
+    param.93{2}: 104 bytes (cumulative: 57127906480 bytes)
+    all-gather-done.2{}: 56 bytes (cumulative: 57127906536 bytes)
+    te_fused_attn_forward_ffi.0{}: 32 bytes (cumulative: 57127906568 bytes)
+    te_fused_attn_forward_ffi.0{2}: 32 bytes (cumulative: 57127906600 bytes)
+    loop_broadcast_fusion.10{}: 16 bytes (cumulative: 57127906616 bytes)
+    loop_broadcast_fusion.12{}: 16 bytes (cumulative: 57127906632 bytes)
+    loop_convert_slice_fusion{}: 16 bytes (cumulative: 57127906648 bytes)
+    copy.180{}: 4 bytes (cumulative: 57127906652 bytes)
+    copy.430{}: 4 bytes (cumulative: 57127906656 bytes)
+    loop_add_fusion.2{}: 4 bytes (cumulative: 57127906660 bytes)
+    param.38{}: 4 bytes (cumulative: 57127906664 bytes)
+    param.4{}: 4 bytes (cumulative: 57127906668 bytes)
+    param.6{}: 4 bytes (cumulative: 57127906672 bytes)
+    constant_1477_0{}: 0 bytes (cumulative: 57127906672 bytes)
+    constant_1478_0{}: 0 bytes (cumulative: 57127906672 bytes)
+  Stack trace breakdown for peak usage: 57 127 906 672 bytes
+    main.173_spmd (100.0%, total: 57 127 906 672 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      ├── state (27.1%, total: 15 480 981 504 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │   └── params (27.1%, total: 15 480 981 504 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │       └── params (27.1%, total: 15 480 981 504 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │           ├── decoder (26.9%, total: 15 376 123 904 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │           │   ├── moe_layers (26.7%, total: 15 230 738 432 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │           │   │   ├── DeepSeekMoeBlock_0 (26.0%, total: 14 871 953 408 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │           │   │   │   ├── MoeBlock_0 (25.2%, total: 14 422 114 304 bytes, current: 0 bytes, remaining: 57 127 906 672 bytes)
+      │           │   │   │   │   ├── wi_0 (8.4%, total: 4 798 283 776 bytes, current: 4 798 283 776 bytes, remaining: 52 329 622 896 bytes)
+      │           │   │   │   │   ├── wi_1 (8.4%, total: 4 798 283 776 bytes, current: 4 798 283 776 bytes, remaining: 47 531 339 120 bytes)
+      │           │   │   │   │   ├── wo (8.4%, total: 4 798 283 776 bytes, current: 4 798 283 776 bytes, remaining: 42 733 055 344 bytes)
+      │           │   │   │   │   └── gate (0.0%, total: 27 262 976 bytes, current: 0 bytes, remaining: 42 733 055 344 bytes)
+      │           │   │   │   │       └── kernel (0.0%, total: 27 262 976 bytes, current: 27 262 976 bytes, remaining: 42 705 792 368 bytes)
+      │           │   │   │   └── shared_experts (0.8%, total: 449 839 104 bytes, current: 0 bytes, remaining: 42 705 792 368 bytes)
+      │           │   │   │       ├── wi_0 (0.3%, total: 149 946 368 bytes, current: 0 bytes, remaining: 42 705 792 368 bytes)
+      │           │   │   │       │   └── kernel (0.3%, total: 149 946 368 bytes, current: 149 946 368 bytes, remaining: 42 555 846 000 bytes)
+      │           │   │   │       ├── wi_1 (0.3%, total: 149 946 368 bytes, current: 0 bytes, remaining: 42 555 846 000 bytes)
+      │           │   │   │       │   └── kernel (0.3%, total: 149 946 368 bytes, current: 149 946 368 bytes, remaining: 42 405 899 632 bytes)
+      │           │   │   │       └── wo (0.3%, total: 149 946 368 bytes, current: 0 bytes, remaining: 42 405 899 632 bytes)
+      │           │   │   │           └── kernel (0.3%, total: 149 946 368 bytes, current: 149 946 368 bytes, remaining: 42 255 953 264 bytes)
+      │           │   │   ├── self_attention (0.6%, total: 357 933 056 bytes, current: 0 bytes, remaining: 42 255 953 264 bytes)
+      │           │   │   │   ├── query (0.3%, total: 163 577 856 bytes, current: 0 bytes, remaining: 42 255 953 264 bytes)
+      │           │   │   │   │   └── kernel (0.3%, total: 163 577 856 bytes, current: 163 577 856 bytes, remaining: 42 092 375 408 bytes)
+      │           │   │   │   ├── out (0.2%, total: 109 051 904 bytes, current: 0 bytes, remaining: 42 092 375 408 bytes)
+      │           │   │   │   │   └── kernel (0.2%, total: 109 051 904 bytes, current: 109 051 904 bytes, remaining: 41 983 323 504 bytes)
+      │           │   │   │   ├── wkv_b (0.1%, total: 54 525 952 bytes, current: 0 bytes, remaining: 41 983 323 504 bytes)
+      │           │   │   │   │   └── kernel (0.1%, total: 54 525 952 bytes, current: 54 525 952 bytes, remaining: 41 928 797 552 bytes)
+      │           │   │   │   ├── wkv_a (0.1%, total: 30 670 848 bytes, current: 0 bytes, remaining: 41 928 797 552 bytes)
+      │           │   │   │   │   └── kernel (0.1%, total: 30 670 848 bytes, current: 30 670 848 bytes, remaining: 41 898 126 704 bytes)
+      │           │   │   │   └── kv_norm (0.0%, total: 106 496 bytes, current: 0 bytes, remaining: 41 898 126 704 bytes)
+      │           │   │   │       └── scale (0.0%, total: 106 496 bytes, current: 106 496 bytes, remaining: 41 898 020 208 bytes)
+      │           │   │   ├── post_self_attention_layer_norm (0.0%, total: 425 984 bytes, current: 0 bytes, remaining: 41 898 020 208 bytes)
+      │           │   │   │   └── scale (0.0%, total: 425 984 bytes, current: 425 984 bytes, remaining: 41 897 594 224 bytes)
+      │           │   │   └── pre_self_attention_layer_norm (0.0%, total: 425 984 bytes, current: 0 bytes, remaining: 41 897 594 224 bytes)
+      │           │   │       └── scale (0.0%, total: 425 984 bytes, current: 425 984 bytes, remaining: 41 897 168 240 bytes)
+      │           │   ├── logits_dense (0.2%, total: 104 857 600 bytes, current: 0 bytes, remaining: 41 897 168 240 bytes)
+      │           │   │   └── kernel (0.2%, total: 104 857 600 bytes, current: 104 857 600 bytes, remaining: 41 792 310 640 bytes)
+      │           │   ├── dense_layers (0.1%, total: 40 519 680 bytes, current: 0 bytes, remaining: 41 792 310 640 bytes)
+      │           │   │   ├── mlp (0.1%, total: 33 619 968 bytes, current: 0 bytes, remaining: 41 792 310 640 bytes)
+      │           │   │   │   ├── wi_0 (0.0%, total: 11 206 656 bytes, current: 0 bytes, remaining: 41 792 310 640 bytes)
+      │           │   │   │   │   └── kernel (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 41 781 103 984 bytes)
+      │           │   │   │   ├── wi_1 (0.0%, total: 11 206 656 bytes, current: 0 bytes, remaining: 41 781 103 984 bytes)
+      │           │   │   │   │   └── kernel (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 41 769 897 328 bytes)
+      │           │   │   │   └── wo (0.0%, total: 11 206 656 bytes, current: 0 bytes, remaining: 41 769 897 328 bytes)
+      │           │   │   │       └── kernel (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 41 758 690 672 bytes)
+      │           │   │   ├── self_attention (0.0%, total: 6 883 328 bytes, current: 0 bytes, remaining: 41 758 690 672 bytes)
+      │           │   │   │   ├── query (0.0%, total: 3 145 728 bytes, current: 0 bytes, remaining: 41 758 690 672 bytes)
+      │           │   │   │   │   └── kernel (0.0%, total: 3 145 728 bytes, current: 3 145 728 bytes, remaining: 41 755 544 944 bytes)
+      │           │   │   │   ├── out (0.0%, total: 2 097 152 bytes, current: 0 bytes, remaining: 41 755 544 944 bytes)
+      │           │   │   │   │   └── kernel (0.0%, total: 2 097 152 bytes, current: 2 097 152 bytes, remaining: 41 753 447 792 bytes)
+      │           │   │   │   ├── wkv_b (0.0%, total: 1 048 576 bytes, current: 0 bytes, remaining: 41 753 447 792 bytes)
+      │           │   │   │   │   └── kernel (0.0%, total: 1 048 576 bytes, current: 1 048 576 bytes, remaining: 41 752 399 216 bytes)
+      │           │   │   │   ├── wkv_a (0.0%, total: 589 824 bytes, current: 0 bytes, remaining: 41 752 399 216 bytes)
+      │           │   │   │   │   └── kernel (0.0%, total: 589 824 bytes, current: 589 824 bytes, remaining: 41 751 809 392 bytes)
+      │           │   │   │   └── kv_norm (0.0%, total: 2 048 bytes, current: 0 bytes, remaining: 41 751 809 392 bytes)
+      │           │   │   │       └── scale (0.0%, total: 2 048 bytes, current: 2 048 bytes, remaining: 41 751 807 344 bytes)
+      │           │   │   ├── post_self_attention_layer_norm (0.0%, total: 8 192 bytes, current: 0 bytes, remaining: 41 751 807 344 bytes)
+      │           │   │   │   └── scale (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 41 751 799 152 bytes)
+      │           │   │   └── pre_self_attention_layer_norm (0.0%, total: 8 192 bytes, current: 0 bytes, remaining: 41 751 799 152 bytes)
+      │           │   │       └── scale (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 41 751 790 960 bytes)
+      │           │   └── decoder_norm (0.0%, total: 8 192 bytes, current: 0 bytes, remaining: 41 751 790 960 bytes)
+      │           │       └── scale (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 41 751 782 768 bytes)
+      │           └── token_embedder (0.2%, total: 104 857 600 bytes, current: 0 bytes, remaining: 41 751 782 768 bytes)
+      │               └── embedding (0.2%, total: 104 857 600 bytes, current: 104 857 600 bytes, remaining: 41 646 925 168 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while (24.3%, total: 13 871 615 224 bytes, current: 0 bytes, remaining: 41 646 925 168 bytes)
+      │   └── region_4.23_spmd.clone (24.3%, total: 13 871 615 224 bytes, current: 0 bytes, remaining: 41 646 925 168 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/dynamic_update_slice (21.4%, total: 12 241 077 056 bytes, current: 12 241 077 056 bytes, remaining: 29 405 848 112 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/dispatch/BSM,BSEC -> EBCM/dot_general{1} (1.4%, total: 805 306 368 bytes, current: 805 306 368 bytes, remaining: 28 600 541 744 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/wo/sharding_constraint (0.7%, total: 402 653 184 bytes, current: 402 653 184 bytes, remaining: 28 197 888 560 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/dot_general{0} (0.4%, total: 251 658 240 bytes, current: 251 658 240 bytes, remaining: 27 946 230 320 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/mul (0.2%, total: 92 274 688 bytes, current: 92 274 688 bytes, remaining: 27 853 955 632 bytes)
+      │       ├── param.93{1} (0.1%, total: 67 108 864 bytes, current: 67 108 864 bytes, remaining: 27 786 846 768 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/(scatter-add:wi_1/EBCM,EMH -> EBCH/dot_general:wi_0/EBCM,EMH -> EBCH/dot_general:wo/EBCH,EHM -> EBCM/dot_general:dot_general:dot_general:dot_general){1,6} (0.0%, total: 11 534 336 bytes, current: 11 534 336 bytes, remaining: 27 775 312 432 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/reduce_sum (0.0%, total: 2 048 bytes, current: 2 048 bytes, remaining: 27 775 310 384 bytes)
+      │       ├── param.93 (0.0%, total: 256 bytes, current: 256 bytes, remaining: 27 775 310 128 bytes)
+      │       ├── param.93{2} (0.0%, total: 104 bytes, current: 104 bytes, remaining: 27 775 310 024 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/(scatter-add:wi_1/EBCM,EMH -> EBCH/dot_general:wi_0/EBCM,EMH -> EBCH/dot_general:wo/EBCH,EHM -> EBCM/dot_general:dot_general:dot_general:dot_general) (0.0%, total: 56 bytes, current: 56 bytes, remaining: 27 775 309 968 bytes)
+      │       ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/closed_call/moe_layers/dispatch/BSM,BSEC -> EBCM/dot_general (0.0%, total: 16 bytes, current: 16 bytes, remaining: 27 775 309 952 bytes)
+      │       ├── copy.180 (0.0%, total: 4 bytes, current: 4 bytes, remaining: 27 775 309 948 bytes)
+      │       └── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/moe_layers.wrapped_fn/while/body/add (0.0%, total: 4 bytes, current: 4 bytes, remaining: 27 775 309 944 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/convert_element_type (5.9%, total: 3 355 443 200 bytes, current: 3 355 443 200 bytes, remaining: 24 419 866 744 bytes)
+      ├── jit(train_step)/transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/moe_layers.wrapped_fn/broadcast_in_dim (4.3%, total: 2 480 930 816 bytes, current: 2 480 930 816 bytes, remaining: 21 938 935 928 bytes)
+      ├── broadcast.241{0} (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 19 539 794 040 bytes)
+      ├── broadcast.241{1} (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 17 140 652 152 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['wi_0'] (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 14 741 510 264 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['wi_1'] (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 12 342 368 376 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['wo'] (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 9 943 226 488 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['wi_0'] (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 7 544 084 600 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['wi_1'] (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 5 144 942 712 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['wo'] (4.2%, total: 2 399 141 888 bytes, current: 2 399 141 888 bytes, remaining: 2 745 800 824 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,8} (0.7%, total: 419 430 400 bytes, current: 419 430 400 bytes, remaining: 2 326 370 424 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/...k,k->...k/dot_general (0.2%, total: 134 217 728 bytes, current: 134 217 728 bytes, remaining: 2 192 152 696 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['logits_dense']['kernel'] (0.2%, total: 104 857 600 bytes, current: 104 857 600 bytes, remaining: 2 087 295 096 bytes)
+      ├── state.opt_state[0].mu['params']['token_embedder']['embedding'] (0.2%, total: 104 857 600 bytes, current: 104 857 600 bytes, remaining: 1 982 437 496 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['logits_dense']['kernel'] (0.2%, total: 104 857 600 bytes, current: 104 857 600 bytes, remaining: 1 877 579 896 bytes)
+      ├── state.opt_state[0].nu['params']['token_embedder']['embedding'] (0.2%, total: 104 857 600 bytes, current: 104 857 600 bytes, remaining: 1 772 722 296 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/concatenate (0.2%, total: 100 663 296 bytes, current: 100 663 296 bytes, remaining: 1 672 059 000 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/mul (0.2%, total: 100 663 296 bytes, current: 100 663 296 bytes, remaining: 1 571 395 704 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['self_attention']['query']['kernel'] (0.1%, total: 81 788 928 bytes, current: 81 788 928 bytes, remaining: 1 489 606 776 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['self_attention']['query']['kernel'] (0.1%, total: 81 788 928 bytes, current: 81 788 928 bytes, remaining: 1 407 817 848 bytes)
+      ├── broadcast.240{0} (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 1 332 844 664 bytes)
+      ├── broadcast.240{1} (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 1 257 871 480 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['shared_experts']['wi_0']['kernel'] (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 1 182 898 296 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['shared_experts']['wi_1']['kernel'] (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 1 107 925 112 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['shared_experts']['wo']['kernel'] (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 1 032 951 928 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['shared_experts']['wi_0']['kernel'] (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 957 978 744 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['shared_experts']['wi_1']['kernel'] (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 883 005 560 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['shared_experts']['wo']['kernel'] (0.1%, total: 74 973 184 bytes, current: 74 973 184 bytes, remaining: 808 032 376 bytes)
+      ├── jit(train_step)/moe_layers/broadcast_in_dim (0.1%, total: 67 895 296 bytes, current: 67 895 296 bytes, remaining: 740 137 080 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general{0} (0.1%, total: 67 108 864 bytes, current: 67 108 864 bytes, remaining: 673 028 216 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/DotProductAttention_0/_FusedDotProductAttention_0/custom_partitioning{0} (0.1%, total: 67 108 864 bytes, current: 67 108 864 bytes, remaining: 605 919 352 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/reduce_sum{1} (0.1%, total: 67 108 864 bytes, current: 67 108 864 bytes, remaining: 538 810 488 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/split (0.1%, total: 67 108 864 bytes, current: 67 108 864 bytes, remaining: 471 701 624 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['self_attention']['out']['kernel'] (0.1%, total: 54 525 952 bytes, current: 54 525 952 bytes, remaining: 417 175 672 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['self_attention']['out']['kernel'] (0.1%, total: 54 525 952 bytes, current: 54 525 952 bytes, remaining: 362 649 720 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,10} (0.1%, total: 44 826 624 bytes, current: 44 826 624 bytes, remaining: 317 823 096 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,11} (0.1%, total: 44 826 624 bytes, current: 44 826 624 bytes, remaining: 272 996 472 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,9} (0.1%, total: 44 826 624 bytes, current: 44 826 624 bytes, remaining: 228 169 848 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['self_attention']['wkv_b']['kernel'] (0.0%, total: 27 262 976 bytes, current: 27 262 976 bytes, remaining: 200 906 872 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['self_attention']['wkv_b']['kernel'] (0.0%, total: 27 262 976 bytes, current: 27 262 976 bytes, remaining: 173 643 896 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['self_attention']['wkv_a']['kernel'] (0.0%, total: 15 335 424 bytes, current: 15 335 424 bytes, remaining: 158 308 472 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['self_attention']['wkv_a']['kernel'] (0.0%, total: 15 335 424 bytes, current: 15 335 424 bytes, remaining: 142 973 048 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['gate']['kernel'] (0.0%, total: 13 631 488 bytes, current: 13 631 488 bytes, remaining: 129 341 560 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['DeepSeekMoeBlock_0']['MoeBlock_0']['gate']['kernel'] (0.0%, total: 13 631 488 bytes, current: 13 631 488 bytes, remaining: 115 710 072 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,15} (0.0%, total: 12 582 912 bytes, current: 12 582 912 bytes, remaining: 103 127 160 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['mlp']['wi_0']['kernel'] (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 91 920 504 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['mlp']['wi_1']['kernel'] (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 80 713 848 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['mlp']['wo']['kernel'] (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 69 507 192 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['mlp']['wi_0']['kernel'] (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 58 300 536 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['mlp']['wi_1']['kernel'] (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 47 093 880 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['mlp']['wo']['kernel'] (0.0%, total: 11 206 656 bytes, current: 11 206 656 bytes, remaining: 35 887 224 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,12} (0.0%, total: 8 388 608 bytes, current: 8 388 608 bytes, remaining: 27 498 616 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,14} (0.0%, total: 4 194 304 bytes, current: 4 194 304 bytes, remaining: 23 304 312 bytes)
+      ├── jit(train_step)/dense_layers/gather (0.0%, total: 4 194 304 bytes, current: 4 194 304 bytes, remaining: 19 110 008 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['self_attention']['query']['kernel'] (0.0%, total: 3 145 728 bytes, current: 3 145 728 bytes, remaining: 15 964 280 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['self_attention']['query']['kernel'] (0.0%, total: 3 145 728 bytes, current: 3 145 728 bytes, remaining: 12 818 552 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general){1,13} (0.0%, total: 2 359 296 bytes, current: 2 359 296 bytes, remaining: 10 459 256 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['self_attention']['out']['kernel'] (0.0%, total: 2 097 152 bytes, current: 2 097 152 bytes, remaining: 8 362 104 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['self_attention']['out']['kernel'] (0.0%, total: 2 097 152 bytes, current: 2 097 152 bytes, remaining: 6 264 952 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/DotProductAttention_0/_FusedDotProductAttention_0/custom_partitioning{1} (0.0%, total: 1 048 576 bytes, current: 1 048 576 bytes, remaining: 5 216 376 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['self_attention']['wkv_b']['kernel'] (0.0%, total: 1 048 576 bytes, current: 1 048 576 bytes, remaining: 4 167 800 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['self_attention']['wkv_b']['kernel'] (0.0%, total: 1 048 576 bytes, current: 1 048 576 bytes, remaining: 3 119 224 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['self_attention']['wkv_a']['kernel'] (0.0%, total: 589 824 bytes, current: 589 824 bytes, remaining: 2 529 400 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['self_attention']['wkv_a']['kernel'] (0.0%, total: 589 824 bytes, current: 589 824 bytes, remaining: 1 939 576 bytes)
+      ├── jit(train_step)/moe_layers/add (0.0%, total: 393 216 bytes, current: 393 216 bytes, remaining: 1 546 360 bytes)
+      ├── data (0.0%, total: 262 144 bytes, current: 0 bytes, remaining: 1 546 360 bytes)
+      │   ├── inputs (0.0%, total: 65 536 bytes, current: 65 536 bytes, remaining: 1 480 824 bytes)
+      │   ├── inputs_position (0.0%, total: 65 536 bytes, current: 65 536 bytes, remaining: 1 415 288 bytes)
+      │   ├── targets (0.0%, total: 65 536 bytes, current: 65 536 bytes, remaining: 1 349 752 bytes)
+      │   └── targets_segmentation (0.0%, total: 65 536 bytes, current: 65 536 bytes, remaining: 1 284 216 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['post_self_attention_layer_norm']['scale'] (0.0%, total: 212 992 bytes, current: 212 992 bytes, remaining: 1 071 224 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['pre_self_attention_layer_norm']['scale'] (0.0%, total: 212 992 bytes, current: 212 992 bytes, remaining: 858 232 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['post_self_attention_layer_norm']['scale'] (0.0%, total: 212 992 bytes, current: 212 992 bytes, remaining: 645 240 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['pre_self_attention_layer_norm']['scale'] (0.0%, total: 212 992 bytes, current: 212 992 bytes, remaining: 432 248 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/rsqrt (0.0%, total: 131 072 bytes, current: 131 072 bytes, remaining: 301 176 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/reduce_sum (0.0%, total: 65 536 bytes, current: 65 536 bytes, remaining: 235 640 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/reduce_sum{0} (0.0%, total: 65 536 bytes, current: 65 536 bytes, remaining: 170 104 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['moe_layers']['self_attention']['kv_norm']['scale'] (0.0%, total: 53 248 bytes, current: 53 248 bytes, remaining: 116 856 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['moe_layers']['self_attention']['kv_norm']['scale'] (0.0%, total: 53 248 bytes, current: 53 248 bytes, remaining: 63 608 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/convert_element_type (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 55 416 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['decoder_norm']['scale'] (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 47 224 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['post_self_attention_layer_norm']['scale'] (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 39 032 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['pre_self_attention_layer_norm']['scale'] (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 30 840 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['decoder_norm']['scale'] (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 22 648 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['post_self_attention_layer_norm']['scale'] (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 14 456 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['pre_self_attention_layer_norm']['scale'] (0.0%, total: 8 192 bytes, current: 8 192 bytes, remaining: 6 264 bytes)
+      ├── state.opt_state[0].mu['params']['decoder']['dense_layers']['self_attention']['kv_norm']['scale'] (0.0%, total: 2 048 bytes, current: 2 048 bytes, remaining: 4 216 bytes)
+      ├── state.opt_state[0].nu['params']['decoder']['dense_layers']['self_attention']['kv_norm']['scale'] (0.0%, total: 2 048 bytes, current: 2 048 bytes, remaining: 2 168 bytes)
+      ├── jit(train_step)/moe_layers/jit(_one_hot)/iota (0.0%, total: 1 796 bytes, current: 1 796 bytes, remaining: 372 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/DotProductAttention_0/_FusedDotProductAttention_0/custom_partitioning (0.0%, total: 164 bytes, current: 164 bytes, remaining: 208 bytes)
+      ├── jit(train_step)/(jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder._apply_embedding/token_embedder/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/dot_general:jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/decoder.apply_output_head/logits_dense/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/rematted_computation/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general:transpose(jvp(TransformerLinenPure.apply))/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/checkpoint/dense_layers/dot_general) (0.0%, total: 128 bytes, current: 128 bytes, remaining: 80 bytes)
+      ├── jit(train_step)/jvp(TransformerLinenPure.apply)/TransformerLinenPure/decoder/dense_layers.wrapped_fn/while/body/closed_call/dense_layers/DotProductAttention_0/_FusedDotProductAttention_0/custom_partitioning{2} (0.0%, total: 32 bytes, current: 32 bytes, remaining: 48 bytes)
+      ├── broadcast.240 (0.0%, total: 16 bytes, current: 16 bytes, remaining: 32 bytes)
+      ├── broadcast.241 (0.0%, total: 16 bytes, current: 16 bytes, remaining: 16 bytes)
+      ├── copy.430 (0.0%, total: 4 bytes, current: 4 bytes, remaining: 12 bytes)
+      ├── state.opt_state[0].count (0.0%, total: 4 bytes, current: 4 bytes, remaining: 8 bytes)
+      ├── state.opt_state[2].count (0.0%, total: 4 bytes, current: 4 bytes, remaining: 4 bytes)
+      └── state.step (0.0%, total: 4 bytes, current: 4 bytes, remaining: 0 bytes)

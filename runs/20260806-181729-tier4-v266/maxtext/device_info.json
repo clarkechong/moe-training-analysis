@@ -1,0 +1,33 @@
+{
+    "hostname": "rocm-ccs-aus-d03-13.adc.amd.com",
+    "devices": [
+        {
+            "id": 0,
+            "local_hardware_id": 0,
+            "process_index": 0,
+            "device_kind": "NVIDIA H100 80GB HBM3",
+            "platform_version": "PJRT C API\ncuda 13020"
+        },
+        {
+            "id": 1,
+            "local_hardware_id": 1,
+            "process_index": 0,
+            "device_kind": "NVIDIA H100 80GB HBM3",
+            "platform_version": "PJRT C API\ncuda 13020"
+        },
+        {
+            "id": 2,
+            "local_hardware_id": 2,
+            "process_index": 0,
+            "device_kind": "NVIDIA H100 80GB HBM3",
+            "platform_version": "PJRT C API\ncuda 13020"
+        },
+        {
+            "id": 3,
+            "local_hardware_id": 3,
+            "process_index": 0,
+            "device_kind": "NVIDIA H100 80GB HBM3",
+            "platform_version": "PJRT C API\ncuda 13020"
+        }
+    ]
+}

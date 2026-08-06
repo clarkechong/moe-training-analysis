@@ -1,0 +1,65 @@
+{
+  "run_id": "20260806-164329-deepseek2-16b-h100-probe",
+  "returncode": 1,
+  "devices_requested": null,
+  "wall_seconds": 23.00810718536377,
+  "steps": [],
+  "summary": {
+    "error": "no steps at or past 0",
+    "steps_seen": 0
+  },
+  "device_state_stepping": {
+    "sclk_mhz": {
+      "min": 1980.0,
+      "median": 1980.0,
+      "mean": 1980.0,
+      "max": 1980.0,
+      "n": 264
+    },
+    "power_w": {
+      "min": 123.06,
+      "median": 130.285,
+      "mean": 137.4871212121212,
+      "max": 187.82,
+      "n": 264
+    },
+    "samples": 33
+  },
+  "device_state_whole_run": {
+    "sclk_mhz": {
+      "min": 1980.0,
+      "median": 1980.0,
+      "mean": 1980.0,
+      "max": 1980.0,
+      "n": 264
+    },
+    "power_w": {
+      "min": 123.06,
+      "median": 130.285,
+      "mean": 137.4871212121212,
+      "max": 187.82,
+      "n": 264
+    },
+    "samples": 33
+  },
+  "hlo_files": [
+    "jit__randint_1786034630632",
+    "jit__threefry_seed_1786034630492",
+    "jit_broadcast_in_dim_1786034631881",
+    "jit_broadcast_in_dim_1786034631972",
+    "jit_concatenate_1786034630555",
+    "jit_convert_element_type_1786034629477",
+    "jit_initialize_state_1786034634272",
+    "jit_iota_1786034631745",
+    "jit_reshape_1786034631836",
+    "module_0001.jit_convert_element_type.config.pbtxt",
+    "module_0663.jit__threefry_seed.config.pbtxt",
+    "module_1325.jit_concatenate.config.pbtxt",
+    "module_1987.jit__randint.config.pbtxt",
+    "module_2651.jit_iota.config.pbtxt",
+    "module_3313.jit_reshape.config.pbtxt",
+    "module_3975.jit_broadcast_in_dim.config.pbtxt",
+    "module_4637.jit_broadcast_in_dim.config.pbtxt",
+    "module_5299.jit_initialize_state.config.pbtxt"
+  ]
+}
