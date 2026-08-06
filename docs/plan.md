@@ -2,17 +2,142 @@
 
 Draft, 6 August 2026.
 
-**The claim this project is designed to support:** given a byte-identical model
-definition and sharding, here is what each compiler and each GPU does with it, and here
-is where the step time goes on each. It is deliberately *not* "which platform trains
-this model faster", because that would require a per-platform parallelism search and a
-much larger review burden.
+**What this project is for.** Finding actionable gaps in JAX/XLA on ROCm by comparing
+against the CUDA backend on identical input. The working assumption is that ROCm is
+somewhat behind, and the output is a ranked list of work items with an upstream-ready
+reproducer attached to each: kernel quality, communication and compute overlap, scheduler
+decisions, cost-model calibration.
+
+**It is not a benchmark, and no number in it answers "which platform is faster."** The
+frozen module exists for *attribution*, not for fairness. Byte-identical input to both
+backends means a difference in the output is a compiler decision rather than a
+configuration artifact, and a compiler decision is something you can go and change.
 
 **The workload is DeepSeek-V2-Lite**, 15.7B total and 2.4B active, MLA plus 64 routed
-experts at top-6 and 2 shared experts, at per-device batch 4 and sequence 4096. See
-[model-selection.md](model-selection.md); the short version is that it peaks at
-61.19 GiB per device against 79.6 GiB of usable H100 HBM, and that the first choice
-(Qwen3-30B-A3B) turned out not to fit on 8x H100 at any batch size.
+experts at top-6 and 2 shared experts, at per-device batch 4 and sequence 4096, run at
+three device counts. See [model-selection.md](model-selection.md) for the sizing; the
+short version is that the full 27-layer model peaks at 61.19 GiB per device on eight
+devices against 79.6 GiB of usable H100 HBM, and that the first choice (Qwen3-30B-A3B)
+turned out not to fit on 8x H100 at any batch size.
+
+## Deliverables
+
+Naming these up front because the temptation is to produce a performance table, and a
+performance table is not useful to someone whose job is fixing the compiler.
+
+**Primary: the optimized-HLO diff.** Two `after_optimizations` modules from
+byte-identical pre-optimization input. Every divergence is a compiler decision that went
+differently on ROCm, and therefore a candidate work item: a fusion that did not happen,
+a collective the latency-hiding scheduler left synchronous, a dot that fell back to a
+library call where the other backend generated Triton, a differing layout assignment.
+This is the artifact, not a supporting exhibit.
+
+**Secondary: the per-op paired table.** A join on `hlo_op` across the two XPlane
+captures, giving each op's duration on both platforms. The frozen module is what makes
+the op names correspond, and therefore what makes the join meaningful at all.
+
+**Output: a ranked work list**, sorted by roofline-normalised gap weighted by each op's
+share of step time, each row carrying the module, the flag set and the device count
+needed to reproduce it in isolation.
+
+## The device-count ladder
+
+**Every experiment runs at 1, 4 and 8 devices on the same model at the same depth**, and
+this is the design decision that does the most work in the whole project.
+
+The reason is attribution. A single 8-GPU capture cannot separate "the kernels are slower
+on ROCm" from "the collectives are slower on ROCm", because both are in it and both land
+on the same timeline. Running the identical model on one device removes communication
+entirely, so the ladder splits the two:
+
+```
+1 GPU        no RCCL, no NCCL, no async collectives, no scheduling decisions
+             -> every platform gap here is codegen: kernels, fusion, layout, library dispatch
+
+1 -> 4       the cost of introducing collectives at all
+             -> a gap that appears only here is RCCL, the latency-hiding scheduler,
+                or the cost model driving it
+
+4 -> 8       how that cost scales with participant count
+             -> catches a bad algorithm choice or mis-tuned threshold that looks fine
+                at either count in isolation
+```
+
+**What is held fixed across the ladder, and why each one matters.** The model, the layer
+count, the per-device batch and the remat policy. Per-device compute is therefore constant
+and the only thing changing is device count and the expert-parallel degree. Change the
+depth and you have altered the work rather than the sharding; change the per-device batch
+and you have introduced a confound; change the remat policy and you have changed the FLOP
+count via recompute.
+
+**Depth is set by the one-GPU tier, and it is set by truncation rather than substitution.**
+Five layers of the real DeepSeek-V2-Lite, not a different smaller model. This is MaxText's
+own idiom: `src/maxtext/configs/gpu/models/mixtral_8x1b.yml` is `mixtral-8x7b` with
+`base_num_decoder_layers` cut to 5, and `8x2b` is the same at 10. Truncation keeps every
+kernel at its real shape, so a per-kernel result at one GPU transfers directly to the
+deeper tiers. Substituting a genuinely smaller model would change `emb_dim`, the expert
+count and `moe_mlp_dim`, and the per-op join across tiers would be meaningless.
+
+**The MoE kernels are still exercised at one GPU**, which is the non-obvious benefit. All
+64 experts are local, so the router, the dispatch and the expert GEMM all run; only the
+communication is absent. Verified: the one-device module holds twelve
+`bf16[64,2048,1408]` expert GEMMs and zero collectives of any kind. That splits "the MoE
+kernels are slow" from "the MoE communication is slow", and those have different owners
+and different fixes.
+
+**Measured on MI300X, all three rungs, 5 layers, per-device batch 4 at sequence 4096, 12
+measured steps each:**
+
+| Rung | Step | TFLOP/s/device | Clock | MFU at that clock | Peak per device | Experts/device | Collective starts |
+|---|---|---|---|---|---|---|---|
+| 1 GPU | 381 ms | 174.4 | 1640 MHz | **17.1%** | 64.58 GiB | 64 | **0** |
+| 4 GPU | 430 ms | 154.3 | 1710 MHz | **14.5%** | 27.73 GiB | 16 | 57 |
+| 8 GPU | 399 ms | 166.3 | 1910 MHz | **14.0%** | 21.47 GiB | 8 | 57 |
+
+**1 to 4 costs 49 ms of step time and 20.1 TFLOP/s per device**, which is the price of
+introducing communication, isolated. That is the number the ladder exists to produce and it
+is not extractable from an 8-device capture alone.
+
+**The clock column is why the roofline has to be derived rather than assumed, and this is a
+worked example of the rule.** Read the raw TFLOP/s and the 8-device rung looks *more*
+efficient than the 4-device one, 166.3 against 154.3. It is not: it held 1910 MHz where the
+4-device rung held 1710, and once each is measured against the peak at its own clock the
+efficiency declines monotonically as devices are added, 17.1% to 14.5% to 14.0%, which is
+what communication overhead should look like. **A fixed denominator inverts the conclusion.**
+
+The clocks themselves are the opposite of intuition and worth noting: the single-device rung
+runs the *lowest* clock at 1640 MHz and the highest power at 480 W median with 751 W peaks,
+because one card is doing all the work and reaches its cap; spread over eight, each card is
+lightly enough loaded to boost to 1910 MHz at 239 W.
+
+**4 to 8 is 31 ms faster, and that needs a caveat rather than a celebration.** The
+collective *count* is identical at both rungs, so only message size and participant count
+change, which is what was wanted. But the expert-parallel degree also sets how many experts
+live on each device, 16 against 8. Per-device expert FLOPs are unchanged, because the global
+token count grows with the device count, but the GEMM shapes differ
+(`bf16[16,2048,1408]` against `bf16[8,2048,1408]`) and kernel efficiency with them. **So the
+4-to-8 delta is communication scaling plus a GEMM-shape change, not communication alone.**
+If that needs separating, build a second ladder that holds the expert count fixed by using
+FSDP rather than expert parallelism, so all 64 experts stay local at every rung and only
+weight-gathering communication is added.
+
+**And a correction to the premise worth knowing about: this configuration contains no
+all-to-all.** The collectives are all-gather, all-reduce and reduce-scatter. The dense
+one-hot dispatch path keeps the `expert` mesh axis on the MoE batch dimension
+(`moe_dispatch_no_expert_sharding: false`, the default), so dispatch is an all-gather of the
+full expert set rather than an all-to-all, which is why the sharded modules carry both
+`bf16[16,2048,1408]` and `bf16[64,2048,1408]` expert weights. **The configuration both
+vendors publish does not exercise MoE all-to-all at all.** Getting it needs
+`moe_dispatch_no_expert_sharding: true` or the sparse path, and that belongs in the matrix
+as its own axis.
+
+**Near-term availability.** Only 4x H100 is on hand, so the 1- and 4-device tiers are the
+cross-platform comparisons that can run today and the 8-device tier is MI300X-only for
+now. Run it anyway: the MI300X 4-to-8 curve is useful on its own and it is what the H100
+curve gets checked against later. The full 27-layer 8-GPU config
+(`deepseek2-16b-*.yml`) stays as the realistically-sized workload, but it has no
+cross-platform counterpart until 8x H100 appears, so nothing from it may be quoted
+comparatively yet.
 
 ## Two corrections to the four-step sketch
 
@@ -233,35 +358,129 @@ baked into every number. Either disable on both and say so, or fix/avoid the cra
 
 ### Stage 4: analysis
 
-From pass 1, and therefore comparable across platforms:
+#### Normalise by roofline. Never compare raw time
 
-- Per-platform MFU against a per-platform roofline you compute yourself, stating the
-  clock the denominator assumes. Not vendor peak numbers, and not XProf's, which reports
-  zero for AMD. The clock is per-workload, not per-part: this MoE step holds about
-  1390 MHz where a sustained dense matmul settles at 1590, which moves the achievable
-  peak from 990 to roughly 865 TFLOP/s and the MFU by two points on the denominator alone.
-- Phase and scope breakdown from XSpace, always reported alongside the overlap /
-  hidden-fraction figure. A collective share without an overlap figure is not
-  interpretable: 19% exposed and 12% hidden means something completely different from
-  11.6% share with 74% hidden.
-- Optimized-HLO diff between platforms as a first-class deliverable: fusion counts,
-  where each backend placed async collective start/done, which dots became library calls.
-- Compile time and autotune time per platform.
+**This is the rule that decides whether the analysis finds anything.** MI300X has about
+1.32x H100's bf16 matrix peak (1307 against 989 TFLOP/s) and about 1.58x its HBM
+bandwidth (5.3 against 3.35 TB/s). So on identical work:
 
-From passes 2 and 3, and therefore per-platform only:
+```
+equal wall time on a compute-bound kernel   ~= 30% software deficit on ROCm
+equal wall time on a memory-bound kernel    ~= 60% software deficit on ROCm
+```
 
-- What the kernels XPlane leaves unnamed actually are, and what share of the step they
-  hold.
-- Occupancy, register and LDS figures, which XProf reports as zero on ROCm.
-- Counter-level explanations for any specific kernel the pass-1 diff flags.
+**A raw-time comparison therefore flatters ROCm and hides the best opportunities.** Every
+per-op comparison is expressed as achieved fraction of that op's own roofline on each
+platform, with the op classified compute- or memory-bound from its own shapes. The ranked
+work list sorts on the gap in that fraction, weighted by the op's share of step time, so
+that a large gap on a negligible kernel does not outrank a small gap on the dominant one.
 
-These may be used to explain a difference that pass 1 established. They may not be used
-to establish one, because `rocprofv3` and Nsight do not share counter definitions.
+The roofline denominator is per-workload, not per-part. This MoE step holds about
+1390 MHz where a sustained dense matmul settles at 1590, moving the achievable peak from
+990 to roughly 865 TFLOP/s and the MFU by two points on the denominator alone.
+
+#### Cost-model residuals
+
+**Probably the highest-leverage single target, because one fix moves every scheduling
+decision rather than one kernel.** XLA's GPU latency-hiding scheduler and its fusion
+choices run off analytical performance estimators. If those are calibrated against NVIDIA
+and mis-predict on gfx942, every decision downstream is subtly wrong.
+
+The experiment is direct: dump the scheduler's predicted times, join them against measured
+XPlane durations for the same ops, and the residuals *are* the calibration error. Compare
+against `xla_gpu_enable_analytical_sol_latency_estimator` as a second opinion.
+
+#### Overlap consistency, not just overlap share
+
+Prior captures show Mixtral at 8-way expert parallelism with 19% collective share and only
+12% of it hidden, against DeepSeek-V2 at 11.6% share with 74% hidden. **The
+inconsistency is the signal**, not either number: a mis-calibrated latency estimate is
+exactly what produces good overlap on one model and poor overlap on another. Read this
+against the device ladder, since a hiding failure that appears at 4 devices and worsens at
+8 points at the algorithm choice rather than at the estimate.
+
+#### Diff taxonomy
+
+Classify every optimized-HLO divergence and count the classes. The counts are the shape of
+the gap and they are what a triage conversation needs:
+
+- fusion decisions that differ
+- layout assignments that differ
+- async collective start/done placement
+- library call versus generated code for the same dot
+- anything present on one platform's module and absent from the other
+
+#### Per-platform, from passes 2 and 3
+
+What the kernels XPlane leaves unnamed actually are and what share they hold; occupancy,
+register and LDS figures, which XProf reports as zero on ROCm; counter-level explanations
+for a specific kernel the pass-1 diff already flagged.
+
+**These explain a difference. They cannot establish one**, because `rocprofv3` and Nsight
+do not share counter definitions.
+
+#### Compile and autotune time
+
+Reported per platform, per tier. Prior runs showed 168 s of non-step time for DeepSeek-V2
+against 69 s for Llama 3 8B, which is an operational cost nobody publishes and a plausible
+place for ROCm to be losing badly without anyone noticing.
+
+### Where to look first: ranked hypotheses
+
+Not conclusions. These are the candidates the analysis above is designed to confirm or
+kill, ordered by leverage rather than by confidence.
+
+**1. Cost-model calibration on gfx942.** Broad leverage: one fix affects every fusion and
+scheduling decision. Evidence for looking: the overlap inconsistency above, and the
+tensor-parallel result below.
+
+**2. MoE dispatch.** `jax.lax.ragged_dot` measured at 1.6% MFU and 60.7 s/step, and
+`megablox: true` silently selecting a TPU Pallas kernel that runs in interpret mode on a
+GPU mesh with no config validator objecting. Both already identified, both unowned, and
+both enormous. The one-GPU tier isolates these from the all-to-all.
+
+**3. RCCL algorithm and threshold selection against NCCL.** Including the measured
+212 GB/s that activation-sized tensor-parallel messages actually reach against the
+320 GB/s the cost model assumes, which is what made tensor parallelism 1.7x worse than
+pure FSDP on MI300X. The 4-to-8 rung of the ladder is the instrument for this.
+
+**4. Command buffers.** HIP graphs crash in `RocmCommandBuffer::LaunchGraph`, so launch
+overhead is never amortised on ROCm while NVIDIA gets that win by default. Fixing the
+crash is worth whatever the launch overhead is; until then, every comparison has to
+disable them on both sides to stay honest.
+
+**5. Library versus Triton dispatch.** Which dots reach hipBLASLt/Tensile and which get
+generated code, and whether the tile choices are competitive. A 4096-cubed bf16 GEMM in
+isolation reaches 93% of the achievable roofline with one workgroup per compute unit
+because the chosen tile uses 97% of available LDS, which is a deliberate trade and worth
+knowing whether it is the right one at the shapes this model actually uses.
+
+**6. Compile and autotune cost**, as above.
+
+### What is deprioritised, and why
+
+**The capacity study.** Whether MI300X's 192 GiB is worth anything to a buyer is a
+purchasing question and it produces no work items for a compiler engineer.
+`deepseek2-16b-mi300x-headroom.yml` stays and is cheap to run, but it does not compete for
+attention.
+
+**The narrow version that is worth keeping is compiler-shaped rather than
+throughput-shaped:** are XLA's memory-sensitive heuristics — rematerialisation scheduling,
+buffer assignment, async-collective slicing — making worse decisions on ROCm when given
+more headroom, because they are tuned against smaller HBM? That is fixable. "Larger batch
+is faster" is not.
 
 ## Metadata schema
 
 One `run.json` per invocation, plus a raw sample series. Collect programmatically; a
 field you have to remember to fill in is a field that will be wrong.
+
+**What this is for, given the goal.** Not defending a published benchmark against
+challenge. Two concrete uses: re-running a config after a compiler change to see whether a
+fix actually landed, and attaching a reproducer to an upstream issue or PR. The second is
+why the detail level is worth it — "here is the module, here is the flag set, here is the
+device count, here is what the CUDA backend does with the same input" is exactly what an
+XLA reviewer needs and almost never gets.
 
 ### Identity
 
@@ -269,7 +488,8 @@ field you have to remember to fill in is a field that will be wrong.
 - `harness_git_sha` + dirty-tree flag; `maxtext_commit`; patch series hash
 - sha256 of every input artifact consumed (StableHLO, pre-opt HLO, debug options proto,
   autotune cache)
-- config name from the matrix, and the stage (compile / replay-cold / replay-pinned)
+- config name from the matrix, the device count (the ladder rung), and the stage
+  (compile / replay-cold / replay-pinned)
 
 ### Software stack
 
@@ -355,6 +575,17 @@ tens of megabytes, and an XSpace capture of five steps of Llama 3 8B on 8 device
 binaries behind git-lfs or an object store with hashes recorded in git, and keep only
 text artifacts (HLO, MLIR, metadata, CSVs) in the repo proper. Decide this before the
 first commit, not after the repo becomes unclonable.
+
+**Match ROCm/xla's artifact format where it is cheap to do so.**
+`perf_tools/hlo_eval_tools` on the `rocm-dev-infra` branch exists for exactly this kind of
+per-module regression tracking: checked-in `before_optimizations` modules, replayed through
+`multihost_hlo_runner`, timings appended to a dated CSV per model and workload. Aligning
+with it means findings from this project are adoptable by the team that would merge the
+fixes, rather than arriving in a private format. Two things worth knowing about it: its
+`--hlo_argument_mode=uninitialized` default is wrong for MoE, because routing is
+data-dependent and garbage router logits give an unrepresentative expert distribution; and
+its 8-GPU MaxText training modules all SIGSEGV at execution on the validated build, which
+is a live bug nobody owns and a plausible first contribution.
 
 ## Day-one de-risking, in order
 
@@ -446,10 +677,15 @@ frontend" becomes a family rather than a single file and the manifest has to say
 
 ## Known limits to state in the writeup rather than be asked about
 
-- One node, eight devices. Multi-node changes the collectives, which are in the module.
-  `--enable_mock_nccl` can simulate but cannot measure.
-- Frozen sharding means neither platform is individually tuned. Hence the matrix, and
-  hence reporting per-platform best alongside the controlled comparison.
+- One node, at most eight devices. Multi-node changes the collectives, which are in the
+  module. `--enable_mock_nccl` can simulate but cannot measure.
+- **Sweeping is encouraged, not forbidden.** The frozen config is the attribution
+  baseline, not a rule against varying anything. A configuration that is optimal on one
+  platform and not the other is itself a finding: the tensor-parallelism result was
+  disproportionately bad on MI300X because activation-sized messages reach 212 GB/s
+  against the 320 GB/s the cost model assumes, and that was found by sweeping, not by
+  freezing. Freeze to attribute, sweep to discover, and never mix the two in one number.
+- The 8-device tier has no H100 counterpart yet, so nothing from it is comparative.
 - If two attention variants are needed, one module is not byte-identical across
   platforms and the diff must be published.
 - Replayed modules exclude the input pipeline, host dispatch and checkpointing. That is

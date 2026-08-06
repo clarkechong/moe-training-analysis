@@ -148,6 +148,53 @@ correction the analysis stage needs to carry.
 Nothing has been tuned and no conclusion should be drawn from the MFU yet. It is here as
 the baseline the frozen-artifact pipeline has to reproduce.
 
+## Sizing the device-count ladder
+
+The ladder needs a depth that fits **unsharded on one 80 GB H100**, since the one-device
+rung is the control that has no communication in it. Sizing by truncation rather than by
+substituting a smaller model: same `emb_dim` 2048, same 64 routed experts at top-6, same
+`moe_mlp_dim` 1408, same MLA, only fewer layers. That keeps every kernel at its real shape
+so a per-kernel result at the one-device rung transfers to the full model.
+
+5 layers, which is 1 dense plus 4 MoE. Measured peaks on gfx942 at per-device batch 4 and
+sequence 4096:
+
+| Rung | Peak per device | Experts/device | Step | TFLOP/s/device | Clock | MFU at that clock |
+|---|---|---|---|---|---|---|
+| 1 GPU | **64.58 GiB** | 64 | 381 ms | 174.4 | 1640 MHz | 17.1% |
+| 4 GPU | 27.73 GiB | 16 | 430 ms | 154.3 | 1710 MHz | 14.5% |
+| 8 GPU | 21.47 GiB | 8 | 399 ms | 166.3 | 1910 MHz | 14.0% |
+
+64.58 GiB against 79.6 GiB usable leaves about 15 GiB, enough for a profiler capture. It is
+the tightest rung by a wide margin, which is expected: one device holds the entire model and
+the entire optimizer with nothing sharded.
+
+5 also happens to be the depth MaxText itself picked for `mixtral_8x1b`, mild reassurance
+that it is a sensible unit rather than a number we invented.
+
+**The clock differs per rung, and reading raw TFLOP/s instead inverts the conclusion.** The
+8-device rung posts the higher throughput of the two sharded rungs, 166.3 against 154.3, and
+looks more efficient. It is not: it held 1910 MHz where the 4-device rung held 1710. Against
+the peak at each rung's own clock, efficiency falls monotonically as devices are added,
+17.1% to 14.5% to 14.0%, which is what communication overhead should look like.
+
+The clocks are the opposite of intuition. The single-device rung runs the *lowest* clock at
+1640 MHz and the highest power at 480 W median with 751 W peaks, because one card is doing
+all the work and hits its cap; spread over eight, each card is lightly enough loaded to
+boost to 1910 MHz at 239 W. Meanwhile the full-depth 27-layer 8-device run holds about
+1390 MHz pinned at 740 W.
+
+So the roofline denominator is a property of the run, not of the part.
+`scripts/train.py` derives `mfu_vs_measured_clock` from the sampled median clock, and that
+is the figure to quote. It also means **the earlier 1390 MHz observation was specific to the
+full-depth run** and should not be carried over to the ladder.
+
+One methodological note this exposed: the first pass at these numbers was wrong because the
+sampler averaged over all eight cards regardless of the visibility mask, and sampled too
+slowly to get more than two readings inside a 1.5 s measured window. Both are fixed
+(`_card_index` filtering and a 0.5 s default interval), and the lesson is that a sampled
+series needs its own sanity check before anything is derived from it.
+
 ## What we give up
 
 No model in the feasible set is a genuine frontier-scale run; 15.7B on one node is a

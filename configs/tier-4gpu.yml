@@ -1,0 +1,45 @@
+# DeepSeek-V2-Lite, 5 layers, FOUR GPUs. Where collectives first appear.
+#
+# Identical to tier-1gpu.yml except for the device count and the expert-parallel degree.
+# That is the whole point: the model, the depth, the per-device batch and the remat policy
+# are all held fixed, so per-device compute is unchanged and the *only* thing added
+# relative to one GPU is communication and the scheduling around it.
+#
+# The quantity of interest is therefore not this tier's step time on its own. It is
+#
+#     (step time at 4 devices) - (step time at 1 device)
+#
+# on each platform, which is the cost of introducing collectives, and then the comparison
+# of that cost between platforms. A gap that is already present at one GPU is a codegen
+# gap; a gap that only appears here is RCCL, the latency-hiding scheduler, or the cost
+# model that drives it.
+#
+# This is also the near-term tier: with only 4x H100 available, this and tier-1gpu are the
+# comparisons that can actually be run on both platforms today.
+
+base_config: "tier-1gpu.yml"
+
+run_name: "tier-4gpu"
+
+# Four-way expert parallelism: 64 experts becomes 16 per device. Everything else about the
+# sharding follows base.yml's logical_axis_rules, which map 'embed' over the expert axis
+# too, so attention and embeddings shard as well.
+#
+# WHAT APPEARS IN THE MODULE, measured rather than assumed: 24 all-gather-start,
+# 24 all-reduce-start, 9 reduce-scatter-start, and **no all-to-all at all**. The dense
+# one-hot dispatch path keeps the `expert` mesh axis on the MoE batch dimension
+# (`moe_dispatch_no_expert_sharding: false`, the default), so dispatch is an all-gather of
+# the full expert set rather than an all-to-all. The module carries both
+# bf16[16,2048,1408] and bf16[64,2048,1408] expert weights for exactly that reason.
+#
+# That matters for the project's framing: the configuration both vendors publish does not
+# exercise MoE all-to-all. Getting it requires `moe_dispatch_no_expert_sharding: true` or
+# the sparse path, and it belongs in the matrix as its own axis.
+ici_expert_parallelism: 4
+
+# Deliberately NOT changed from tier-1gpu.yml, and each one would break the differential
+# if it were:
+#   model_name             the 5-layer model config: a depth change alters the work
+#                          being measured, not just how it is sharded
+#   per_device_batch_size  a bigger global batch is a confound, not a control
+#   remat_policy           changes the FLOP count via recompute

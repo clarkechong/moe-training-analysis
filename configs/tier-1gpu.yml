@@ -1,0 +1,47 @@
+# DeepSeek-V2-Lite, 5 layers, ONE GPU. The no-collectives control.
+#
+# This is the most important tier for finding XLA:ROCm gaps, because it is the only one
+# with no communication in it at all. A single device means no RCCL, no NCCL, no
+# all-to-all, no all-gather, and no latency-hiding scheduler decisions about where to
+# place an async collective. Every difference between platforms at this tier is kernel
+# quality, fusion, layout or library dispatch, and nothing else.
+#
+# That makes it the baseline the 4- and 8-GPU tiers are read against: whatever gap
+# appears here is a codegen gap, and whatever *additional* gap appears at 4 or 8 devices
+# is a communication or scheduling gap. Neither is separable from a single 8-GPU capture.
+#
+# Note the MoE dispatch kernels are still exercised here. All 64 experts are local, so the
+# router, the dispatch and the expert GEMM all run; only the communication is absent. The
+# module contains twelve bf16[64,2048,1408] expert GEMMs and, verified, zero collectives of
+# any kind. That separation is the point: it splits "the MoE kernels are slow" from "the MoE
+# communication is slow", which a sharded run conflates.
+
+base_config: "common.yml"
+
+# Resolves to our configs/models/deepseek-custom.yml, which shadows MaxText's file of that
+# name and is DeepSeek-V2-Lite with base_num_decoder_layers cut from 27 to 5 and nothing
+# else changed. Every kernel keeps its real shape, so a per-kernel result here transfers to
+# the deeper tiers, which would not be true if we had swapped in a genuinely smaller model
+# with different dimensions.
+#
+# 5 is chosen so the model fits unsharded on one 80 GB H100. first_num_dense_layers is 1,
+# so this is 1 dense layer plus 4 MoE layers.
+#
+# The depth has to live in a model config rather than in a `base_num_decoder_layers` line
+# here, and the name has to be `deepseek-custom` rather than something descriptive. Both
+# constraints are MaxText's and both are explained in the model config's header.
+model_name: "deepseek-custom"
+run_name: "tier-1gpu"
+
+# ---------------------------------------------------------------------------
+# No parallelism, by definition
+# ---------------------------------------------------------------------------
+ici_expert_parallelism: 1
+ici_fsdp_parallelism: 1
+ici_data_parallelism: 1
+ici_tensor_parallelism: 1
+
+# Held at 4 across all three tiers so per-device compute is constant and the tiers differ
+# only in device count. See docs/plan.md, "The device-count ladder".
+per_device_batch_size: 4
+remat_policy: "save_dot_with_context_except_mlp"

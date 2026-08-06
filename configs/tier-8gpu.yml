@@ -1,0 +1,38 @@
+# DeepSeek-V2-Lite, 5 layers, EIGHT GPUs. The full baseboard.
+#
+# Third rung of the ladder, identical to the other two except for device count and
+# expert-parallel degree. Going from 4 to 8 changes the collective regime rather than just
+# its size: on MI300X every GPU on the baseboard has seven xGMI links, so an 8-participant
+# collective uses all of them where a 4-participant one does not, and RCCL may pick a
+# different algorithm. The same is true of NCCL across NVSwitch.
+#
+# So the ladder gives two differentials:
+#   1 -> 4   the cost of introducing collectives at all
+#   4 -> 8   how that cost scales with participant count
+# and it is the second one that catches a bad algorithm choice or a mis-tuned threshold,
+# because a library that picks well at 4 and badly at 8 looks fine at either in isolation.
+#
+# ONE CONFOUND, MEASURED, DO NOT FORGET IT. The collective *count* is identical at 4 and 8
+# (24 all-gather-start, 24 all-reduce-start, 9 reduce-scatter-start in both), so only the
+# message sizes and participant counts change, which is what we wanted. But the
+# expert-parallel degree also sets how many experts live on each device: 16 at four devices
+# and 8 at eight. Per-device expert FLOPs are unchanged, since the global token count grows
+# with the device count, but the GEMM *shapes* differ (bf16[16,2048,1408] against
+# bf16[8,2048,1408]), so kernel efficiency can differ too. The 4->8 delta is therefore
+# communication scaling plus a GEMM-shape change, not communication alone.
+#
+# The fix, if the confound gets in the way, is a second ladder that holds the expert count
+# fixed by using FSDP instead of expert parallelism, so all 64 experts stay local at every
+# tier and only weight-gathering communication is added. Worth building if the 4->8 result
+# needs to be attributed precisely.
+#
+# On the NVIDIA side this tier is currently blocked on hardware: only 4x H100 is
+# available, so until then this runs on MI300X only and its numbers are not comparable to
+# anything. Keep running it anyway, because the MI300X 4->8 curve is useful on its own and
+# it will be the thing the H100 curve is checked against later.
+
+base_config: "tier-1gpu.yml"
+
+run_name: "tier-8gpu"
+
+ici_expert_parallelism: 8

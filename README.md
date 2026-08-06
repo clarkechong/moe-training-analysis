@@ -1,16 +1,21 @@
-# MoE training analysis: MI300X and H100
+# MoE training analysis: finding XLA:ROCm gaps against CUDA
 
-A cross-platform study of where a mixture-of-experts training step spends its time, set
-up so that the model definition is a committed artifact rather than a configuration
-somebody re-derives per platform.
+**What this is for:** finding actionable gaps in JAX/XLA on ROCm by comparing against the
+CUDA backend on identical input. The working assumption is that ROCm is somewhat behind,
+and the output is a ranked list of work items — kernel quality, communication and compute
+overlap, scheduler decisions, cost-model calibration — each with an upstream-ready
+reproducer attached.
 
-**The claim this is built to support:** given a byte-identical model definition and
-sharding, here is what each compiler and each GPU does with it, and here is where the
-step time goes on each. It is deliberately *not* "which platform trains this faster",
-which would need a per-platform parallelism search and a much larger review burden.
+**It is not a benchmark**, and no number in it answers "which platform is faster". The
+frozen module exists for *attribution*, not for fairness: byte-identical input to both
+backends means a difference in the output is a compiler decision rather than a
+configuration artifact, and a compiler decision is something you can go and change.
 
-Read [docs/plan.md](docs/plan.md) for the artifact pipeline and the metadata schema, and
-[docs/model-selection.md](docs/model-selection.md) for why the workload is the one it is.
+The deliverable is therefore a **diff**, not a table: two `after_optimizations` modules
+from the same input, where every divergence is a candidate work item. See
+[docs/plan.md](docs/plan.md) for the pipeline, the deliverables and the ranked hypotheses,
+and [docs/model-selection.md](docs/model-selection.md) for why the workload is the one it
+is.
 
 ## The workload
 
@@ -29,16 +34,50 @@ survives as an MI300X-only workload and as phase two's first target.
 ```
 configs/
   common.yml                          every decision about the experiment, not the model
-  deepseek2-16b-h100.yml              the primary. The frozen artifact comes from here
+  models/deepseek-custom.yml          DeepSeek-V2-Lite cut to 5 layers, for the ladder
+  tier-1gpu.yml                       5 layers, 1 device, zero collectives. The control
+  tier-4gpu.yml                       5 layers, 4 devices, expert parallel
+  tier-8gpu.yml                       5 layers, 8 devices, expert parallel
+  deepseek2-16b-h100.yml              full 27 layers, 8 devices. Frozen artifact source
   deepseek2-16b-mi300x.yml            inherits the above; overrides run_name and nothing else
   deepseek2-16b-mi300x-headroom.yml   spends MI300X's spare memory. Not comparable across platforms
   qwen3-30b-a3b-mi300x.yml            MI300X only. Does not fit 8x H100
 scripts/
   train.py                            runs one config, captures metadata, dumps HLO
 docs/
-  plan.md                             stages, artifacts, metadata schema, multi-node follow-up
+  plan.md                             stages, deliverables, the ladder, metadata, multi-node
   model-selection.md                  the memory probe series and the model decision
 runs/                                 one directory per run, gitignored
+```
+
+## The device-count ladder
+
+The same 5-layer model runs at 1, 4 and 8 devices so that codegen gaps and communication
+gaps can be told apart. One device has no collectives at all, so a platform difference
+there is kernels, fusion, layout or library dispatch; anything that only appears at 4 or 8
+is communication or the scheduling around it. Measured on MI300X:
+
+| Rung | Step | TFLOP/s/device | Clock | MFU at that clock | Peak per device | Collective starts |
+|---|---|---|---|---|---|---|
+| 1 GPU | 381 ms | 174.4 | 1640 MHz | 17.1% | 64.58 GiB | 0 |
+| 4 GPU | 430 ms | 154.3 | 1710 MHz | 14.5% | 27.73 GiB | 57 |
+| 8 GPU | 399 ms | 166.3 | 1910 MHz | 14.0% | 21.47 GiB | 57 |
+
+The 49 ms between 1 and 4 devices is the cost of introducing communication, isolated, and it
+is not extractable from an 8-device capture on its own.
+
+The MFU column is normalised against the peak at each rung's own measured clock, and it has
+to be: read raw TFLOP/s and the 8-device rung looks more efficient than the 4-device one,
+when in fact it simply held a higher clock. Normalised, efficiency falls monotonically as
+devices are added, which is what communication overhead should look like. `docs/plan.md` has
+the caveat on the 4-to-8 rung and the reason this configuration turns out to contain no
+all-to-all at all.
+
+Run a rung with `--devices`, which sets the visibility mask and scopes the sampler to the
+cards in use:
+
+```bash
+python scripts/train.py configs/tier-1gpu.yml --devices 1
 ```
 
 The config inheritance chain is deliberate. `common.yml` holds parallelism, MoE dispatch,
@@ -107,12 +146,18 @@ The sampler has already earned its place: during the measured steps the card hol
 settles at. That moves the achievable roofline for this workload from 990 to about
 865 TFLOP/s and the MFU from 14.7% to 16.8%, on the denominator alone.
 
-`runs/` holds exactly one run, `20260806-113833-deepseek2-16b-mi300x`, from
-`configs/deepseek2-16b-mi300x.yml`. That is the MI300X half of the controlled
-comparison. Sizing probes for other models and batch sizes were run and deleted; they
-are not part of the comparison and each is 14 to 20 MB of HLO.
-[docs/model-selection.md](docs/model-selection.md) records their numbers and the command
-to regenerate any of them.
+`runs/` holds the full-depth MI300X run plus all three ladder rungs. Sizing probes for
+other models and batch sizes were run and deleted; they are not part of the comparison and
+each is 14 to 20 MB of HLO. [docs/model-selection.md](docs/model-selection.md) records
+their numbers and the command to regenerate any of them.
+
+Two MaxText traps found and worked around, both recorded in the files that hit them.
+`dump_hlo` always tries to upload to GCS, so the launcher drives `--xla_dump_to` itself.
+And configuration resolves as `merge(base_yml_chain, model_config, cli_overrides)`, so an
+architectural key set in one of our config files is *silently* overwritten by the model
+config: `base_num_decoder_layers: 5` in a tier file resolved to 27, which is why the layer
+count lives in `configs/models/deepseek-custom.yml` instead. MaxText's own
+`gpu/models/mixtral_8x1b.yml` appears to have exactly that bug.
 
 Not done: **no profiling of any kind has run yet.** No `rocprofv3`, no Nsight, and not
 even an XProf capture: `profiler` is empty in `common.yml` and `--profile` has never

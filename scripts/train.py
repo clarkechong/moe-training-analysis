@@ -41,13 +41,27 @@ STEP_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Peak bf16 matrix rates. The first number is the data sheet's, at a boost clock neither
-# part holds under sustained matmul; the second is the rate at the clock it does hold.
-# Every MFU figure this script prints says which denominator it used, because the two
-# differ by enough to change a conclusion.
+# Peak bf16 matrix rates, and the clock each assumes.
+#
+# `bf16_datasheet` is the vendor number at a boost clock neither part holds under sustained
+# matmul. `bf16_sustained` is the rate at the clock a sustained dense matmul settles to,
+# where we have measured one. Neither is right for an arbitrary workload, which is why the
+# useful figure is computed from the clock the run actually held: see `measured` in
+# summarise(). The three can differ by enough to change a conclusion, so every MFU this
+# script prints says which denominator it used.
 ROOFLINE = {
-    "rocm": {"name": "MI300X", "bf16_datasheet": 1307.4e12, "bf16_sustained": 990e12},
-    "cuda": {"name": "H100 SXM", "bf16_datasheet": 989.4e12, "bf16_sustained": None},
+    "rocm": {
+        "name": "MI300X",
+        "bf16_datasheet": 1307.4e12,
+        "bf16_sustained": 990e12,
+        "boost_mhz": 2100.0,
+    },
+    "cuda": {
+        "name": "H100 SXM",
+        "bf16_datasheet": 989.4e12,
+        "bf16_sustained": None,
+        "boost_mhz": 1980.0,
+    },
 }
 
 
@@ -201,12 +215,35 @@ class Sampler(threading.Thread):
         return self.samples
 
 
-def summarise_samples(plat: str, samples: list[dict[str, Any]], since: float | None = None) -> dict[str, Any]:
+def _card_index(line: str, plat: str) -> int | None:
+    """Device index from one sampler line, or None if the line is a header or blank."""
+    line = line.strip()
+    if plat == "rocm":
+        m = re.match(r"card(\d+),", line)
+        return int(m.group(1)) if m else None
+    # nvidia-smi --format=csv,noheader puts the index first.
+    m = re.match(r"(\d+)\s*,", line)
+    return int(m.group(1)) if m else None
+
+
+def summarise_samples(
+    plat: str,
+    samples: list[dict[str, Any]],
+    since: float | None = None,
+    devices: int | None = None,
+) -> dict[str, Any]:
     """Pull clock and power out of the raw series so a reader does not have to.
 
-    `since` restricts the window. Without it the statistics are dominated by the compile
-    phase, during which the devices are idle: a run whose steps draw 700 W reports a
-    median near 190 W if the whole series is included, which is worse than no number.
+    Two filters, and the numbers are misleading without both.
+
+    `since` restricts the time window. Without it the statistics are dominated by the
+    compile phase, during which the devices are idle: a run whose steps draw 740 W reports
+    a median near 190 W over the whole series.
+
+    `devices` restricts which cards count. Both `rocm-smi` and `nvidia-smi` report every
+    card on the host regardless of the visibility mask, so a one-device tier run on an
+    eight-card node has seven idle cards in every sample, and the median lands on an idle
+    one. The visible devices are always the first N, matching what --devices sets.
     """
     clocks: list[float] = []
     powers: list[float] = []
@@ -214,6 +251,9 @@ def summarise_samples(plat: str, samples: list[dict[str, Any]], since: float | N
         if since is not None and s["t"] < since:
             continue
         for line in s["raw"].splitlines():
+            index = _card_index(line, plat)
+            if index is None or (devices is not None and index >= devices):
+                continue
             if plat == "rocm":
                 m = re.search(r"\((\d+)Mhz\)", line)
                 if m:
@@ -286,6 +326,28 @@ def summarise(steps: list[dict[str, Any]], skip: int, plat: str) -> dict[str, An
     return out
 
 
+def add_measured_roofline(summary: dict[str, Any], plat: str, median_clock_mhz: float | None) -> None:
+    """Add the MFU figure computed against the clock the run actually held.
+
+    The other two denominators are constants and both are wrong for an arbitrary workload.
+    Measured on this hardware: a full-depth 8-device MoE step holds about 1390 MHz on its
+    750 W cap, while a 5-layer ladder tier holds about 1940 MHz because its duty cycle is
+    far lower. Those imply peak rates ~350 TFLOP/s apart, so a fixed denominator moves MFU
+    by several points between tiers of the same experiment. Peak scales with clock for a
+    matrix-unit-bound workload, so deriving it is a one-line correction.
+    """
+    roof = ROOFLINE.get(plat, {})
+    boost = roof.get("boost_mhz")
+    peak = roof.get("bf16_datasheet")
+    tflops = summary.get("tflops_per_device_median")
+    if not (boost and peak and tflops and median_clock_mhz):
+        return
+    peak_at_clock = peak * median_clock_mhz / boost
+    summary["measured_clock_mhz"] = median_clock_mhz
+    summary["peak_at_measured_clock_tflops"] = peak_at_clock / 1e12
+    summary["mfu_vs_measured_clock"] = tflops * 1e12 / peak_at_clock
+
+
 def run_child(cmd: list[str], cwd: str, env: dict[str, str], timeout: int) -> tuple[int, str]:
     """Run MaxText in its own session so a timeout never orphans it.
 
@@ -326,7 +388,23 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--skip-steps", type=int, default=10, help="steps discarded before measuring")
     p.add_argument("--profile", action="store_true", help="capture an xplane trace")
     p.add_argument("--no-dump-hlo", action="store_true", help="skip the --xla_dump_to HLO dump")
+    p.add_argument(
+        "--devices",
+        type=int,
+        default=None,
+        help="restrict to the first N devices, for the 1/4/8 GPU tiers. Sets "
+        "HIP_VISIBLE_DEVICES or CUDA_VISIBLE_DEVICES; the config's parallelism degrees "
+        "must already match N",
+    )
     p.add_argument("--timeout", type=int, default=5400)
+    p.add_argument(
+        "--sample-interval",
+        type=float,
+        default=0.5,
+        help="seconds between clock/power samples. The default suits the ladder tiers, "
+        "whose measured window can be only a few seconds; 1.0 is plenty for a full-depth "
+        "run and costs less",
+    )
     p.add_argument(
         "--set",
         action="append",
@@ -367,6 +445,15 @@ def main() -> int:
 
     env = dict(os.environ)
     env.setdefault("JAX_PLATFORMS", plat)
+
+    if args.devices is not None:
+        # Masking devices rather than asking JAX to use a subset, because the mask is the
+        # only mechanism both vendors' runtimes and both profilers agree on. The first N
+        # are taken rather than a chosen subset: on MI300X every GPU on a baseboard has
+        # the same seven xGMI links, so any contiguous subset is topologically equivalent,
+        # but on a NVSwitch-less host it would not be and the choice would matter.
+        var = "HIP_VISIBLE_DEVICES" if plat == "rocm" else "CUDA_VISIBLE_DEVICES"
+        env[var] = ",".join(str(i) for i in range(args.devices))
     # The default preallocation leaves too little room at this model size, and the
     # failure mode is an allocator error rather than anything informative.
     env.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.92")
@@ -385,6 +472,7 @@ def main() -> int:
     record: dict[str, Any] = {
         "run_id": run_dir.name,
         "started_at_utc": started_at.isoformat(),
+        "devices_requested": args.devices,
         "config_path": str(config),
         "config_sha256": hashlib.sha256(config.read_bytes()).hexdigest(),
         "config_text": config.read_text(),
@@ -399,7 +487,7 @@ def main() -> int:
     print(f"  {run_dir}")
     print(f"  {plat}: {' '.join(cmd[3:])}")
 
-    sampler = Sampler(plat)
+    sampler = Sampler(plat, interval=args.sample_interval)
     sampler.start()
     t0 = time.time()
     returncode, log = run_child(cmd, cwd=args.maxtext, env=env, timeout=args.timeout)
@@ -420,17 +508,23 @@ def main() -> int:
     result = {
         "run_id": run_dir.name,
         "returncode": returncode,
+        "devices_requested": args.devices,
         "wall_seconds": wall,
         "steps": steps,
         "summary": summarise(steps, args.skip_steps, plat),
-        "device_state_stepping": summarise_samples(plat, samples, since=stepping_started),
-        "device_state_whole_run": summarise_samples(plat, samples),
+        "device_state_stepping": summarise_samples(
+            plat, samples, since=stepping_started, devices=args.devices
+        ),
+        "device_state_whole_run": summarise_samples(plat, samples, devices=args.devices),
         "hlo_files": sorted(p.name for p in (run_dir / "hlo").glob("*")),
     }
     # Wall minus stepping is compile plus client startup plus the profiler dump. It is a
     # real operational cost, it is large for MoE models, and it is free to record.
     if steps:
         result["non_step_seconds"] = wall - sum(s["seconds"] for s in steps)
+
+    clock = (result["device_state_stepping"].get("sclk_mhz") or {}).get("median")
+    add_measured_roofline(result["summary"], plat, clock)
     (run_dir / "results.json").write_text(json.dumps(result, indent=2))
 
     if returncode != 0:
@@ -446,9 +540,18 @@ def main() -> int:
         f"  step {s['step_s_median'] * 1e3:.0f} ms median over {s['steps_measured']} steps, "
         f"{s['tflops_per_device_median']:.1f} TFLOP/s/device"
     )
-    for key, label in (("mfu_vs_datasheet", "data sheet"), ("mfu_vs_sustained_clock", "sustained clock")):
+    for key, label in (
+        ("mfu_vs_datasheet", "data sheet"),
+        ("mfu_vs_sustained_clock", "sustained-matmul clock"),
+    ):
         if s.get(key):
             print(f"  MFU {s[key]:.1%} of the {label} roofline")
+    if s.get("mfu_vs_measured_clock"):
+        print(
+            f"  MFU {s['mfu_vs_measured_clock']:.1%} of the roofline at the clock this run "
+            f"held ({s['peak_at_measured_clock_tflops']:.0f} TFLOP/s at "
+            f"{s['measured_clock_mhz']:.0f} MHz)  <- the one to quote"
+        )
     d = result["device_state_stepping"]
     if d.get("sclk_mhz"):
         print(f"  clock {d['sclk_mhz']['median']:.0f} MHz median while stepping, peak {d['sclk_mhz']['max']:.0f} MHz")
