@@ -1,0 +1,11 @@
+xla_cpu_enable_fast_min_max: false
+xla_gpu_all_gather_combine_threshold_bytes: 8589934592
+xla_gpu_autotune_level: 0
+xla_gpu_cuda_data_dir: "None"
+xla_gpu_enable_latency_hiding_scheduler: true
+xla_gpu_enable_triton_gemm: false
+xla_gpu_per_fusion_autotune_cache_dir: "/root/jax_cache/xla_gpu_per_fusion_autotune_cache_dir"
+xla_gpu_reduce_scatter_combine_threshold_bytes: 8589934592
+xla_dump_to: "/root/work/moe-training-analysis/runs/20260806-150758-tier-1gpu/hlo"
+xla_dump_hlo_module_re: "jit_train_step"
+xla_dump_hlo_as_text: true

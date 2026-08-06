@@ -1,0 +1,1127 @@
+[
+  {
+    "t": 1786030089.3661451,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,52.0,48.0,1 (1997Mhz),189.0\ncard1,51.0,45.0,1 (2003Mhz),193.0\ncard2,50.0,44.0,1 (1994Mhz),191.0\ncard3,53.0,47.0,1 (2005Mhz),197.0\ncard4,47.0,43.0,1 (2000Mhz),188.0\ncard5,43.0,39.0,1 (2013Mhz),183.0\ncard6,47.0,43.0,1 (2006Mhz),187.0\ncard7,46.0,44.0,1 (2011Mhz),182.0"
+  },
+  {
+    "t": 1786030090.1828508,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,52.0,48.0,1 (1812Mhz),185.0\ncard1,51.0,45.0,1 (1828Mhz),188.0\ncard2,50.0,44.0,1 (1823Mhz),186.0\ncard3,53.0,47.0,1 (1844Mhz),193.0\ncard4,47.0,42.0,1 (1846Mhz),184.0\ncard5,43.0,38.0,1 (1864Mhz),179.0\ncard6,47.0,42.0,1 (1863Mhz),181.0\ncard7,46.0,44.0,1 (1872Mhz),178.0"
+  },
+  {
+    "t": 1786030090.970443,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,52.0,48.0,1 (1805Mhz),185.0\ncard1,51.0,45.0,1 (1815Mhz),188.0\ncard2,50.0,44.0,1 (1812Mhz),186.0\ncard3,53.0,47.0,1 (1830Mhz),193.0\ncard4,47.0,42.0,1 (1835Mhz),184.0\ncard5,43.0,38.0,1 (1851Mhz),179.0\ncard6,47.0,42.0,1 (1850Mhz),182.0\ncard7,46.0,44.0,1 (1859Mhz),177.0"
+  },
+  {
+    "t": 1786030091.7553744,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,52.0,48.0,1 (1923Mhz),185.0\ncard1,51.0,45.0,1 (1928Mhz),189.0\ncard2,50.0,44.0,1 (1922Mhz),187.0\ncard3,53.0,47.0,1 (1937Mhz),194.0\ncard4,47.0,43.0,1 (1938Mhz),185.0\ncard5,43.0,38.0,1 (1951Mhz),180.0\ncard6,47.0,43.0,1 (1947Mhz),183.0\ncard7,46.0,44.0,1 (1954Mhz),179.0"
+  },
+  {
+    "t": 1786030092.587863,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1976Mhz),186.0\ncard1,51.0,44.0,1 (1983Mhz),190.0\ncard2,49.0,44.0,1 (1975Mhz),187.0\ncard3,53.0,47.0,1 (1989Mhz),194.0\ncard4,47.0,43.0,1 (1985Mhz),186.0\ncard5,43.0,39.0,1 (1998Mhz),181.0\ncard6,47.0,42.0,1 (1994Mhz),183.0\ncard7,46.0,44.0,1 (2000Mhz),180.0"
+  },
+  {
+    "t": 1786030093.4546738,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1974Mhz),186.0\ncard1,51.0,44.0,1 (1982Mhz),190.0\ncard2,49.0,44.0,1 (1975Mhz),188.0\ncard3,53.0,47.0,1 (1989Mhz),194.0\ncard4,47.0,43.0,1 (1983Mhz),186.0\ncard5,43.0,38.0,1 (1998Mhz),181.0\ncard6,47.0,42.0,1 (1992Mhz),184.0\ncard7,46.0,45.0,1 (2000Mhz),180.0"
+  },
+  {
+    "t": 1786030094.3199544,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1804Mhz),184.0\ncard1,51.0,44.0,1 (1814Mhz),188.0\ncard2,49.0,44.0,1 (1814Mhz),185.0\ncard3,53.0,47.0,1 (1829Mhz),191.0\ncard4,47.0,42.0,1 (1832Mhz),183.0\ncard5,43.0,39.0,1 (1847Mhz),178.0\ncard6,47.0,42.0,1 (1847Mhz),182.0\ncard7,46.0,44.0,1 (1859Mhz),178.0"
+  },
+  {
+    "t": 1786030095.1078382,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1952Mhz),186.0\ncard1,51.0,44.0,1 (1957Mhz),190.0\ncard2,49.0,44.0,1 (1952Mhz),187.0\ncard3,53.0,47.0,1 (1965Mhz),193.0\ncard4,47.0,42.0,1 (1964Mhz),185.0\ncard5,43.0,38.0,1 (1977Mhz),180.0\ncard6,47.0,43.0,1 (1972Mhz),184.0\ncard7,46.0,44.0,1 (1979Mhz),179.0"
+  },
+  {
+    "t": 1786030095.958046,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (2011Mhz),186.0\ncard1,50.0,44.0,1 (2016Mhz),190.0\ncard2,49.0,44.0,1 (2009Mhz),188.0\ncard3,53.0,47.0,1 (2021Mhz),194.0\ncard4,47.0,43.0,1 (2016Mhz),186.0\ncard5,43.0,39.0,1 (2029Mhz),181.0\ncard6,47.0,42.0,1 (2021Mhz),184.0\ncard7,46.0,45.0,1 (2028Mhz),180.0"
+  },
+  {
+    "t": 1786030096.8599248,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1910Mhz),186.0\ncard1,50.0,44.0,1 (1917Mhz),189.0\ncard2,49.0,44.0,1 (1913Mhz),186.0\ncard3,53.0,47.0,1 (1933Mhz),192.0\ncard4,47.0,43.0,1 (1931Mhz),185.0\ncard5,43.0,39.0,1 (1949Mhz),180.0\ncard6,47.0,42.0,1 (1937Mhz),183.0\ncard7,46.0,44.0,1 (1945Mhz),179.0"
+  },
+  {
+    "t": 1786030097.6905568,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1948Mhz),185.0\ncard1,50.0,44.0,1 (1952Mhz),189.0\ncard2,49.0,43.0,1 (1945Mhz),186.0\ncard3,53.0,47.0,1 (1956Mhz),192.0\ncard4,47.0,42.0,1 (1952Mhz),185.0\ncard5,43.0,39.0,1 (1966Mhz),180.0\ncard6,47.0,42.0,1 (1959Mhz),183.0\ncard7,46.0,44.0,1 (1963Mhz),180.0"
+  },
+  {
+    "t": 1786030098.5256414,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1866Mhz),184.0\ncard1,50.0,44.0,1 (1873Mhz),188.0\ncard2,49.0,43.0,1 (1874Mhz),186.0\ncard3,52.0,47.0,1 (1892Mhz),192.0\ncard4,47.0,42.0,1 (1888Mhz),185.0\ncard5,43.0,39.0,1 (1907Mhz),180.0\ncard6,47.0,42.0,1 (1904Mhz),182.0\ncard7,46.0,44.0,1 (1914Mhz),178.0"
+  },
+  {
+    "t": 1786030099.3366039,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1859Mhz),184.0\ncard1,50.0,44.0,1 (1867Mhz),188.0\ncard2,49.0,43.0,1 (1864Mhz),186.0\ncard3,52.0,47.0,1 (1881Mhz),192.0\ncard4,47.0,43.0,1 (1880Mhz),185.0\ncard5,43.0,39.0,1 (1896Mhz),180.0\ncard6,47.0,42.0,1 (1894Mhz),182.0\ncard7,46.0,44.0,1 (1902Mhz),178.0"
+  },
+  {
+    "t": 1786030100.1427398,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,48.0,1 (1873Mhz),184.0\ncard1,50.0,44.0,1 (1881Mhz),188.0\ncard2,49.0,43.0,1 (1878Mhz),186.0\ncard3,52.0,47.0,1 (1894Mhz),191.0\ncard4,47.0,43.0,1 (1897Mhz),184.0\ncard5,43.0,39.0,1 (1909Mhz),180.0\ncard6,47.0,42.0,1 (1907Mhz),182.0\ncard7,46.0,44.0,1 (1914Mhz),178.0"
+  },
+  {
+    "t": 1786030100.9515371,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,47.0,1 (2022Mhz),186.0\ncard1,50.0,44.0,1 (2030Mhz),190.0\ncard2,49.0,43.0,1 (2022Mhz),188.0\ncard3,52.0,47.0,1 (2035Mhz),193.0\ncard4,47.0,42.0,1 (2029Mhz),186.0\ncard5,43.0,39.0,1 (2042Mhz),182.0\ncard6,47.0,42.0,1 (2035Mhz),184.0\ncard7,46.0,44.0,1 (2039Mhz),180.0"
+  },
+  {
+    "t": 1786030101.8673222,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,47.0,1 (1923Mhz),185.0\ncard1,50.0,44.0,1 (1929Mhz),188.0\ncard2,49.0,43.0,1 (1925Mhz),187.0\ncard3,52.0,47.0,1 (1940Mhz),191.0\ncard4,47.0,43.0,1 (1937Mhz),185.0\ncard5,43.0,39.0,1 (1951Mhz),180.0\ncard6,47.0,42.0,1 (1946Mhz),183.0\ncard7,46.0,44.0,1 (1954Mhz),179.0"
+  },
+  {
+    "t": 1786030102.6997943,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (2017Mhz),186.0\ncard1,50.0,44.0,1 (1856Mhz),187.0\ncard2,49.0,43.0,1 (1855Mhz),185.0\ncard3,52.0,47.0,1 (1872Mhz),191.0\ncard4,47.0,42.0,1 (1873Mhz),184.0\ncard5,43.0,39.0,1 (1887Mhz),179.0\ncard6,47.0,42.0,1 (1885Mhz),182.0\ncard7,46.0,44.0,1 (1893Mhz),178.0"
+  },
+  {
+    "t": 1786030103.504332,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1917Mhz),185.0\ncard1,50.0,44.0,1 (1921Mhz),189.0\ncard2,49.0,43.0,1 (1918Mhz),186.0\ncard3,52.0,47.0,1 (1933Mhz),190.0\ncard4,47.0,43.0,1 (1931Mhz),185.0\ncard5,43.0,39.0,1 (1945Mhz),180.0\ncard6,47.0,42.0,1 (1944Mhz),183.0\ncard7,46.0,44.0,1 (1950Mhz),179.0"
+  },
+  {
+    "t": 1786030104.335356,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1972Mhz),185.0\ncard1,50.0,44.0,1 (1978Mhz),189.0\ncard2,49.0,43.0,1 (1972Mhz),187.0\ncard3,52.0,47.0,1 (1986Mhz),192.0\ncard4,47.0,43.0,1 (1982Mhz),185.0\ncard5,43.0,39.0,1 (1994Mhz),181.0\ncard6,47.0,42.0,1 (1990Mhz),184.0\ncard7,46.0,44.0,1 (1997Mhz),179.0"
+  },
+  {
+    "t": 1786030105.196566,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1892Mhz),184.0\ncard1,50.0,44.0,1 (1902Mhz),188.0\ncard2,49.0,43.0,1 (1896Mhz),185.0\ncard3,52.0,47.0,1 (1912Mhz),191.0\ncard4,47.0,42.0,1 (1911Mhz),185.0\ncard5,43.0,39.0,1 (1923Mhz),180.0\ncard6,47.0,42.0,1 (1921Mhz),183.0\ncard7,46.0,44.0,1 (1932Mhz),179.0"
+  },
+  {
+    "t": 1786030106.0163925,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1929Mhz),184.0\ncard1,50.0,44.0,1 (1937Mhz),189.0\ncard2,49.0,43.0,1 (1930Mhz),186.0\ncard3,52.0,47.0,1 (1946Mhz),191.0\ncard4,47.0,42.0,1 (1944Mhz),185.0\ncard5,43.0,39.0,1 (1955Mhz),180.0\ncard6,47.0,43.0,1 (1952Mhz),183.0\ncard7,46.0,44.0,1 (1962Mhz),179.0"
+  },
+  {
+    "t": 1786030106.854077,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1980Mhz),185.0\ncard1,50.0,43.0,1 (1984Mhz),189.0\ncard2,49.0,43.0,1 (1979Mhz),186.0\ncard3,52.0,47.0,1 (1992Mhz),191.0\ncard4,47.0,43.0,1 (1988Mhz),186.0\ncard5,43.0,39.0,1 (2001Mhz),181.0\ncard6,47.0,42.0,1 (1995Mhz),184.0\ncard7,46.0,44.0,1 (2000Mhz),180.0"
+  },
+  {
+    "t": 1786030107.7236376,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1861Mhz),183.0\ncard1,50.0,44.0,1 (1866Mhz),187.0\ncard2,49.0,43.0,1 (1864Mhz),185.0\ncard3,52.0,47.0,1 (1881Mhz),189.0\ncard4,47.0,43.0,1 (1881Mhz),184.0\ncard5,43.0,39.0,1 (1896Mhz),179.0\ncard6,47.0,42.0,1 (1894Mhz),182.0\ncard7,46.0,44.0,1 (1901Mhz),178.0"
+  },
+  {
+    "t": 1786030108.5236611,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1957Mhz),185.0\ncard1,50.0,44.0,1 (1961Mhz),189.0\ncard2,48.0,43.0,1 (1955Mhz),186.0\ncard3,52.0,47.0,1 (1970Mhz),191.0\ncard4,47.0,42.0,1 (1968Mhz),186.0\ncard5,43.0,39.0,1 (1980Mhz),181.0\ncard6,47.0,42.0,1 (1976Mhz),184.0\ncard7,46.0,44.0,1 (1981Mhz),179.0"
+  },
+  {
+    "t": 1786030109.3730857,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1856Mhz),184.0\ncard1,50.0,43.0,1 (1867Mhz),188.0\ncard2,48.0,43.0,1 (1861Mhz),185.0\ncard3,52.0,47.0,1 (1879Mhz),190.0\ncard4,47.0,43.0,1 (1880Mhz),184.0\ncard5,43.0,39.0,1 (1891Mhz),180.0\ncard6,47.0,42.0,1 (1892Mhz),183.0\ncard7,46.0,44.0,1 (1902Mhz),178.0"
+  },
+  {
+    "t": 1786030110.1762412,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1954Mhz),184.0\ncard1,49.0,43.0,1 (1963Mhz),189.0\ncard2,48.0,43.0,1 (1958Mhz),186.0\ncard3,52.0,47.0,1 (1971Mhz),190.0\ncard4,47.0,43.0,1 (1970Mhz),186.0\ncard5,43.0,39.0,1 (1984Mhz),180.0\ncard6,47.0,42.0,1 (1979Mhz),183.0\ncard7,46.0,44.0,1 (1986Mhz),179.0"
+  },
+  {
+    "t": 1786030111.0341291,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1910Mhz),184.0\ncard1,49.0,43.0,1 (1915Mhz),188.0\ncard2,48.0,43.0,1 (1910Mhz),186.0\ncard3,51.0,47.0,1 (1927Mhz),190.0\ncard4,47.0,42.0,1 (1927Mhz),185.0\ncard5,43.0,39.0,1 (1939Mhz),180.0\ncard6,47.0,42.0,1 (1938Mhz),183.0\ncard7,46.0,45.0,1 (1942Mhz),179.0"
+  },
+  {
+    "t": 1786030111.8653765,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1907Mhz),184.0\ncard1,49.0,43.0,1 (1912Mhz),188.0\ncard2,48.0,43.0,1 (1907Mhz),186.0\ncard3,51.0,47.0,1 (1923Mhz),190.0\ncard4,47.0,42.0,1 (1922Mhz),185.0\ncard5,43.0,39.0,1 (1934Mhz),180.0\ncard6,47.0,42.0,1 (1931Mhz),183.0\ncard7,46.0,44.0,1 (1941Mhz),179.0"
+  },
+  {
+    "t": 1786030112.6924043,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1709Mhz),181.0\ncard1,49.0,43.0,1 (1716Mhz),186.0\ncard2,48.0,43.0,1 (1719Mhz),183.0\ncard3,51.0,47.0,1 (1741Mhz),187.0\ncard4,47.0,43.0,1 (1746Mhz),182.0\ncard5,43.0,39.0,1 (1759Mhz),178.0\ncard6,47.0,42.0,1 (1762Mhz),180.0\ncard7,46.0,44.0,1 (1779Mhz),176.0"
+  },
+  {
+    "t": 1786030113.4496627,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,46.0,1 (1943Mhz),185.0\ncard1,49.0,44.0,1 (1951Mhz),189.0\ncard2,48.0,43.0,1 (1944Mhz),186.0\ncard3,51.0,47.0,1 (1957Mhz),190.0\ncard4,47.0,43.0,1 (1956Mhz),185.0\ncard5,43.0,39.0,1 (1970Mhz),180.0\ncard6,47.0,42.0,1 (1963Mhz),184.0\ncard7,46.0,44.0,1 (1974Mhz),179.0"
+  },
+  {
+    "t": 1786030114.2948174,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1865Mhz),183.0\ncard1,49.0,43.0,1 (1876Mhz),187.0\ncard2,48.0,43.0,1 (1870Mhz),185.0\ncard3,51.0,47.0,1 (1886Mhz),189.0\ncard4,47.0,43.0,1 (1889Mhz),185.0\ncard5,43.0,39.0,1 (1906Mhz),180.0\ncard6,47.0,42.0,1 (1900Mhz),182.0\ncard7,45.0,44.0,1 (1911Mhz),178.0"
+  },
+  {
+    "t": 1786030115.101606,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (2005Mhz),185.0\ncard1,49.0,43.0,1 (2012Mhz),189.0\ncard2,48.0,43.0,1 (2003Mhz),187.0\ncard3,51.0,47.0,1 (2018Mhz),191.0\ncard4,47.0,42.0,1 (2012Mhz),186.0\ncard5,43.0,39.0,1 (2024Mhz),181.0\ncard6,47.0,42.0,1 (2018Mhz),184.0\ncard7,45.0,44.0,1 (2026Mhz),180.0"
+  },
+  {
+    "t": 1786030115.9967139,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,46.0,1 (1943Mhz),184.0\ncard1,49.0,43.0,1 (1950Mhz),188.0\ncard2,48.0,43.0,1 (1944Mhz),186.0\ncard3,51.0,47.0,1 (1959Mhz),190.0\ncard4,47.0,43.0,1 (1956Mhz),185.0\ncard5,43.0,38.0,1 (1971Mhz),181.0\ncard6,47.0,42.0,1 (1964Mhz),183.0\ncard7,45.0,44.0,1 (1975Mhz),179.0"
+  },
+  {
+    "t": 1786030116.8445804,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1790Mhz),182.0\ncard1,49.0,43.0,1 (1804Mhz),187.0\ncard2,48.0,43.0,1 (1804Mhz),184.0\ncard3,51.0,47.0,1 (1819Mhz),188.0\ncard4,47.0,43.0,1 (1821Mhz),184.0\ncard5,43.0,39.0,1 (1838Mhz),179.0\ncard6,47.0,42.0,1 (1835Mhz),181.0\ncard7,45.0,44.0,1 (1849Mhz),177.0"
+  },
+  {
+    "t": 1786030117.6261072,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,47.0,1 (1852Mhz),182.0\ncard1,49.0,43.0,1 (1858Mhz),187.0\ncard2,48.0,43.0,1 (1858Mhz),185.0\ncard3,51.0,46.0,1 (1872Mhz),188.0\ncard4,47.0,42.0,1 (1873Mhz),184.0\ncard5,43.0,39.0,1 (1889Mhz),179.0\ncard6,47.0,42.0,1 (1885Mhz),182.0\ncard7,45.0,45.0,1 (1896Mhz),178.0"
+  },
+  {
+    "t": 1786030118.427207,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (2000Mhz),185.0\ncard1,49.0,43.0,1 (2006Mhz),189.0\ncard2,48.0,43.0,1 (2000Mhz),186.0\ncard3,51.0,46.0,1 (2012Mhz),190.0\ncard4,47.0,43.0,1 (2007Mhz),186.0\ncard5,43.0,39.0,1 (2021Mhz),181.0\ncard6,47.0,42.0,1 (2014Mhz),184.0\ncard7,45.0,44.0,1 (2020Mhz),180.0"
+  },
+  {
+    "t": 1786030119.314879,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,47.0,1 (1916Mhz),184.0\ncard1,49.0,43.0,1 (1923Mhz),188.0\ncard2,48.0,42.0,1 (1919Mhz),185.0\ncard3,51.0,46.0,1 (1937Mhz),189.0\ncard4,47.0,42.0,1 (1933Mhz),185.0\ncard5,43.0,38.0,1 (1948Mhz),180.0\ncard6,47.0,42.0,1 (1943Mhz),183.0\ncard7,45.0,44.0,1 (1953Mhz),178.0"
+  },
+  {
+    "t": 1786030120.1442692,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1797Mhz),183.0\ncard1,49.0,43.0,1 (1804Mhz),186.0\ncard2,48.0,43.0,1 (1801Mhz),184.0\ncard3,51.0,46.0,1 (1826Mhz),188.0\ncard4,47.0,42.0,1 (1822Mhz),183.0\ncard5,43.0,39.0,1 (1841Mhz),178.0\ncard6,47.0,42.0,1 (1838Mhz),181.0\ncard7,45.0,45.0,1 (1852Mhz),177.0"
+  },
+  {
+    "t": 1786030120.9276605,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (2083Mhz),185.0\ncard1,49.0,43.0,1 (2087Mhz),190.0\ncard2,48.0,43.0,1 (2077Mhz),188.0\ncard3,51.0,46.0,1 (2088Mhz),191.0\ncard4,47.0,43.0,1 (2080Mhz),187.0\ncard5,43.0,38.0,1 (2092Mhz),182.0\ncard6,47.0,42.0,1 (2084Mhz),185.0\ncard7,45.0,45.0,1 (2088Mhz),181.0"
+  },
+  {
+    "t": 1786030121.9785788,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1957Mhz),184.0\ncard1,49.0,43.0,1 (1964Mhz),188.0\ncard2,48.0,42.0,1 (1957Mhz),186.0\ncard3,51.0,46.0,1 (1972Mhz),190.0\ncard4,47.0,43.0,1 (1969Mhz),185.0\ncard5,43.0,39.0,1 (1983Mhz),181.0\ncard6,47.0,42.0,1 (1979Mhz),184.0\ncard7,45.0,44.0,1 (1983Mhz),179.0"
+  },
+  {
+    "t": 1786030122.8337858,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1971Mhz),185.0\ncard1,49.0,43.0,1 (1977Mhz),189.0\ncard2,48.0,43.0,1 (1969Mhz),186.0\ncard3,51.0,46.0,1 (1984Mhz),189.0\ncard4,47.0,42.0,1 (1980Mhz),186.0\ncard5,43.0,39.0,1 (1993Mhz),181.0\ncard6,47.0,42.0,1 (1987Mhz),183.0\ncard7,45.0,44.0,1 (1995Mhz),179.0"
+  },
+  {
+    "t": 1786030123.6962101,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1805Mhz),182.0\ncard1,49.0,43.0,1 (1814Mhz),187.0\ncard2,48.0,43.0,1 (1811Mhz),184.0\ncard3,51.0,46.0,1 (1832Mhz),188.0\ncard4,47.0,43.0,1 (1834Mhz),183.0\ncard5,43.0,38.0,1 (1852Mhz),178.0\ncard6,47.0,42.0,1 (1849Mhz),181.0\ncard7,45.0,44.0,1 (1863Mhz),177.0"
+  },
+  {
+    "t": 1786030124.4825795,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1935Mhz),184.0\ncard1,49.0,43.0,1 (1945Mhz),189.0\ncard2,48.0,43.0,1 (1936Mhz),186.0\ncard3,51.0,45.0,1 (1951Mhz),189.0\ncard4,47.0,43.0,1 (1948Mhz),185.0\ncard5,43.0,39.0,1 (1962Mhz),180.0\ncard6,47.0,42.0,1 (1959Mhz),183.0\ncard7,45.0,44.0,1 (1966Mhz),180.0"
+  },
+  {
+    "t": 1786030125.3213618,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1969Mhz),184.0\ncard1,49.0,43.0,1 (1977Mhz),189.0\ncard2,48.0,43.0,1 (1970Mhz),186.0\ncard3,51.0,45.0,1 (1982Mhz),189.0\ncard4,47.0,43.0,1 (1978Mhz),186.0\ncard5,43.0,38.0,1 (1992Mhz),181.0\ncard6,47.0,42.0,1 (1987Mhz),183.0\ncard7,46.0,45.0,1 (1994Mhz),179.0"
+  },
+  {
+    "t": 1786030126.1836154,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1945Mhz),184.0\ncard1,49.0,43.0,1 (1954Mhz),188.0\ncard2,48.0,43.0,1 (1946Mhz),186.0\ncard3,51.0,46.0,1 (1960Mhz),190.0\ncard4,47.0,43.0,1 (1958Mhz),185.0\ncard5,43.0,38.0,1 (1971Mhz),181.0\ncard6,47.0,42.0,1 (1966Mhz),183.0\ncard7,46.0,44.0,1 (1974Mhz),179.0"
+  },
+  {
+    "t": 1786030127.0278814,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1947Mhz),184.0\ncard1,49.0,43.0,1 (1956Mhz),189.0\ncard2,48.0,42.0,1 (1947Mhz),186.0\ncard3,51.0,46.0,1 (1961Mhz),189.0\ncard4,47.0,43.0,1 (1960Mhz),185.0\ncard5,43.0,39.0,1 (1972Mhz),180.0\ncard6,47.0,42.0,1 (1968Mhz),183.0\ncard7,46.0,45.0,1 (1975Mhz),179.0"
+  },
+  {
+    "t": 1786030127.871285,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1856Mhz),183.0\ncard1,49.0,43.0,1 (1868Mhz),187.0\ncard2,48.0,43.0,1 (1862Mhz),185.0\ncard3,51.0,45.0,1 (1880Mhz),188.0\ncard4,47.0,43.0,1 (1880Mhz),184.0\ncard5,43.0,39.0,1 (1897Mhz),180.0\ncard6,47.0,42.0,1 (1892Mhz),182.0\ncard7,46.0,45.0,1 (1902Mhz),178.0"
+  },
+  {
+    "t": 1786030128.6714928,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1813Mhz),182.0\ncard1,49.0,43.0,1 (1823Mhz),186.0\ncard2,48.0,43.0,1 (1821Mhz),184.0\ncard3,51.0,45.0,1 (1837Mhz),188.0\ncard4,47.0,43.0,1 (1839Mhz),183.0\ncard5,43.0,39.0,1 (1854Mhz),179.0\ncard6,47.0,42.0,1 (1853Mhz),181.0\ncard7,46.0,44.0,1 (1864Mhz),177.0"
+  },
+  {
+    "t": 1786030129.4535058,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1900Mhz),183.0\ncard1,49.0,43.0,1 (1908Mhz),188.0\ncard2,48.0,42.0,1 (1906Mhz),185.0\ncard3,51.0,45.0,1 (1918Mhz),189.0\ncard4,47.0,43.0,1 (1917Mhz),185.0\ncard5,43.0,39.0,1 (1931Mhz),180.0\ncard6,47.0,42.0,1 (1930Mhz),183.0\ncard7,46.0,44.0,1 (1936Mhz),179.0"
+  },
+  {
+    "t": 1786030130.2745848,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1802Mhz),182.0\ncard1,49.0,43.0,1 (1811Mhz),186.0\ncard2,48.0,43.0,1 (1808Mhz),184.0\ncard3,51.0,45.0,1 (1828Mhz),187.0\ncard4,47.0,43.0,1 (1827Mhz),184.0\ncard5,43.0,39.0,1 (1844Mhz),179.0\ncard6,47.0,42.0,1 (1844Mhz),181.0\ncard7,46.0,44.0,1 (1854Mhz),177.0"
+  },
+  {
+    "t": 1786030131.05327,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1784Mhz),182.0\ncard1,49.0,43.0,1 (1795Mhz),186.0\ncard2,48.0,42.0,1 (1790Mhz),183.0\ncard3,51.0,46.0,1 (1813Mhz),187.0\ncard4,47.0,43.0,1 (1810Mhz),183.0\ncard5,43.0,39.0,1 (1829Mhz),178.0\ncard6,47.0,42.0,1 (1826Mhz),181.0\ncard7,46.0,44.0,1 (1840Mhz),177.0"
+  },
+  {
+    "t": 1786030131.8296025,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1716Mhz),181.0\ncard1,49.0,43.0,1 (1725Mhz),185.0\ncard2,48.0,43.0,1 (1726Mhz),182.0\ncard3,51.0,45.0,1 (1747Mhz),186.0\ncard4,47.0,43.0,1 (1749Mhz),182.0\ncard5,43.0,39.0,1 (1766Mhz),178.0\ncard6,47.0,42.0,1 (1772Mhz),180.0\ncard7,46.0,44.0,1 (1781Mhz),176.0"
+  },
+  {
+    "t": 1786030132.5861638,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1904Mhz),183.0\ncard1,49.0,43.0,1 (1912Mhz),187.0\ncard2,48.0,43.0,1 (1910Mhz),185.0\ncard3,51.0,45.0,1 (1924Mhz),189.0\ncard4,47.0,43.0,1 (1921Mhz),185.0\ncard5,43.0,39.0,1 (1935Mhz),180.0\ncard6,47.0,42.0,1 (1933Mhz),183.0\ncard7,46.0,44.0,1 (1940Mhz),179.0"
+  },
+  {
+    "t": 1786030133.408105,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1935Mhz),184.0\ncard1,49.0,43.0,1 (1943Mhz),188.0\ncard2,48.0,42.0,1 (1937Mhz),186.0\ncard3,50.0,45.0,1 (1952Mhz),189.0\ncard4,47.0,42.0,1 (1950Mhz),184.0\ncard5,43.0,39.0,1 (1964Mhz),181.0\ncard6,47.0,42.0,1 (1960Mhz),184.0\ncard7,46.0,44.0,1 (1965Mhz),179.0"
+  },
+  {
+    "t": 1786030134.2512338,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1806Mhz),182.0\ncard1,49.0,43.0,1 (1816Mhz),186.0\ncard2,48.0,43.0,1 (1815Mhz),184.0\ncard3,50.0,45.0,1 (1833Mhz),187.0\ncard4,47.0,43.0,1 (1833Mhz),183.0\ncard5,43.0,39.0,1 (1848Mhz),179.0\ncard6,47.0,42.0,1 (1847Mhz),182.0\ncard7,46.0,44.0,1 (1859Mhz),178.0"
+  },
+  {
+    "t": 1786030135.0315843,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (2021Mhz),185.0\ncard1,49.0,43.0,1 (2025Mhz),189.0\ncard2,48.0,43.0,1 (2017Mhz),186.0\ncard3,50.0,45.0,1 (2029Mhz),189.0\ncard4,47.0,43.0,1 (2024Mhz),186.0\ncard5,43.0,39.0,1 (2037Mhz),182.0\ncard6,47.0,42.0,1 (2030Mhz),184.0\ncard7,46.0,44.0,1 (2035Mhz),180.0"
+  },
+  {
+    "t": 1786030135.9385874,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1779Mhz),182.0\ncard1,49.0,43.0,1 (1792Mhz),186.0\ncard2,48.0,43.0,1 (1792Mhz),184.0\ncard3,50.0,45.0,1 (1811Mhz),187.0\ncard4,47.0,43.0,1 (1808Mhz),183.0\ncard5,43.0,39.0,1 (1827Mhz),179.0\ncard6,47.0,42.0,1 (1828Mhz),181.0\ncard7,46.0,45.0,1 (1839Mhz),178.0"
+  },
+  {
+    "t": 1786030136.711586,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1945Mhz),184.0\ncard1,49.0,43.0,1 (1953Mhz),188.0\ncard2,48.0,43.0,1 (1948Mhz),185.0\ncard3,50.0,45.0,1 (1963Mhz),189.0\ncard4,47.0,43.0,1 (1957Mhz),185.0\ncard5,43.0,39.0,1 (1972Mhz),181.0\ncard6,47.0,42.0,1 (1968Mhz),183.0\ncard7,46.0,44.0,1 (1975Mhz),180.0"
+  },
+  {
+    "t": 1786030137.5549743,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1947Mhz),183.0\ncard1,49.0,43.0,1 (1956Mhz),188.0\ncard2,48.0,42.0,1 (1948Mhz),185.0\ncard3,50.0,45.0,1 (1963Mhz),189.0\ncard4,47.0,42.0,1 (1961Mhz),185.0\ncard5,43.0,39.0,1 (1973Mhz),181.0\ncard6,47.0,42.0,1 (1968Mhz),183.0\ncard7,46.0,44.0,1 (1976Mhz),179.0"
+  },
+  {
+    "t": 1786030138.4006321,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1841Mhz),182.0\ncard1,49.0,43.0,1 (1850Mhz),187.0\ncard2,48.0,42.0,1 (1848Mhz),184.0\ncard3,50.0,45.0,1 (1865Mhz),188.0\ncard4,47.0,43.0,1 (1869Mhz),184.0\ncard5,43.0,39.0,1 (1881Mhz),180.0\ncard6,47.0,42.0,1 (1880Mhz),182.0\ncard7,46.0,44.0,1 (1887Mhz),178.0"
+  },
+  {
+    "t": 1786030139.2006042,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1848Mhz),182.0\ncard1,49.0,43.0,1 (1855Mhz),187.0\ncard2,48.0,42.0,1 (1853Mhz),185.0\ncard3,50.0,45.0,1 (1869Mhz),188.0\ncard4,47.0,43.0,1 (1873Mhz),184.0\ncard5,43.0,39.0,1 (1885Mhz),180.0\ncard6,47.0,42.0,1 (1884Mhz),182.0\ncard7,45.0,45.0,1 (1891Mhz),177.0"
+  },
+  {
+    "t": 1786030140.0035236,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1874Mhz),183.0\ncard1,49.0,43.0,1 (1882Mhz),187.0\ncard2,48.0,43.0,1 (1879Mhz),184.0\ncard3,50.0,45.0,1 (1895Mhz),188.0\ncard4,47.0,43.0,1 (1895Mhz),185.0\ncard5,43.0,39.0,1 (1910Mhz),180.0\ncard6,47.0,42.0,1 (1905Mhz),182.0\ncard7,45.0,44.0,1 (1913Mhz),178.0"
+  },
+  {
+    "t": 1786030140.8122826,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1941Mhz),183.0\ncard1,49.0,43.0,1 (1948Mhz),188.0\ncard2,48.0,42.0,1 (1944Mhz),185.0\ncard3,50.0,45.0,1 (1958Mhz),188.0\ncard4,47.0,43.0,1 (1954Mhz),185.0\ncard5,43.0,39.0,1 (1970Mhz),181.0\ncard6,47.0,42.0,1 (1963Mhz),183.0\ncard7,45.0,45.0,1 (1971Mhz),179.0"
+  },
+  {
+    "t": 1786030141.6598046,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1973Mhz),184.0\ncard1,49.0,43.0,1 (1979Mhz),189.0\ncard2,48.0,42.0,1 (1973Mhz),186.0\ncard3,50.0,45.0,1 (1987Mhz),189.0\ncard4,47.0,43.0,1 (1981Mhz),186.0\ncard5,43.0,39.0,1 (1995Mhz),181.0\ncard6,47.0,42.0,1 (1990Mhz),184.0\ncard7,45.0,45.0,1 (1997Mhz),180.0"
+  },
+  {
+    "t": 1786030142.529081,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1902Mhz),183.0\ncard1,49.0,43.0,1 (1910Mhz),187.0\ncard2,48.0,42.0,1 (1904Mhz),185.0\ncard3,50.0,45.0,1 (1919Mhz),188.0\ncard4,47.0,42.0,1 (1919Mhz),185.0\ncard5,43.0,39.0,1 (1932Mhz),180.0\ncard6,47.0,42.0,1 (1928Mhz),183.0\ncard7,45.0,44.0,1 (1936Mhz),178.0"
+  },
+  {
+    "t": 1786030143.3512044,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1991Mhz),185.0\ncard1,49.0,43.0,1 (1939Mhz),188.0\ncard2,48.0,42.0,1 (1935Mhz),185.0\ncard3,50.0,45.0,1 (1951Mhz),188.0\ncard4,47.0,43.0,1 (1950Mhz),185.0\ncard5,43.0,39.0,1 (1962Mhz),180.0\ncard6,47.0,42.0,1 (1956Mhz),183.0\ncard7,45.0,44.0,1 (1964Mhz),179.0"
+  },
+  {
+    "t": 1786030144.2319589,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1674Mhz),180.0\ncard1,49.0,43.0,1 (1683Mhz),184.0\ncard2,48.0,42.0,1 (1682Mhz),182.0\ncard3,50.0,45.0,1 (1695Mhz),185.0\ncard4,47.0,43.0,1 (1699Mhz),182.0\ncard5,43.0,39.0,1 (1713Mhz),176.0\ncard6,47.0,42.0,1 (1713Mhz),179.0\ncard7,45.0,44.0,1 (1716Mhz),175.0"
+  },
+  {
+    "t": 1786030144.9770231,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1422Mhz),176.0\ncard1,49.0,43.0,1 (1433Mhz),180.0\ncard2,48.0,42.0,1 (1439Mhz),179.0\ncard3,50.0,45.0,1 (1454Mhz),181.0\ncard4,47.0,43.0,1 (1457Mhz),178.0\ncard5,43.0,39.0,1 (1479Mhz),174.0\ncard6,47.0,42.0,1 (1484Mhz),176.0\ncard7,45.0,44.0,1 (1487Mhz),172.0"
+  },
+  {
+    "t": 1786030145.685505,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1707Mhz),180.0\ncard1,49.0,43.0,1 (1715Mhz),184.0\ncard2,48.0,42.0,1 (1717Mhz),182.0\ncard3,50.0,45.0,1 (1730Mhz),185.0\ncard4,47.0,43.0,1 (1729Mhz),181.0\ncard5,43.0,39.0,1 (1742Mhz),177.0\ncard6,47.0,43.0,1 (1729Mhz),210.0\ncard7,45.0,45.0,1 (1755Mhz),175.0"
+  },
+  {
+    "t": 1786030146.4317782,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1858Mhz),183.0\ncard1,49.0,43.0,1 (1867Mhz),188.0\ncard2,48.0,42.0,1 (1865Mhz),185.0\ncard3,50.0,45.0,1 (1881Mhz),188.0\ncard4,47.0,43.0,1 (1879Mhz),185.0\ncard5,43.0,39.0,1 (1896Mhz),181.0\ncard6,47.0,42.0,1 (1892Mhz),183.0\ncard7,46.0,44.0,1 (1903Mhz),179.0"
+  },
+  {
+    "t": 1786030147.232386,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1972Mhz),184.0\ncard1,49.0,43.0,1 (1978Mhz),189.0\ncard2,48.0,42.0,1 (1972Mhz),185.0\ncard3,50.0,45.0,1 (1985Mhz),189.0\ncard4,47.0,43.0,1 (1983Mhz),186.0\ncard5,43.0,39.0,1 (1997Mhz),181.0\ncard6,47.0,42.0,1 (1990Mhz),184.0\ncard7,46.0,44.0,1 (1996Mhz),179.0"
+  },
+  {
+    "t": 1786030148.0987568,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1855Mhz),183.0\ncard1,49.0,43.0,1 (1866Mhz),187.0\ncard2,48.0,42.0,1 (1861Mhz),184.0\ncard3,50.0,45.0,1 (1879Mhz),188.0\ncard4,47.0,43.0,1 (1881Mhz),184.0\ncard5,43.0,39.0,1 (1898Mhz),180.0\ncard6,47.0,42.0,1 (1892Mhz),182.0\ncard7,46.0,44.0,1 (1903Mhz),178.0"
+  },
+  {
+    "t": 1786030148.8994448,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1863Mhz),182.0\ncard1,49.0,43.0,1 (1871Mhz),187.0\ncard2,48.0,42.0,1 (1868Mhz),184.0\ncard3,50.0,45.0,1 (1884Mhz),187.0\ncard4,47.0,43.0,1 (1885Mhz),185.0\ncard5,43.0,39.0,1 (1900Mhz),179.0\ncard6,47.0,42.0,1 (1896Mhz),182.0\ncard7,46.0,44.0,1 (1907Mhz),178.0"
+  },
+  {
+    "t": 1786030149.7012458,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1998Mhz),184.0\ncard1,49.0,43.0,1 (2004Mhz),189.0\ncard2,48.0,42.0,1 (1996Mhz),186.0\ncard3,50.0,45.0,1 (2009Mhz),189.0\ncard4,47.0,43.0,1 (2005Mhz),186.0\ncard5,43.0,39.0,1 (2019Mhz),181.0\ncard6,47.0,42.0,1 (2012Mhz),184.0\ncard7,46.0,44.0,1 (2017Mhz),180.0"
+  },
+  {
+    "t": 1786030150.5905743,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1957Mhz),183.0\ncard1,49.0,43.0,1 (1963Mhz),188.0\ncard2,48.0,43.0,1 (1958Mhz),186.0\ncard3,50.0,45.0,1 (1971Mhz),189.0\ncard4,47.0,43.0,1 (1969Mhz),186.0\ncard5,43.0,39.0,1 (1983Mhz),182.0\ncard6,47.0,42.0,1 (1976Mhz),184.0\ncard7,46.0,44.0,1 (1984Mhz),180.0"
+  },
+  {
+    "t": 1786030151.4429648,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1861Mhz),182.0\ncard1,49.0,43.0,1 (1869Mhz),187.0\ncard2,48.0,42.0,1 (1864Mhz),184.0\ncard3,50.0,45.0,1 (1882Mhz),188.0\ncard4,47.0,43.0,1 (1882Mhz),184.0\ncard5,43.0,39.0,1 (1898Mhz),180.0\ncard6,47.0,42.0,1 (1897Mhz),182.0\ncard7,46.0,44.0,1 (1905Mhz),178.0"
+  },
+  {
+    "t": 1786030152.2444375,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1994Mhz),184.0\ncard1,49.0,43.0,1 (2001Mhz),189.0\ncard2,48.0,42.0,1 (1992Mhz),186.0\ncard3,50.0,45.0,1 (2006Mhz),189.0\ncard4,47.0,43.0,1 (2002Mhz),186.0\ncard5,43.0,39.0,1 (2016Mhz),181.0\ncard6,47.0,42.0,1 (2009Mhz),184.0\ncard7,46.0,44.0,1 (2015Mhz),180.0"
+  },
+  {
+    "t": 1786030153.1284735,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1908Mhz),182.0\ncard1,49.0,43.0,1 (1920Mhz),187.0\ncard2,48.0,42.0,1 (1913Mhz),185.0\ncard3,50.0,45.0,1 (1927Mhz),188.0\ncard4,47.0,43.0,1 (1927Mhz),185.0\ncard5,43.0,39.0,1 (1943Mhz),181.0\ncard6,47.0,42.0,1 (1938Mhz),182.0\ncard7,46.0,44.0,1 (1945Mhz),179.0"
+  },
+  {
+    "t": 1786030153.9569762,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1904Mhz),183.0\ncard1,49.0,43.0,1 (1915Mhz),187.0\ncard2,48.0,42.0,1 (1908Mhz),185.0\ncard3,50.0,45.0,1 (1922Mhz),188.0\ncard4,47.0,43.0,1 (1922Mhz),185.0\ncard5,43.0,39.0,1 (1936Mhz),181.0\ncard6,47.0,42.0,1 (1932Mhz),182.0\ncard7,46.0,44.0,1 (1941Mhz),179.0"
+  },
+  {
+    "t": 1786030154.7818904,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1965Mhz),184.0\ncard1,49.0,43.0,1 (1974Mhz),188.0\ncard2,48.0,42.0,1 (1965Mhz),186.0\ncard3,50.0,45.0,1 (1978Mhz),189.0\ncard4,48.0,43.0,1 (1977Mhz),185.0\ncard5,43.0,39.0,1 (1991Mhz),181.0\ncard6,47.0,42.0,1 (1987Mhz),184.0\ncard7,46.0,44.0,1 (1991Mhz),179.0"
+  },
+  {
+    "t": 1786030155.6411486,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1936Mhz),183.0\ncard1,49.0,43.0,1 (1943Mhz),188.0\ncard2,48.0,42.0,1 (1936Mhz),186.0\ncard3,50.0,45.0,1 (1950Mhz),188.0\ncard4,48.0,43.0,1 (1951Mhz),185.0\ncard5,43.0,39.0,1 (1965Mhz),181.0\ncard6,47.0,42.0,1 (1962Mhz),183.0\ncard7,46.0,44.0,1 (1965Mhz),179.0"
+  },
+  {
+    "t": 1786030156.4832258,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (2037Mhz),185.0\ncard1,49.0,42.0,1 (2042Mhz),189.0\ncard2,48.0,42.0,1 (2035Mhz),186.0\ncard3,50.0,45.0,1 (2044Mhz),190.0\ncard4,48.0,43.0,1 (2040Mhz),186.0\ncard5,43.0,39.0,1 (2053Mhz),182.0\ncard6,47.0,42.0,1 (2046Mhz),184.0\ncard7,46.0,44.0,1 (2050Mhz),181.0"
+  },
+  {
+    "t": 1786030157.4134839,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (2046Mhz),184.0\ncard1,49.0,43.0,1 (2052Mhz),189.0\ncard2,48.0,42.0,1 (2043Mhz),186.0\ncard3,50.0,45.0,1 (2053Mhz),189.0\ncard4,48.0,43.0,1 (2048Mhz),187.0\ncard5,43.0,39.0,1 (2061Mhz),182.0\ncard6,47.0,42.0,1 (2053Mhz),184.0\ncard7,46.0,44.0,1 (2057Mhz),180.0"
+  },
+  {
+    "t": 1786030158.3609073,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1787Mhz),181.0\ncard1,49.0,43.0,1 (1804Mhz),186.0\ncard2,48.0,42.0,1 (1801Mhz),183.0\ncard3,50.0,45.0,1 (1818Mhz),186.0\ncard4,48.0,43.0,1 (1819Mhz),183.0\ncard5,43.0,39.0,1 (1838Mhz),179.0\ncard6,47.0,42.0,1 (1835Mhz),181.0\ncard7,46.0,44.0,1 (1848Mhz),177.0"
+  },
+  {
+    "t": 1786030159.1404898,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1849Mhz),182.0\ncard1,49.0,43.0,1 (1855Mhz),187.0\ncard2,48.0,42.0,1 (1853Mhz),184.0\ncard3,50.0,45.0,1 (1869Mhz),187.0\ncard4,48.0,43.0,1 (1869Mhz),184.0\ncard5,43.0,39.0,1 (1886Mhz),180.0\ncard6,47.0,42.0,1 (1882Mhz),182.0\ncard7,46.0,45.0,1 (1891Mhz),178.0"
+  },
+  {
+    "t": 1786030159.9399996,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1862Mhz),183.0\ncard1,49.0,43.0,1 (1871Mhz),187.0\ncard2,48.0,42.0,1 (1871Mhz),184.0\ncard3,50.0,45.0,1 (1890Mhz),187.0\ncard4,48.0,43.0,1 (1892Mhz),184.0\ncard5,43.0,39.0,1 (1908Mhz),181.0\ncard6,47.0,42.0,1 (1906Mhz),183.0\ncard7,46.0,44.0,1 (1912Mhz),178.0"
+  },
+  {
+    "t": 1786030160.7671874,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1844Mhz),182.0\ncard1,49.0,43.0,1 (1852Mhz),186.0\ncard2,48.0,42.0,1 (1851Mhz),184.0\ncard3,50.0,45.0,1 (1864Mhz),187.0\ncard4,48.0,43.0,1 (1867Mhz),184.0\ncard5,43.0,39.0,1 (1884Mhz),180.0\ncard6,47.0,42.0,1 (1882Mhz),182.0\ncard7,46.0,44.0,1 (1891Mhz),178.0"
+  },
+  {
+    "t": 1786030161.5805898,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1899Mhz),182.0\ncard1,49.0,43.0,1 (1911Mhz),188.0\ncard2,48.0,42.0,1 (1909Mhz),185.0\ncard3,50.0,45.0,1 (1922Mhz),188.0\ncard4,48.0,43.0,1 (1922Mhz),185.0\ncard5,43.0,39.0,1 (1938Mhz),180.0\ncard6,47.0,42.0,1 (1935Mhz),182.0\ncard7,46.0,44.0,1 (1941Mhz),179.0"
+  },
+  {
+    "t": 1786030162.4056828,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1860Mhz),182.0\ncard1,49.0,43.0,1 (1871Mhz),187.0\ncard2,48.0,42.0,1 (1868Mhz),184.0\ncard3,50.0,45.0,1 (1882Mhz),187.0\ncard4,48.0,43.0,1 (1883Mhz),185.0\ncard5,43.0,39.0,1 (1901Mhz),180.0\ncard6,47.0,42.0,1 (1898Mhz),183.0\ncard7,46.0,44.0,1 (1905Mhz),178.0"
+  },
+  {
+    "t": 1786030163.2092338,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1892Mhz),182.0\ncard1,49.0,43.0,1 (1901Mhz),187.0\ncard2,48.0,42.0,1 (1896Mhz),184.0\ncard3,50.0,45.0,1 (1910Mhz),187.0\ncard4,48.0,43.0,1 (1909Mhz),185.0\ncard5,43.0,39.0,1 (1925Mhz),181.0\ncard6,47.0,42.0,1 (1920Mhz),183.0\ncard7,46.0,44.0,1 (1930Mhz),179.0"
+  },
+  {
+    "t": 1786030164.0268734,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1781Mhz),181.0\ncard1,49.0,43.0,1 (1795Mhz),185.0\ncard2,48.0,42.0,1 (1792Mhz),183.0\ncard3,50.0,45.0,1 (1811Mhz),186.0\ncard4,48.0,43.0,1 (1811Mhz),183.0\ncard5,43.0,39.0,1 (1827Mhz),179.0\ncard6,47.0,42.0,1 (1828Mhz),181.0\ncard7,46.0,44.0,1 (1841Mhz),177.0"
+  },
+  {
+    "t": 1786030164.800347,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1786Mhz),181.0\ncard1,49.0,43.0,1 (1796Mhz),185.0\ncard2,48.0,42.0,1 (1797Mhz),183.0\ncard3,50.0,45.0,1 (1815Mhz),186.0\ncard4,48.0,43.0,1 (1815Mhz),184.0\ncard5,43.0,39.0,1 (1830Mhz),179.0\ncard6,47.0,42.0,1 (1831Mhz),181.0\ncard7,46.0,44.0,1 (1841Mhz),177.0"
+  },
+  {
+    "t": 1786030165.5784307,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1795Mhz),182.0\ncard1,49.0,43.0,1 (1801Mhz),186.0\ncard2,48.0,42.0,1 (1801Mhz),184.0\ncard3,50.0,45.0,1 (1819Mhz),186.0\ncard4,48.0,43.0,1 (1819Mhz),183.0\ncard5,43.0,39.0,1 (1835Mhz),179.0\ncard6,47.0,43.0,1 (1835Mhz),181.0\ncard7,46.0,44.0,1 (1846Mhz),178.0"
+  },
+  {
+    "t": 1786030166.3553338,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1982Mhz),183.0\ncard1,49.0,43.0,1 (1988Mhz),188.0\ncard2,48.0,42.0,1 (1981Mhz),186.0\ncard3,50.0,45.0,1 (1994Mhz),189.0\ncard4,48.0,43.0,1 (1990Mhz),186.0\ncard5,43.0,39.0,1 (2005Mhz),182.0\ncard6,47.0,43.0,1 (1998Mhz),184.0\ncard7,46.0,44.0,1 (2003Mhz),180.0"
+  },
+  {
+    "t": 1786030167.225194,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1887Mhz),182.0\ncard1,49.0,43.0,1 (1894Mhz),187.0\ncard2,48.0,42.0,1 (1891Mhz),185.0\ncard3,50.0,45.0,1 (1907Mhz),187.0\ncard4,48.0,43.0,1 (1904Mhz),185.0\ncard5,43.0,39.0,1 (1920Mhz),180.0\ncard6,47.0,43.0,1 (1918Mhz),183.0\ncard7,46.0,44.0,1 (1925Mhz),179.0"
+  },
+  {
+    "t": 1786030168.040895,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1779Mhz),181.0\ncard1,49.0,43.0,1 (1789Mhz),186.0\ncard2,48.0,42.0,1 (1793Mhz),184.0\ncard3,50.0,45.0,1 (1812Mhz),186.0\ncard4,48.0,43.0,1 (1809Mhz),183.0\ncard5,43.0,39.0,1 (1825Mhz),179.0\ncard6,47.0,43.0,1 (1825Mhz),181.0\ncard7,46.0,44.0,1 (1836Mhz),177.0"
+  },
+  {
+    "t": 1786030168.8178303,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1948Mhz),183.0\ncard1,49.0,43.0,1 (1952Mhz),188.0\ncard2,48.0,42.0,1 (1949Mhz),185.0\ncard3,50.0,45.0,1 (1963Mhz),188.0\ncard4,48.0,44.0,1 (1957Mhz),185.0\ncard5,43.0,39.0,1 (1971Mhz),181.0\ncard6,47.0,43.0,1 (1966Mhz),183.0\ncard7,46.0,44.0,1 (1973Mhz),180.0"
+  },
+  {
+    "t": 1786030169.6645,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1775Mhz),181.0\ncard1,49.0,43.0,1 (1784Mhz),186.0\ncard2,48.0,42.0,1 (1789Mhz),183.0\ncard3,50.0,45.0,1 (1807Mhz),186.0\ncard4,48.0,43.0,1 (1804Mhz),184.0\ncard5,43.0,39.0,1 (1821Mhz),179.0\ncard6,47.0,43.0,1 (1821Mhz),181.0\ncard7,46.0,44.0,1 (1832Mhz),178.0"
+  },
+  {
+    "t": 1786030170.4400706,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1945Mhz),183.0\ncard1,49.0,43.0,1 (1953Mhz),188.0\ncard2,48.0,42.0,1 (1947Mhz),185.0\ncard3,50.0,45.0,1 (1961Mhz),188.0\ncard4,48.0,43.0,1 (1959Mhz),185.0\ncard5,43.0,39.0,1 (1973Mhz),181.0\ncard6,47.0,42.0,1 (1969Mhz),183.0\ncard7,46.0,44.0,1 (1974Mhz),179.0"
+  },
+  {
+    "t": 1786030171.2895103,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1995Mhz),183.0\ncard1,49.0,43.0,1 (1999Mhz),188.0\ncard2,48.0,42.0,1 (1992Mhz),186.0\ncard3,50.0,45.0,1 (2006Mhz),189.0\ncard4,48.0,43.0,1 (2002Mhz),186.0\ncard5,43.0,39.0,1 (2013Mhz),181.0\ncard6,47.0,43.0,1 (2008Mhz),184.0\ncard7,46.0,44.0,1 (2014Mhz),180.0"
+  },
+  {
+    "t": 1786030172.1725936,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1778Mhz),181.0\ncard1,49.0,43.0,1 (1785Mhz),186.0\ncard2,48.0,42.0,1 (1785Mhz),184.0\ncard3,50.0,44.0,1 (1805Mhz),186.0\ncard4,48.0,43.0,1 (1808Mhz),183.0\ncard5,43.0,39.0,1 (1821Mhz),180.0\ncard6,47.0,42.0,1 (1822Mhz),181.0\ncard7,46.0,44.0,1 (1832Mhz),177.0"
+  },
+  {
+    "t": 1786030172.947923,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1781Mhz),181.0\ncard1,49.0,43.0,1 (1788Mhz),186.0\ncard2,48.0,42.0,1 (1791Mhz),183.0\ncard3,50.0,45.0,1 (1810Mhz),186.0\ncard4,48.0,44.0,1 (1810Mhz),183.0\ncard5,43.0,39.0,1 (1822Mhz),179.0\ncard6,47.0,42.0,1 (1823Mhz),181.0\ncard7,46.0,46.0,1 (1834Mhz),177.0"
+  },
+  {
+    "t": 1786030173.7253895,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1849Mhz),182.0\ncard1,49.0,43.0,1 (1857Mhz),187.0\ncard2,48.0,42.0,1 (1855Mhz),184.0\ncard3,50.0,45.0,1 (1872Mhz),187.0\ncard4,48.0,44.0,1 (1871Mhz),184.0\ncard5,43.0,39.0,1 (1883Mhz),180.0\ncard6,48.0,42.0,1 (1882Mhz),182.0\ncard7,46.0,46.0,1 (1893Mhz),179.0"
+  },
+  {
+    "t": 1786030174.5231442,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1912Mhz),183.0\ncard1,49.0,43.0,1 (1922Mhz),188.0\ncard2,48.0,43.0,1 (1915Mhz),185.0\ncard3,50.0,45.0,1 (1931Mhz),188.0\ncard4,48.0,44.0,1 (1930Mhz),186.0\ncard5,43.0,39.0,1 (1943Mhz),181.0\ncard6,48.0,43.0,1 (1940Mhz),183.0\ncard7,46.0,44.0,1 (1947Mhz),179.0"
+  },
+  {
+    "t": 1786030175.3485239,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1834Mhz),182.0\ncard1,49.0,43.0,1 (1844Mhz),186.0\ncard2,48.0,42.0,1 (1842Mhz),184.0\ncard3,50.0,45.0,1 (1860Mhz),187.0\ncard4,48.0,43.0,1 (1863Mhz),184.0\ncard5,43.0,39.0,1 (1876Mhz),180.0\ncard6,48.0,42.0,1 (1877Mhz),182.0\ncard7,46.0,44.0,1 (1884Mhz),178.0"
+  },
+  {
+    "t": 1786030176.1455016,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,46.0,1 (1801Mhz),180.0\ncard1,49.0,43.0,1 (1811Mhz),185.0\ncard2,48.0,42.0,1 (1813Mhz),184.0\ncard3,50.0,45.0,1 (1828Mhz),187.0\ncard4,48.0,44.0,1 (1832Mhz),184.0\ncard5,43.0,39.0,1 (1844Mhz),180.0\ncard6,48.0,43.0,1 (1846Mhz),181.0\ncard7,46.0,46.0,1 (1857Mhz),179.0"
+  },
+  {
+    "t": 1786030176.9272616,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,46.0,1 (1941Mhz),183.0\ncard1,49.0,43.0,1 (1947Mhz),188.0\ncard2,48.0,42.0,1 (1943Mhz),186.0\ncard3,50.0,45.0,1 (1956Mhz),188.0\ncard4,48.0,44.0,1 (1954Mhz),186.0\ncard5,43.0,39.0,1 (1966Mhz),181.0\ncard6,48.0,43.0,1 (1961Mhz),184.0\ncard7,46.0,44.0,1 (1970Mhz),180.0"
+  },
+  {
+    "t": 1786030177.768064,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1967Mhz),183.0\ncard1,49.0,43.0,1 (1974Mhz),188.0\ncard2,48.0,42.0,1 (1968Mhz),185.0\ncard3,50.0,45.0,1 (1981Mhz),189.0\ncard4,48.0,44.0,1 (1979Mhz),186.0\ncard5,43.0,39.0,1 (1990Mhz),181.0\ncard6,48.0,43.0,1 (1984Mhz),184.0\ncard7,46.0,44.0,1 (1993Mhz),179.0"
+  },
+  {
+    "t": 1786030178.633124,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1970Mhz),184.0\ncard1,49.0,43.0,1 (1977Mhz),188.0\ncard2,48.0,42.0,1 (1970Mhz),186.0\ncard3,50.0,45.0,1 (1983Mhz),188.0\ncard4,48.0,43.0,1 (1981Mhz),186.0\ncard5,43.0,39.0,1 (1992Mhz),181.0\ncard6,48.0,43.0,1 (1987Mhz),184.0\ncard7,46.0,45.0,1 (1995Mhz),180.0"
+  },
+  {
+    "t": 1786030179.4993355,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1860Mhz),182.0\ncard1,49.0,43.0,1 (1868Mhz),186.0\ncard2,48.0,42.0,1 (1865Mhz),184.0\ncard3,50.0,45.0,1 (1881Mhz),187.0\ncard4,48.0,44.0,1 (1886Mhz),185.0\ncard5,43.0,40.0,1 (1898Mhz),180.0\ncard6,48.0,43.0,1 (1898Mhz),183.0\ncard7,46.0,45.0,1 (1904Mhz),179.0"
+  },
+  {
+    "t": 1786030180.3036842,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1916Mhz),183.0\ncard1,49.0,42.0,1 (1928Mhz),187.0\ncard2,48.0,42.0,1 (1919Mhz),185.0\ncard3,50.0,45.0,1 (1937Mhz),188.0\ncard4,48.0,44.0,1 (1934Mhz),186.0\ncard5,43.0,39.0,1 (1952Mhz),181.0\ncard6,48.0,43.0,1 (1946Mhz),183.0\ncard7,46.0,44.0,1 (1951Mhz),180.0"
+  },
+  {
+    "t": 1786030181.1368809,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1847Mhz),181.0\ncard1,49.0,43.0,1 (1859Mhz),187.0\ncard2,48.0,42.0,1 (1854Mhz),184.0\ncard3,50.0,45.0,1 (1873Mhz),187.0\ncard4,48.0,44.0,1 (1872Mhz),185.0\ncard5,44.0,39.0,1 (1889Mhz),180.0\ncard6,48.0,43.0,1 (1885Mhz),182.0\ncard7,46.0,45.0,1 (1896Mhz),179.0"
+  },
+  {
+    "t": 1786030181.937237,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1900Mhz),183.0\ncard1,49.0,42.0,1 (1910Mhz),187.0\ncard2,48.0,42.0,1 (1904Mhz),185.0\ncard3,50.0,45.0,1 (1921Mhz),188.0\ncard4,48.0,44.0,1 (1920Mhz),185.0\ncard5,44.0,39.0,1 (1935Mhz),181.0\ncard6,48.0,43.0,1 (1928Mhz),183.0\ncard7,46.0,44.0,1 (1939Mhz),179.0"
+  },
+  {
+    "t": 1786030182.7593398,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1796Mhz),181.0\ncard1,49.0,42.0,1 (1810Mhz),186.0\ncard2,48.0,42.0,1 (1810Mhz),183.0\ncard3,50.0,45.0,1 (1824Mhz),186.0\ncard4,48.0,44.0,1 (1830Mhz),184.0\ncard5,44.0,40.0,1 (1845Mhz),180.0\ncard6,48.0,43.0,1 (1842Mhz),182.0\ncard7,46.0,46.0,1 (1856Mhz),178.0"
+  },
+  {
+    "t": 1786030183.5383997,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1935Mhz),183.0\ncard1,49.0,43.0,1 (1940Mhz),187.0\ncard2,48.0,43.0,1 (1935Mhz),185.0\ncard3,50.0,45.0,1 (1949Mhz),188.0\ncard4,48.0,44.0,1 (1948Mhz),185.0\ncard5,44.0,39.0,1 (1961Mhz),181.0\ncard6,48.0,43.0,1 (1955Mhz),184.0\ncard7,46.0,44.0,1 (1964Mhz),179.0"
+  },
+  {
+    "t": 1786030184.3764303,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1703Mhz),180.0\ncard1,49.0,43.0,1 (1711Mhz),184.0\ncard2,48.0,42.0,1 (1714Mhz),182.0\ncard3,50.0,45.0,1 (1734Mhz),185.0\ncard4,48.0,44.0,1 (1741Mhz),183.0\ncard5,44.0,40.0,1 (1757Mhz),179.0\ncard6,48.0,43.0,1 (1760Mhz),180.0\ncard7,46.0,44.0,1 (1773Mhz),177.0"
+  },
+  {
+    "t": 1786030185.1320822,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1893Mhz),182.0\ncard1,49.0,43.0,1 (1901Mhz),187.0\ncard2,48.0,42.0,1 (1897Mhz),185.0\ncard3,50.0,45.0,1 (1912Mhz),188.0\ncard4,48.0,44.0,1 (1912Mhz),185.0\ncard5,44.0,40.0,1 (1928Mhz),181.0\ncard6,48.0,43.0,1 (1923Mhz),183.0\ncard7,46.0,44.0,1 (1932Mhz),179.0"
+  },
+  {
+    "t": 1786030185.9529755,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1898Mhz),182.0\ncard1,49.0,43.0,1 (1906Mhz),187.0\ncard2,48.0,42.0,1 (1902Mhz),185.0\ncard3,50.0,45.0,1 (1917Mhz),188.0\ncard4,48.0,44.0,1 (1917Mhz),185.0\ncard5,44.0,39.0,1 (1931Mhz),181.0\ncard6,48.0,43.0,1 (1927Mhz),183.0\ncard7,46.0,44.0,1 (1936Mhz),179.0"
+  },
+  {
+    "t": 1786030186.7743258,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1852Mhz),182.0\ncard1,49.0,43.0,1 (1863Mhz),187.0\ncard2,48.0,42.0,1 (1858Mhz),184.0\ncard3,50.0,45.0,1 (1874Mhz),187.0\ncard4,48.0,44.0,1 (1876Mhz),185.0\ncard5,44.0,40.0,1 (1890Mhz),180.0\ncard6,48.0,43.0,1 (1889Mhz),182.0\ncard7,46.0,45.0,1 (1898Mhz),178.0"
+  },
+  {
+    "t": 1786030187.5746489,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (2012Mhz),184.0\ncard1,49.0,43.0,1 (2019Mhz),188.0\ncard2,48.0,42.0,1 (2010Mhz),186.0\ncard3,50.0,45.0,1 (2022Mhz),189.0\ncard4,48.0,44.0,1 (2019Mhz),187.0\ncard5,44.0,39.0,1 (2031Mhz),182.0\ncard6,48.0,43.0,1 (2025Mhz),184.0\ncard7,46.0,44.0,1 (2029Mhz),180.0"
+  },
+  {
+    "t": 1786030188.475073,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,46.0,1 (1972Mhz),183.0\ncard1,49.0,43.0,1 (1981Mhz),188.0\ncard2,48.0,42.0,1 (1974Mhz),185.0\ncard3,50.0,45.0,1 (1986Mhz),188.0\ncard4,48.0,44.0,1 (1984Mhz),186.0\ncard5,44.0,39.0,1 (1998Mhz),182.0\ncard6,48.0,43.0,1 (1992Mhz),184.0\ncard7,46.0,44.0,1 (1997Mhz),180.0"
+  },
+  {
+    "t": 1786030189.3383884,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1951Mhz),183.0\ncard1,49.0,43.0,1 (1959Mhz),188.0\ncard2,48.0,42.0,1 (1953Mhz),185.0\ncard3,50.0,45.0,1 (1966Mhz),188.0\ncard4,48.0,44.0,1 (1963Mhz),186.0\ncard5,44.0,40.0,1 (1978Mhz),182.0\ncard6,48.0,43.0,1 (1971Mhz),184.0\ncard7,46.0,44.0,1 (1979Mhz),180.0"
+  },
+  {
+    "t": 1786030190.1863208,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1726Mhz),180.0\ncard1,49.0,43.0,1 (1738Mhz),185.0\ncard2,48.0,42.0,1 (1741Mhz),183.0\ncard3,50.0,45.0,1 (1757Mhz),186.0\ncard4,48.0,44.0,1 (1759Mhz),183.0\ncard5,44.0,39.0,1 (1783Mhz),179.0\ncard6,48.0,43.0,1 (1780Mhz),180.0\ncard7,46.0,44.0,1 (1793Mhz),177.0"
+  },
+  {
+    "t": 1786030190.9447665,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1773Mhz),181.0\ncard1,49.0,43.0,1 (1791Mhz),185.0\ncard2,48.0,42.0,1 (1785Mhz),183.0\ncard3,50.0,44.0,1 (1804Mhz),187.0\ncard4,48.0,44.0,1 (1807Mhz),184.0\ncard5,44.0,39.0,1 (1823Mhz),180.0\ncard6,48.0,43.0,1 (1823Mhz),181.0\ncard7,46.0,45.0,1 (1835Mhz),177.0"
+  },
+  {
+    "t": 1786030191.7209666,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1930Mhz),183.0\ncard1,49.0,42.0,1 (1937Mhz),187.0\ncard2,48.0,42.0,1 (1933Mhz),185.0\ncard3,50.0,45.0,1 (1946Mhz),188.0\ncard4,48.0,44.0,1 (1944Mhz),186.0\ncard5,44.0,39.0,1 (1958Mhz),181.0\ncard6,48.0,43.0,1 (1953Mhz),184.0\ncard7,46.0,44.0,1 (1961Mhz),180.0"
+  },
+  {
+    "t": 1786030192.5593402,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1971Mhz),184.0\ncard1,49.0,43.0,1 (1977Mhz),188.0\ncard2,48.0,42.0,1 (1971Mhz),186.0\ncard3,50.0,45.0,1 (1983Mhz),189.0\ncard4,48.0,44.0,1 (1981Mhz),187.0\ncard5,44.0,39.0,1 (1993Mhz),182.0\ncard6,48.0,43.0,1 (1987Mhz),184.0\ncard7,46.0,44.0,1 (1994Mhz),180.0"
+  },
+  {
+    "t": 1786030193.4202344,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,45.0,1 (1994Mhz),232.0\ncard1,49.0,43.0,1 (1985Mhz),197.0\ncard2,48.0,42.0,1 (1977Mhz),191.0\ncard3,52.0,45.0,1 (1991Mhz),194.0\ncard4,48.0,44.0,1 (1986Mhz),192.0\ncard5,44.0,39.0,1 (2001Mhz),188.0\ncard6,48.0,43.0,1 (1994Mhz),190.0\ncard7,46.0,44.0,1 (2000Mhz),186.0"
+  },
+  {
+    "t": 1786030194.292267,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,55.0,45.0,1 (1891Mhz),221.0\ncard1,49.0,43.0,1 (1902Mhz),193.0\ncard2,48.0,42.0,1 (1896Mhz),190.0\ncard3,55.0,45.0,1 (1909Mhz),193.0\ncard4,49.0,44.0,1 (1908Mhz),191.0\ncard5,44.0,40.0,1 (1924Mhz),187.0\ncard6,48.0,43.0,1 (1923Mhz),188.0\ncard7,46.0,45.0,1 (1929Mhz),186.0"
+  },
+  {
+    "t": 1786030195.1114025,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,56.0,45.0,1 (1794Mhz),220.0\ncard1,49.0,43.0,1 (1805Mhz),191.0\ncard2,48.0,42.0,1 (1804Mhz),189.0\ncard3,56.0,45.0,1 (1822Mhz),192.0\ncard4,49.0,44.0,1 (1820Mhz),190.0\ncard5,44.0,40.0,1 (1838Mhz),185.0\ncard6,48.0,43.0,1 (1838Mhz),187.0\ncard7,47.0,45.0,1 (1849Mhz),184.0"
+  },
+  {
+    "t": 1786030195.889315,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,57.0,46.0,1 (1696Mhz),193.0\ncard1,49.0,43.0,1 (1704Mhz),186.0\ncard2,48.0,42.0,1 (1712Mhz),184.0\ncard3,56.0,45.0,1 (1728Mhz),187.0\ncard4,49.0,44.0,1 (1727Mhz),185.0\ncard5,44.0,39.0,1 (1748Mhz),180.0\ncard6,48.0,43.0,1 (1751Mhz),183.0\ncard7,47.0,44.0,1 (1764Mhz),178.0"
+  },
+  {
+    "t": 1786030196.6420288,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,53.0,45.0,1 (1788Mhz),181.0\ncard1,49.0,43.0,1 (1798Mhz),185.0\ncard2,48.0,42.0,1 (1802Mhz),183.0\ncard3,53.0,45.0,1 (1816Mhz),186.0\ncard4,49.0,44.0,1 (1815Mhz),184.0\ncard5,44.0,40.0,1 (1835Mhz),180.0\ncard6,48.0,43.0,1 (1832Mhz),182.0\ncard7,46.0,44.0,1 (1846Mhz),177.0"
+  },
+  {
+    "t": 1786030197.419539,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,51.0,45.0,1 (1859Mhz),182.0\ncard1,49.0,43.0,1 (1870Mhz),186.0\ncard2,48.0,42.0,1 (1868Mhz),184.0\ncard3,51.0,45.0,1 (1884Mhz),187.0\ncard4,49.0,44.0,1 (1881Mhz),185.0\ncard5,44.0,40.0,1 (1900Mhz),181.0\ncard6,48.0,43.0,1 (1894Mhz),183.0\ncard7,46.0,45.0,1 (1904Mhz),179.0"
+  },
+  {
+    "t": 1786030198.2213414,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1899Mhz),182.0\ncard1,49.0,43.0,1 (1906Mhz),187.0\ncard2,48.0,42.0,1 (1903Mhz),185.0\ncard3,50.0,45.0,1 (1918Mhz),187.0\ncard4,48.0,44.0,1 (1915Mhz),186.0\ncard5,44.0,39.0,1 (1930Mhz),181.0\ncard6,48.0,43.0,1 (1926Mhz),183.0\ncard7,46.0,44.0,1 (1935Mhz),179.0"
+  },
+  {
+    "t": 1786030199.0430555,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1850Mhz),182.0\ncard1,49.0,43.0,1 (1858Mhz),186.0\ncard2,48.0,42.0,1 (1856Mhz),184.0\ncard3,50.0,44.0,1 (1873Mhz),187.0\ncard4,48.0,44.0,1 (1870Mhz),184.0\ncard5,44.0,40.0,1 (1887Mhz),180.0\ncard6,48.0,43.0,1 (1887Mhz),182.0\ncard7,46.0,44.0,1 (1894Mhz),179.0"
+  },
+  {
+    "t": 1786030199.840585,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1834Mhz),181.0\ncard1,49.0,43.0,1 (1843Mhz),186.0\ncard2,48.0,42.0,1 (1842Mhz),184.0\ncard3,50.0,45.0,1 (1858Mhz),187.0\ncard4,48.0,44.0,1 (1859Mhz),185.0\ncard5,44.0,40.0,1 (1876Mhz),181.0\ncard6,48.0,43.0,1 (1876Mhz),183.0\ncard7,46.0,44.0,1 (1882Mhz),178.0"
+  },
+  {
+    "t": 1786030200.636528,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1903Mhz),182.0\ncard1,49.0,43.0,1 (1912Mhz),187.0\ncard2,48.0,42.0,1 (1909Mhz),185.0\ncard3,50.0,45.0,1 (1921Mhz),187.0\ncard4,48.0,44.0,1 (1918Mhz),185.0\ncard5,44.0,40.0,1 (1935Mhz),181.0\ncard6,48.0,43.0,1 (1930Mhz),183.0\ncard7,46.0,44.0,1 (1938Mhz),179.0"
+  },
+  {
+    "t": 1786030201.4603887,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1842Mhz),182.0\ncard1,49.0,43.0,1 (1847Mhz),186.0\ncard2,48.0,42.0,1 (1846Mhz),183.0\ncard3,50.0,44.0,1 (1862Mhz),187.0\ncard4,48.0,44.0,1 (1859Mhz),185.0\ncard5,44.0,40.0,1 (1877Mhz),180.0\ncard6,48.0,43.0,1 (1877Mhz),183.0\ncard7,46.0,44.0,1 (1885Mhz),179.0"
+  },
+  {
+    "t": 1786030202.257201,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1933Mhz),183.0\ncard1,49.0,43.0,1 (1937Mhz),187.0\ncard2,48.0,42.0,1 (1932Mhz),185.0\ncard3,50.0,44.0,1 (1947Mhz),187.0\ncard4,48.0,44.0,1 (1946Mhz),185.0\ncard5,44.0,40.0,1 (1959Mhz),181.0\ncard6,48.0,43.0,1 (1957Mhz),183.0\ncard7,46.0,44.0,1 (1961Mhz),180.0"
+  },
+  {
+    "t": 1786030203.0954292,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1708Mhz),180.0\ncard1,49.0,42.0,1 (1719Mhz),185.0\ncard2,48.0,42.0,1 (1722Mhz),182.0\ncard3,50.0,45.0,1 (1746Mhz),185.0\ncard4,48.0,44.0,1 (1746Mhz),183.0\ncard5,44.0,40.0,1 (1761Mhz),178.0\ncard6,48.0,43.0,1 (1768Mhz),181.0\ncard7,46.0,44.0,1 (1781Mhz),176.0"
+  },
+  {
+    "t": 1786030203.847989,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1965Mhz),184.0\ncard1,48.0,43.0,1 (1972Mhz),188.0\ncard2,47.0,42.0,1 (1966Mhz),186.0\ncard3,50.0,44.0,1 (1980Mhz),189.0\ncard4,48.0,44.0,1 (1976Mhz),186.0\ncard5,44.0,40.0,1 (1989Mhz),181.0\ncard6,48.0,43.0,1 (1982Mhz),184.0\ncard7,46.0,46.0,1 (1990Mhz),180.0"
+  },
+  {
+    "t": 1786030204.7098646,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1977Mhz),184.0\ncard1,48.0,43.0,1 (1983Mhz),188.0\ncard2,47.0,42.0,1 (1976Mhz),185.0\ncard3,49.0,45.0,1 (1990Mhz),188.0\ncard4,48.0,43.0,1 (1987Mhz),186.0\ncard5,44.0,39.0,1 (1998Mhz),181.0\ncard6,48.0,43.0,1 (1993Mhz),184.0\ncard7,46.0,44.0,1 (1999Mhz),180.0"
+  },
+  {
+    "t": 1786030205.5778685,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1903Mhz),182.0\ncard1,48.0,42.0,1 (1909Mhz),187.0\ncard2,47.0,42.0,1 (1910Mhz),184.0\ncard3,49.0,44.0,1 (1920Mhz),187.0\ncard4,48.0,44.0,1 (1919Mhz),186.0\ncard5,44.0,39.0,1 (1931Mhz),181.0\ncard6,48.0,43.0,1 (1928Mhz),183.0\ncard7,46.0,44.0,1 (1939Mhz),179.0"
+  },
+  {
+    "t": 1786030206.3993642,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1907Mhz),183.0\ncard1,48.0,42.0,1 (1912Mhz),187.0\ncard2,47.0,42.0,1 (1910Mhz),184.0\ncard3,49.0,45.0,1 (1923Mhz),187.0\ncard4,48.0,44.0,1 (1923Mhz),185.0\ncard5,44.0,39.0,1 (1934Mhz),181.0\ncard6,48.0,43.0,1 (1931Mhz),183.0\ncard7,46.0,44.0,1 (1940Mhz),179.0"
+  },
+  {
+    "t": 1786030207.2204862,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1771Mhz),180.0\ncard1,48.0,42.0,1 (1778Mhz),185.0\ncard2,47.0,42.0,1 (1783Mhz),183.0\ncard3,49.0,44.0,1 (1797Mhz),186.0\ncard4,48.0,44.0,1 (1801Mhz),184.0\ncard5,44.0,40.0,1 (1814Mhz),179.0\ncard6,48.0,43.0,1 (1818Mhz),182.0\ncard7,46.0,44.0,1 (1827Mhz),178.0"
+  },
+  {
+    "t": 1786030207.9942257,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1843Mhz),182.0\ncard1,48.0,42.0,1 (1853Mhz),186.0\ncard2,47.0,42.0,1 (1852Mhz),184.0\ncard3,49.0,44.0,1 (1869Mhz),187.0\ncard4,48.0,44.0,1 (1867Mhz),184.0\ncard5,44.0,39.0,1 (1882Mhz),180.0\ncard6,48.0,43.0,1 (1878Mhz),182.0\ncard7,46.0,44.0,1 (1888Mhz),178.0"
+  },
+  {
+    "t": 1786030208.7897136,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1938Mhz),183.0\ncard1,48.0,43.0,1 (1946Mhz),187.0\ncard2,48.0,42.0,1 (1940Mhz),185.0\ncard3,50.0,45.0,1 (1956Mhz),188.0\ncard4,48.0,44.0,1 (1952Mhz),186.0\ncard5,44.0,39.0,1 (1965Mhz),182.0\ncard6,48.0,43.0,1 (1959Mhz),184.0\ncard7,46.0,44.0,1 (1967Mhz),179.0"
+  },
+  {
+    "t": 1786030209.6316102,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1850Mhz),182.0\ncard1,49.0,42.0,1 (1859Mhz),186.0\ncard2,48.0,42.0,1 (1857Mhz),184.0\ncard3,50.0,44.0,1 (1874Mhz),187.0\ncard4,48.0,44.0,1 (1875Mhz),185.0\ncard5,44.0,40.0,1 (1887Mhz),180.0\ncard6,47.0,43.0,1 (1885Mhz),183.0\ncard7,46.0,45.0,1 (1894Mhz),179.0"
+  },
+  {
+    "t": 1786030210.428378,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1837Mhz),181.0\ncard1,49.0,43.0,1 (1845Mhz),187.0\ncard2,48.0,42.0,1 (1844Mhz),184.0\ncard3,50.0,44.0,1 (1861Mhz),187.0\ncard4,48.0,44.0,1 (1863Mhz),185.0\ncard5,44.0,39.0,1 (1875Mhz),180.0\ncard6,47.0,43.0,1 (1873Mhz),182.0\ncard7,46.0,44.0,1 (1885Mhz),178.0"
+  },
+  {
+    "t": 1786030211.2248945,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1936Mhz),182.0\ncard1,48.0,43.0,1 (1943Mhz),187.0\ncard2,48.0,42.0,1 (1937Mhz),185.0\ncard3,50.0,44.0,1 (1954Mhz),188.0\ncard4,48.0,44.0,1 (1952Mhz),186.0\ncard5,44.0,40.0,1 (1964Mhz),182.0\ncard6,47.0,42.0,1 (1961Mhz),183.0\ncard7,46.0,44.0,1 (1969Mhz),180.0"
+  },
+  {
+    "t": 1786030212.0676641,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1947Mhz),183.0\ncard1,48.0,42.0,1 (1954Mhz),187.0\ncard2,48.0,42.0,1 (1950Mhz),185.0\ncard3,50.0,44.0,1 (1963Mhz),188.0\ncard4,48.0,44.0,1 (1959Mhz),186.0\ncard5,44.0,40.0,1 (1973Mhz),182.0\ncard6,47.0,43.0,1 (1967Mhz),184.0\ncard7,46.0,45.0,1 (1977Mhz),180.0"
+  },
+  {
+    "t": 1786030212.9120173,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1689Mhz),179.0\ncard1,48.0,42.0,1 (1701Mhz),184.0\ncard2,48.0,42.0,1 (1705Mhz),182.0\ncard3,50.0,44.0,1 (1726Mhz),185.0\ncard4,48.0,44.0,1 (1735Mhz),184.0\ncard5,44.0,40.0,1 (1749Mhz),178.0\ncard6,48.0,43.0,1 (1751Mhz),180.0\ncard7,46.0,44.0,1 (1766Mhz),177.0"
+  },
+  {
+    "t": 1786030213.6659367,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1847Mhz),182.0\ncard1,48.0,42.0,1 (1856Mhz),186.0\ncard2,48.0,42.0,1 (1854Mhz),184.0\ncard3,50.0,45.0,1 (1871Mhz),187.0\ncard4,48.0,44.0,1 (1872Mhz),185.0\ncard5,44.0,40.0,1 (1886Mhz),181.0\ncard6,48.0,43.0,1 (1882Mhz),182.0\ncard7,46.0,45.0,1 (1894Mhz),179.0"
+  },
+  {
+    "t": 1786030214.4642513,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1763Mhz),180.0\ncard1,48.0,42.0,1 (1770Mhz),185.0\ncard2,48.0,42.0,1 (1770Mhz),182.0\ncard3,50.0,44.0,1 (1789Mhz),186.0\ncard4,48.0,44.0,1 (1794Mhz),183.0\ncard5,44.0,40.0,1 (1809Mhz),179.0\ncard6,48.0,43.0,1 (1811Mhz),181.0\ncard7,46.0,46.0,1 (1822Mhz),178.0"
+  },
+  {
+    "t": 1786030215.2359312,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1877Mhz),182.0\ncard1,48.0,42.0,1 (1887Mhz),186.0\ncard2,47.0,42.0,1 (1884Mhz),184.0\ncard3,50.0,44.0,1 (1900Mhz),187.0\ncard4,48.0,44.0,1 (1898Mhz),185.0\ncard5,44.0,40.0,1 (1914Mhz),180.0\ncard6,48.0,43.0,1 (1908Mhz),183.0\ncard7,46.0,45.0,1 (1921Mhz),179.0"
+  },
+  {
+    "t": 1786030216.0492485,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1894Mhz),182.0\ncard1,48.0,42.0,1 (1901Mhz),186.0\ncard2,47.0,42.0,1 (1897Mhz),184.0\ncard3,50.0,44.0,1 (1913Mhz),187.0\ncard4,48.0,44.0,1 (1913Mhz),186.0\ncard5,44.0,40.0,1 (1927Mhz),181.0\ncard6,48.0,43.0,1 (1922Mhz),183.0\ncard7,46.0,46.0,1 (1932Mhz),179.0"
+  },
+  {
+    "t": 1786030216.868623,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1963Mhz),183.0\ncard1,48.0,42.0,1 (1969Mhz),188.0\ncard2,47.0,42.0,1 (1963Mhz),185.0\ncard3,50.0,44.0,1 (1976Mhz),188.0\ncard4,48.0,44.0,1 (1974Mhz),186.0\ncard5,44.0,39.0,1 (1987Mhz),182.0\ncard6,48.0,43.0,1 (1980Mhz),184.0\ncard7,46.0,44.0,1 (1989Mhz),180.0"
+  },
+  {
+    "t": 1786030217.7286384,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1770Mhz),180.0\ncard1,48.0,42.0,1 (1781Mhz),185.0\ncard2,47.0,42.0,1 (1782Mhz),183.0\ncard3,50.0,44.0,1 (1800Mhz),186.0\ncard4,48.0,44.0,1 (1804Mhz),185.0\ncard5,44.0,40.0,1 (1820Mhz),180.0\ncard6,48.0,43.0,1 (1820Mhz),181.0\ncard7,46.0,44.0,1 (1832Mhz),178.0"
+  },
+  {
+    "t": 1786030218.5031404,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1787Mhz),181.0\ncard1,48.0,42.0,1 (1794Mhz),185.0\ncard2,47.0,42.0,1 (1798Mhz),183.0\ncard3,49.0,44.0,1 (1812Mhz),186.0\ncard4,48.0,44.0,1 (1816Mhz),184.0\ncard5,44.0,40.0,1 (1831Mhz),180.0\ncard6,48.0,43.0,1 (1834Mhz),182.0\ncard7,46.0,45.0,1 (1843Mhz),177.0"
+  },
+  {
+    "t": 1786030219.2779143,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1933Mhz),183.0\ncard1,48.0,42.0,1 (1939Mhz),187.0\ncard2,47.0,42.0,1 (1934Mhz),184.0\ncard3,49.0,44.0,1 (1950Mhz),188.0\ncard4,48.0,44.0,1 (1947Mhz),186.0\ncard5,44.0,40.0,1 (1962Mhz),182.0\ncard6,48.0,43.0,1 (1958Mhz),184.0\ncard7,46.0,45.0,1 (1964Mhz),180.0"
+  },
+  {
+    "t": 1786030220.1168082,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1901Mhz),182.0\ncard1,48.0,42.0,1 (1910Mhz),187.0\ncard2,47.0,42.0,1 (1904Mhz),184.0\ncard3,49.0,44.0,1 (1920Mhz),187.0\ncard4,48.0,44.0,1 (1919Mhz),185.0\ncard5,44.0,40.0,1 (1933Mhz),181.0\ncard6,48.0,43.0,1 (1930Mhz),183.0\ncard7,46.0,45.0,1 (1938Mhz),179.0"
+  },
+  {
+    "t": 1786030220.9421391,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1857Mhz),181.0\ncard1,48.0,42.0,1 (1867Mhz),186.0\ncard2,47.0,42.0,1 (1863Mhz),184.0\ncard3,49.0,44.0,1 (1882Mhz),187.0\ncard4,48.0,44.0,1 (1878Mhz),185.0\ncard5,44.0,40.0,1 (1894Mhz),180.0\ncard6,48.0,43.0,1 (1895Mhz),183.0\ncard7,46.0,44.0,1 (1902Mhz),178.0"
+  },
+  {
+    "t": 1786030221.7440696,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1932Mhz),183.0\ncard1,48.0,42.0,1 (1938Mhz),187.0\ncard2,47.0,42.0,1 (1933Mhz),185.0\ncard3,49.0,44.0,1 (1948Mhz),188.0\ncard4,48.0,44.0,1 (1943Mhz),186.0\ncard5,44.0,40.0,1 (1958Mhz),182.0\ncard6,48.0,43.0,1 (1954Mhz),184.0\ncard7,46.0,44.0,1 (1963Mhz),180.0"
+  },
+  {
+    "t": 1786030222.5844638,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (2018Mhz),183.0\ncard1,48.0,42.0,1 (2022Mhz),188.0\ncard2,47.0,42.0,1 (2014Mhz),185.0\ncard3,49.0,44.0,1 (2026Mhz),188.0\ncard4,48.0,44.0,1 (2021Mhz),187.0\ncard5,44.0,40.0,1 (2034Mhz),183.0\ncard6,48.0,43.0,1 (2027Mhz),185.0\ncard7,46.0,44.0,1 (2033Mhz),180.0"
+  },
+  {
+    "t": 1786030223.491391,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1972Mhz),183.0\ncard1,48.0,42.0,1 (1978Mhz),188.0\ncard2,47.0,42.0,1 (1970Mhz),185.0\ncard3,49.0,44.0,1 (1984Mhz),188.0\ncard4,48.0,44.0,1 (1980Mhz),186.0\ncard5,44.0,40.0,1 (1994Mhz),182.0\ncard6,48.0,43.0,1 (1989Mhz),184.0\ncard7,46.0,44.0,1 (1996Mhz),180.0"
+  },
+  {
+    "t": 1786030224.3531103,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1970Mhz),184.0\ncard1,48.0,43.0,1 (1978Mhz),187.0\ncard2,47.0,42.0,1 (1970Mhz),185.0\ncard3,49.0,44.0,1 (1983Mhz),189.0\ncard4,48.0,44.0,1 (1979Mhz),187.0\ncard5,44.0,40.0,1 (1995Mhz),182.0\ncard6,48.0,43.0,1 (1989Mhz),185.0\ncard7,46.0,44.0,1 (1995Mhz),180.0"
+  },
+  {
+    "t": 1786030225.2177927,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1938Mhz),183.0\ncard1,48.0,42.0,1 (1945Mhz),187.0\ncard2,47.0,42.0,1 (1940Mhz),185.0\ncard3,49.0,44.0,1 (1955Mhz),188.0\ncard4,48.0,44.0,1 (1950Mhz),186.0\ncard5,44.0,40.0,1 (1965Mhz),181.0\ncard6,48.0,43.0,1 (1961Mhz),183.0\ncard7,46.0,44.0,1 (1967Mhz),180.0"
+  },
+  {
+    "t": 1786030226.0601192,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1773Mhz),181.0\ncard1,48.0,42.0,1 (1778Mhz),185.0\ncard2,47.0,42.0,1 (1780Mhz),183.0\ncard3,49.0,44.0,1 (1796Mhz),186.0\ncard4,48.0,44.0,1 (1796Mhz),184.0\ncard5,44.0,40.0,1 (1815Mhz),179.0\ncard6,48.0,43.0,1 (1816Mhz),181.0\ncard7,46.0,44.0,1 (1827Mhz),178.0"
+  },
+  {
+    "t": 1786030226.8347902,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1904Mhz),182.0\ncard1,48.0,42.0,1 (1911Mhz),187.0\ncard2,47.0,42.0,1 (1908Mhz),185.0\ncard3,49.0,44.0,1 (1920Mhz),187.0\ncard4,48.0,44.0,1 (1918Mhz),185.0\ncard5,44.0,40.0,1 (1934Mhz),181.0\ncard6,48.0,43.0,1 (1930Mhz),183.0\ncard7,46.0,44.0,1 (1940Mhz),179.0"
+  },
+  {
+    "t": 1786030227.656704,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1851Mhz),181.0\ncard1,48.0,42.0,1 (1861Mhz),186.0\ncard2,47.0,42.0,1 (1859Mhz),184.0\ncard3,49.0,44.0,1 (1871Mhz),187.0\ncard4,48.0,44.0,1 (1870Mhz),185.0\ncard5,44.0,40.0,1 (1890Mhz),180.0\ncard6,48.0,43.0,1 (1888Mhz),182.0\ncard7,46.0,44.0,1 (1897Mhz),178.0"
+  },
+  {
+    "t": 1786030228.4567475,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1784Mhz),181.0\ncard1,48.0,42.0,1 (1793Mhz),185.0\ncard2,47.0,42.0,1 (1794Mhz),182.0\ncard3,49.0,44.0,1 (1812Mhz),186.0\ncard4,48.0,44.0,1 (1810Mhz),184.0\ncard5,44.0,40.0,1 (1829Mhz),179.0\ncard6,48.0,43.0,1 (1829Mhz),182.0\ncard7,46.0,44.0,1 (1839Mhz),177.0"
+  },
+  {
+    "t": 1786030229.2345982,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1909Mhz),182.0\ncard1,48.0,42.0,1 (1916Mhz),186.0\ncard2,47.0,42.0,1 (1912Mhz),184.0\ncard3,49.0,44.0,1 (1924Mhz),187.0\ncard4,48.0,44.0,1 (1922Mhz),186.0\ncard5,44.0,40.0,1 (1938Mhz),181.0\ncard6,48.0,43.0,1 (1934Mhz),183.0\ncard7,46.0,44.0,1 (1942Mhz),179.0"
+  },
+  {
+    "t": 1786030230.058969,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1826Mhz),181.0\ncard1,48.0,42.0,1 (1831Mhz),186.0\ncard2,47.0,42.0,1 (1831Mhz),183.0\ncard3,49.0,44.0,1 (1841Mhz),186.0\ncard4,48.0,44.0,1 (1832Mhz),185.0\ncard5,44.0,39.0,1 (1865Mhz),181.0\ncard6,48.0,43.0,1 (1864Mhz),182.0\ncard7,46.0,44.0,1 (1869Mhz),178.0"
+  },
+  {
+    "t": 1786030230.8480704,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1994Mhz),183.0\ncard1,48.0,42.0,1 (1998Mhz),188.0\ncard2,47.0,41.0,1 (1992Mhz),185.0\ncard3,49.0,44.0,1 (2005Mhz),188.0\ncard4,48.0,44.0,1 (1999Mhz),186.0\ncard5,44.0,40.0,1 (2013Mhz),182.0\ncard6,48.0,43.0,1 (2008Mhz),185.0\ncard7,46.0,44.0,1 (2012Mhz),180.0"
+  },
+  {
+    "t": 1786030231.7334456,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1792Mhz),181.0\ncard1,48.0,42.0,1 (1800Mhz),185.0\ncard2,47.0,42.0,1 (1801Mhz),182.0\ncard3,49.0,44.0,1 (1817Mhz),186.0\ncard4,48.0,44.0,1 (1813Mhz),184.0\ncard5,44.0,40.0,1 (1835Mhz),179.0\ncard6,48.0,43.0,1 (1832Mhz),182.0\ncard7,46.0,44.0,1 (1843Mhz),178.0"
+  },
+  {
+    "t": 1786030232.5110357,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1895Mhz),182.0\ncard1,48.0,42.0,1 (1900Mhz),186.0\ncard2,47.0,42.0,1 (1896Mhz),184.0\ncard3,49.0,44.0,1 (1911Mhz),187.0\ncard4,48.0,44.0,1 (1909Mhz),185.0\ncard5,44.0,39.0,1 (1924Mhz),181.0\ncard6,48.0,43.0,1 (1920Mhz),183.0\ncard7,46.0,44.0,1 (1929Mhz),179.0"
+  },
+  {
+    "t": 1786030233.3326495,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1844Mhz),181.0\ncard1,48.0,42.0,1 (1850Mhz),185.0\ncard2,47.0,42.0,1 (1848Mhz),184.0\ncard3,49.0,44.0,1 (1865Mhz),186.0\ncard4,48.0,44.0,1 (1864Mhz),185.0\ncard5,43.0,40.0,1 (1879Mhz),180.0\ncard6,48.0,43.0,1 (1877Mhz),182.0\ncard7,46.0,45.0,1 (1887Mhz),178.0"
+  },
+  {
+    "t": 1786030234.1301098,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1781Mhz),180.0\ncard1,48.0,42.0,1 (1790Mhz),185.0\ncard2,47.0,42.0,1 (1791Mhz),183.0\ncard3,49.0,44.0,1 (1810Mhz),186.0\ncard4,48.0,44.0,1 (1810Mhz),184.0\ncard5,43.0,39.0,1 (1826Mhz),179.0\ncard6,48.0,43.0,1 (1829Mhz),182.0\ncard7,46.0,44.0,1 (1837Mhz),177.0"
+  },
+  {
+    "t": 1786030234.9048426,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1889Mhz),182.0\ncard1,48.0,42.0,1 (1897Mhz),186.0\ncard2,47.0,42.0,1 (1896Mhz),184.0\ncard3,49.0,44.0,1 (1909Mhz),187.0\ncard4,48.0,44.0,1 (1907Mhz),185.0\ncard5,43.0,39.0,1 (1922Mhz),181.0\ncard6,48.0,43.0,1 (1919Mhz),183.0\ncard7,46.0,44.0,1 (1927Mhz),179.0"
+  },
+  {
+    "t": 1786030235.7219098,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1841Mhz),181.0\ncard1,48.0,42.0,1 (1852Mhz),186.0\ncard2,47.0,42.0,1 (1851Mhz),184.0\ncard3,49.0,44.0,1 (1864Mhz),186.0\ncard4,48.0,44.0,1 (1863Mhz),185.0\ncard5,43.0,39.0,1 (1881Mhz),180.0\ncard6,47.0,43.0,1 (1881Mhz),182.0\ncard7,46.0,44.0,1 (1891Mhz),178.0"
+  },
+  {
+    "t": 1786030236.5186677,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (2017Mhz),183.0\ncard1,48.0,42.0,1 (2020Mhz),188.0\ncard2,47.0,42.0,1 (2014Mhz),185.0\ncard3,49.0,44.0,1 (2025Mhz),188.0\ncard4,48.0,44.0,1 (2019Mhz),187.0\ncard5,43.0,39.0,1 (2033Mhz),182.0\ncard6,47.0,43.0,1 (2025Mhz),184.0\ncard7,46.0,44.0,1 (2031Mhz),180.0"
+  },
+  {
+    "t": 1786030237.421835,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1692Mhz),179.0\ncard1,48.0,42.0,1 (2047Mhz),188.0\ncard2,47.0,42.0,1 (1949Mhz),185.0\ncard3,49.0,44.0,1 (1650Mhz),184.0\ncard4,48.0,44.0,1 (1660Mhz),183.0\ncard5,43.0,39.0,1 (1809Mhz),179.0\ncard6,48.0,42.0,1 (1849Mhz),182.0\ncard7,46.0,44.0,1 (1635Mhz),174.0"
+  },
+  {
+    "t": 1786030238.1964588,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1842Mhz),181.0\ncard1,48.0,42.0,1 (1853Mhz),186.0\ncard2,47.0,42.0,1 (1851Mhz),183.0\ncard3,49.0,44.0,1 (1865Mhz),186.0\ncard4,48.0,44.0,1 (1867Mhz),185.0\ncard5,43.0,39.0,1 (1882Mhz),180.0\ncard6,48.0,42.0,1 (1880Mhz),182.0\ncard7,46.0,44.0,1 (1887Mhz),178.0"
+  },
+  {
+    "t": 1786030238.9941425,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1841Mhz),181.0\ncard1,48.0,42.0,1 (1849Mhz),186.0\ncard2,47.0,42.0,1 (1846Mhz),183.0\ncard3,49.0,44.0,1 (1862Mhz),186.0\ncard4,48.0,44.0,1 (1864Mhz),185.0\ncard5,43.0,39.0,1 (1876Mhz),180.0\ncard6,48.0,43.0,1 (1875Mhz),182.0\ncard7,46.0,44.0,1 (1887Mhz),178.0"
+  },
+  {
+    "t": 1786030239.7885938,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1902Mhz),182.0\ncard1,48.0,42.0,1 (1906Mhz),187.0\ncard2,47.0,42.0,1 (1903Mhz),184.0\ncard3,49.0,44.0,1 (1919Mhz),188.0\ncard4,48.0,44.0,1 (1919Mhz),185.0\ncard5,43.0,39.0,1 (1932Mhz),181.0\ncard6,47.0,43.0,1 (1929Mhz),183.0\ncard7,46.0,44.0,1 (1935Mhz),178.0"
+  },
+  {
+    "t": 1786030240.6121063,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1849Mhz),181.0\ncard1,48.0,42.0,1 (1857Mhz),186.0\ncard2,47.0,42.0,1 (1855Mhz),184.0\ncard3,49.0,44.0,1 (1872Mhz),186.0\ncard4,48.0,44.0,1 (1871Mhz),185.0\ncard5,43.0,39.0,1 (1886Mhz),180.0\ncard6,47.0,42.0,1 (1884Mhz),182.0\ncard7,46.0,44.0,1 (1893Mhz),178.0"
+  },
+  {
+    "t": 1786030241.4142582,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1910Mhz),182.0\ncard1,48.0,42.0,1 (1919Mhz),187.0\ncard2,47.0,42.0,1 (1915Mhz),184.0\ncard3,49.0,44.0,1 (1930Mhz),188.0\ncard4,48.0,44.0,1 (1927Mhz),186.0\ncard5,43.0,39.0,1 (1941Mhz),181.0\ncard6,47.0,43.0,1 (1938Mhz),183.0\ncard7,46.0,44.0,1 (1946Mhz),179.0"
+  },
+  {
+    "t": 1786030242.2400093,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1941Mhz),182.0\ncard1,48.0,42.0,1 (1947Mhz),187.0\ncard2,47.0,42.0,1 (1940Mhz),185.0\ncard3,49.0,44.0,1 (1954Mhz),188.0\ncard4,48.0,44.0,1 (1952Mhz),186.0\ncard5,43.0,39.0,1 (1966Mhz),181.0\ncard6,47.0,43.0,1 (1961Mhz),184.0\ncard7,46.0,44.0,1 (1894Mhz),178.0"
+  },
+  {
+    "t": 1786030243.0852582,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1604Mhz),178.0\ncard1,48.0,42.0,1 (1793Mhz),185.0\ncard2,47.0,42.0,1 (1790Mhz),183.0\ncard3,49.0,44.0,1 (1808Mhz),185.0\ncard4,48.0,44.0,1 (1812Mhz),184.0\ncard5,43.0,39.0,1 (1825Mhz),179.0\ncard6,47.0,43.0,1 (1825Mhz),181.0\ncard7,46.0,44.0,1 (1839Mhz),177.0"
+  },
+  {
+    "t": 1786030243.8619103,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1996Mhz),182.0\ncard1,48.0,42.0,1 (1943Mhz),188.0\ncard2,47.0,42.0,1 (1992Mhz),185.0\ncard3,49.0,44.0,1 (2005Mhz),188.0\ncard4,48.0,44.0,1 (2001Mhz),186.0\ncard5,43.0,39.0,1 (2013Mhz),182.0\ncard6,47.0,43.0,1 (2008Mhz),184.0\ncard7,46.0,44.0,1 (2013Mhz),180.0"
+  },
+  {
+    "t": 1786030244.744996,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1893Mhz),182.0\ncard1,48.0,42.0,1 (1900Mhz),187.0\ncard2,47.0,42.0,1 (1809Mhz),188.0\ncard3,49.0,44.0,1 (1914Mhz),187.0\ncard4,48.0,44.0,1 (1912Mhz),186.0\ncard5,43.0,39.0,1 (1924Mhz),181.0\ncard6,47.0,42.0,1 (1923Mhz),183.0\ncard7,46.0,44.0,1 (1929Mhz),179.0"
+  },
+  {
+    "t": 1786030245.5648496,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1775Mhz),180.0\ncard1,48.0,42.0,1 (1788Mhz),185.0\ncard2,47.0,42.0,1 (1789Mhz),183.0\ncard3,49.0,44.0,1 (1657Mhz),186.0\ncard4,48.0,44.0,1 (1808Mhz),184.0\ncard5,43.0,39.0,1 (1824Mhz),179.0\ncard6,47.0,43.0,1 (1824Mhz),182.0\ncard7,46.0,44.0,1 (1835Mhz),177.0"
+  },
+  {
+    "t": 1786030246.3405626,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1969Mhz),183.0\ncard1,48.0,42.0,1 (1976Mhz),187.0\ncard2,47.0,42.0,1 (1970Mhz),185.0\ncard3,49.0,44.0,1 (1984Mhz),188.0\ncard4,48.0,44.0,1 (1936Mhz),189.0\ncard5,43.0,39.0,1 (1993Mhz),181.0\ncard6,47.0,43.0,1 (1987Mhz),184.0\ncard7,46.0,44.0,1 (1994Mhz),180.0"
+  },
+  {
+    "t": 1786030247.205365,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1936Mhz),182.0\ncard1,48.0,42.0,1 (1942Mhz),187.0\ncard2,47.0,42.0,1 (1937Mhz),184.0\ncard3,49.0,44.0,1 (1952Mhz),187.0\ncard4,48.0,44.0,1 (1951Mhz),186.0\ncard5,43.0,39.0,1 (1964Mhz),182.0\ncard6,47.0,43.0,1 (1938Mhz),199.0\ncard7,46.0,44.0,1 (1966Mhz),179.0"
+  },
+  {
+    "t": 1786030248.0481713,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1842Mhz),182.0\ncard1,48.0,42.0,1 (1850Mhz),186.0\ncard2,47.0,42.0,1 (1848Mhz),184.0\ncard3,49.0,44.0,1 (1865Mhz),187.0\ncard4,48.0,44.0,1 (1867Mhz),185.0\ncard5,43.0,40.0,1 (934Mhz),201.0\ncard6,47.0,42.0,1 (1878Mhz),183.0\ncard7,46.0,44.0,1 (1890Mhz),178.0"
+  },
+  {
+    "t": 1786030248.8479834,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,45.0,1 (1888Mhz),181.0\ncard1,48.0,42.0,1 (1894Mhz),186.0\ncard2,47.0,42.0,1 (1891Mhz),184.0\ncard3,49.0,44.0,1 (1907Mhz),187.0\ncard4,48.0,44.0,1 (1908Mhz),185.0\ncard5,43.0,39.0,1 (1819Mhz),179.0\ncard6,47.0,43.0,1 (1917Mhz),183.0\ncard7,46.0,44.0,1 (1927Mhz),179.0"
+  },
+  {
+    "t": 1786030249.666803,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,48.0,46.0,1 (1852Mhz),267.0\ncard1,48.0,42.0,1 (1876Mhz),235.0\ncard2,48.0,42.0,1 (1966Mhz),218.0\ncard3,49.0,45.0,1 (1934Mhz),253.0\ncard4,48.0,44.0,1 (1978Mhz),255.0\ncard5,43.0,40.0,1 (1956Mhz),244.0\ncard6,48.0,43.0,1 (1915Mhz),258.0\ncard7,46.0,46.0,1 (1884Mhz),247.0"
+  },
+  {
+    "t": 1786030250.6059997,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,53.0,45.0,1 (1913Mhz),221.0\ncard1,53.0,42.0,1 (1921Mhz),225.0\ncard2,53.0,42.0,1 (1920Mhz),226.0\ncard3,56.0,44.0,1 (1934Mhz),229.0\ncard4,54.0,44.0,1 (1931Mhz),225.0\ncard5,49.0,40.0,1 (1946Mhz),221.0\ncard6,52.0,43.0,1 (1940Mhz),223.0\ncard7,52.0,46.0,1 (1947Mhz),221.0"
+  },
+  {
+    "t": 1786030251.4792345,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,55.0,45.0,1 (1894Mhz),220.0\ncard1,56.0,42.0,1 (1899Mhz),225.0\ncard2,56.0,42.0,1 (1897Mhz),226.0\ncard3,59.0,44.0,1 (1911Mhz),228.0\ncard4,57.0,44.0,1 (1908Mhz),225.0\ncard5,52.0,40.0,1 (1926Mhz),221.0\ncard6,55.0,43.0,1 (1921Mhz),223.0\ncard7,55.0,46.0,1 (577Mhz),199.0"
+  },
+  {
+    "t": 1786030252.3023994,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,56.0,47.0,1 (1758Mhz),300.0\ncard1,57.0,43.0,1 (1779Mhz),277.0\ncard2,57.0,42.0,1 (1915Mhz),226.0\ncard3,61.0,44.0,1 (1934Mhz),229.0\ncard4,59.0,44.0,1 (1928Mhz),225.0\ncard5,54.0,40.0,1 (1872Mhz),236.0\ncard6,56.0,43.0,1 (1940Mhz),224.0\ncard7,56.0,46.0,1 (1944Mhz),221.0"
+  },
+  {
+    "t": 1786030253.1314273,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,53.0,45.0,1 (1947Mhz),183.0\ncard1,54.0,42.0,1 (1954Mhz),188.0\ncard2,53.0,42.0,1 (1978Mhz),200.0\ncard3,56.0,44.0,1 (1961Mhz),188.0\ncard4,54.0,45.0,1 (1873Mhz),225.0\ncard5,50.0,40.0,1 (1976Mhz),182.0\ncard6,53.0,43.0,1 (1972Mhz),196.0\ncard7,52.0,46.0,1 (1062Mhz),167.0"
+  },
+  {
+    "t": 1786030253.984774,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,50.0,45.0,1 (1268Mhz),171.0\ncard1,51.0,42.0,1 (265Mhz),160.0\ncard2,50.0,42.0,1 (1997Mhz),186.0\ncard3,52.0,44.0,1 (425Mhz),163.0\ncard4,51.0,44.0,1 (2004Mhz),187.0\ncard5,46.0,40.0,1 (2005Mhz),183.0\ncard6,50.0,43.0,1 (2011Mhz),185.0\ncard7,49.0,46.0,1 (2013Mhz),181.0"
+  },
+  {
+    "t": 1786030254.8742383,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,49.0,45.0,1 (1851Mhz),182.0\ncard1,49.0,42.0,1 (1857Mhz),186.0\ncard2,49.0,42.0,1 (446Mhz),163.0\ncard3,51.0,44.0,1 (1868Mhz),187.0\ncard4,49.0,44.0,1 (1845Mhz),185.0\ncard5,45.0,40.0,1 (1890Mhz),181.0\ncard6,49.0,43.0,1 (627Mhz),196.0\ncard7,48.0,45.0,1 (1897Mhz),179.0"
+  },
+  {
+    "t": 1786030255.6738186,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,53.0,45.0,1 (2035Mhz),224.0\ncard1,53.0,43.0,1 (2040Mhz),228.0\ncard2,53.0,42.0,1 (2032Mhz),229.0\ncard3,56.0,45.0,1 (2043Mhz),232.0\ncard4,54.0,44.0,1 (2037Mhz),229.0\ncard5,49.0,40.0,1 (2051Mhz),224.0\ncard6,53.0,43.0,1 (2042Mhz),227.0\ncard7,52.0,46.0,1 (2047Mhz),224.0"
+  },
+  {
+    "t": 1786030256.6079667,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,55.0,45.0,1 (1943Mhz),226.0\ncard1,56.0,43.0,1 (1981Mhz),226.0\ncard2,56.0,42.0,1 (1972Mhz),227.0\ncard3,59.0,46.0,1 (1872Mhz),310.0\ncard4,57.0,44.0,1 (1982Mhz),226.0\ncard5,53.0,40.0,1 (1839Mhz),219.0\ncard6,55.0,43.0,1 (1991Mhz),224.0\ncard7,55.0,46.0,1 (1931Mhz),246.0"
+  },
+  {
+    "t": 1786030257.4771972,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,57.0,45.0,1 (2035Mhz),223.0\ncard1,57.0,43.0,1 (1925Mhz),298.0\ncard2,58.0,42.0,1 (2055Mhz),235.0\ncard3,61.0,45.0,1 (2042Mhz),230.0\ncard4,59.0,44.0,1 (206Mhz),204.0\ncard5,54.0,40.0,1 (2047Mhz),223.0\ncard6,57.0,43.0,1 (744Mhz),206.0\ncard7,57.0,46.0,1 (2046Mhz),223.0"
+  },
+  {
+    "t": 1786030258.4075556,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,58.0,46.0,1 (2031Mhz),290.0\ncard1,58.0,43.0,1 (2028Mhz),238.0\ncard2,59.0,43.0,1 (2019Mhz),238.0\ncard3,62.0,45.0,1 (2029Mhz),265.0\ncard4,60.0,45.0,1 (2025Mhz),247.0\ncard5,55.0,41.0,1 (2039Mhz),234.0\ncard6,58.0,44.0,1 (2031Mhz),236.0\ncard7,58.0,47.0,1 (2034Mhz),234.0"
+  },
+  {
+    "t": 1786030259.3327916,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,59.0,55.0,1 (1356Mhz),743.0\ncard1,59.0,52.0,1 (1364Mhz),743.0\ncard2,60.0,51.0,1 (1356Mhz),742.0\ncard3,63.0,54.0,1 (1391Mhz),743.0\ncard4,62.0,52.0,1 (1352Mhz),745.0\ncard5,56.0,49.0,1 (1399Mhz),740.0\ncard6,59.0,52.0,1 (1345Mhz),746.0\ncard7,59.0,53.0,1 (1355Mhz),744.0"
+  },
+  {
+    "t": 1786030260.1582663,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,61.0,56.0,1 (1369Mhz),739.0\ncard1,62.0,52.0,1 (1355Mhz),740.0\ncard2,62.0,52.0,1 (1343Mhz),742.0\ncard3,65.0,55.0,1 (1359Mhz),740.0\ncard4,65.0,53.0,1 (1324Mhz),741.0\ncard5,58.0,50.0,1 (1362Mhz),739.0\ncard6,61.0,53.0,1 (1314Mhz),745.0\ncard7,61.0,53.0,1 (1329Mhz),741.0"
+  },
+  {
+    "t": 1786030260.9642208,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,63.0,57.0,1 (1347Mhz),722.0\ncard1,65.0,52.0,1 (1344Mhz),718.0\ncard2,63.0,53.0,1 (1345Mhz),714.0\ncard3,68.0,56.0,1 (1355Mhz),719.0\ncard4,68.0,54.0,1 (1348Mhz),721.0\ncard5,59.0,50.0,1 (1403Mhz),710.0\ncard6,64.0,53.0,1 (1351Mhz),735.0\ncard7,63.0,54.0,1 (1388Mhz),721.0"
+  },
+  {
+    "t": 1786030261.7901173,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,65.0,57.0,1 (1449Mhz),694.0\ncard1,67.0,52.0,1 (1463Mhz),694.0\ncard2,64.0,52.0,1 (1469Mhz),691.0\ncard3,72.0,55.0,1 (1472Mhz),694.0\ncard4,70.0,54.0,1 (1445Mhz),693.0\ncard5,61.0,50.0,1 (1477Mhz),695.0\ncard6,65.0,54.0,1 (1426Mhz),701.0\ncard7,65.0,52.0,1 (1440Mhz),695.0"
+  },
+  {
+    "t": 1786030262.6147351,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,66.0,58.0,1 (1434Mhz),709.0\ncard1,69.0,52.0,1 (1430Mhz),708.0\ncard2,65.0,53.0,1 (1420Mhz),709.0\ncard3,75.0,55.0,1 (1422Mhz),711.0\ncard4,72.0,54.0,1 (1417Mhz),709.0\ncard5,63.0,51.0,1 (1460Mhz),704.0\ncard6,68.0,54.0,1 (1400Mhz),711.0\ncard7,67.0,54.0,1 (1412Mhz),708.0"
+  },
+  {
+    "t": 1786030263.435259,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,68.0,59.0,1 (1327Mhz),732.0\ncard1,70.0,53.0,1 (1318Mhz),733.0\ncard2,65.0,54.0,1 (1328Mhz),730.0\ncard3,79.0,57.0,1 (1314Mhz),736.0\ncard4,74.0,55.0,1 (1308Mhz),734.0\ncard5,65.0,52.0,1 (1346Mhz),730.0\ncard6,70.0,55.0,1 (1325Mhz),735.0\ncard7,69.0,56.0,1 (1348Mhz),729.0"
+  },
+  {
+    "t": 1786030264.3414648,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,69.0,59.0,1 (1324Mhz),729.0\ncard1,72.0,54.0,1 (1326Mhz),730.0\ncard2,65.0,55.0,1 (1320Mhz),730.0\ncard3,81.0,58.0,1 (1311Mhz),737.0\ncard4,75.0,56.0,1 (1317Mhz),737.0\ncard5,66.0,53.0,1 (1351Mhz),734.0\ncard6,72.0,55.0,1 (1322Mhz),734.0\ncard7,70.0,56.0,1 (1350Mhz),730.0"
+  },
+  {
+    "t": 1786030265.1403728,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,70.0,59.0,1 (1333Mhz),734.0\ncard1,73.0,54.0,1 (1320Mhz),735.0\ncard2,65.0,55.0,1 (1322Mhz),732.0\ncard3,83.0,59.0,1 (1305Mhz),738.0\ncard4,75.0,57.0,1 (1301Mhz),737.0\ncard5,67.0,53.0,1 (1349Mhz),729.0\ncard6,74.0,56.0,1 (1299Mhz),735.0\ncard7,71.0,55.0,1 (1335Mhz),733.0"
+  },
+  {
+    "t": 1786030265.965562,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,71.0,60.0,1 (1333Mhz),738.0\ncard1,74.0,55.0,1 (1335Mhz),737.0\ncard2,66.0,56.0,1 (1339Mhz),739.0\ncard3,84.0,59.0,1 (1340Mhz),741.0\ncard4,76.0,57.0,1 (1333Mhz),741.0\ncard5,67.0,53.0,1 (1384Mhz),735.0\ncard6,75.0,57.0,1 (1339Mhz),739.0\ncard7,72.0,56.0,1 (1365Mhz),737.0"
+  },
+  {
+    "t": 1786030266.7891536,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,72.0,60.0,1 (1340Mhz),734.0\ncard1,75.0,55.0,1 (1347Mhz),736.0\ncard2,66.0,56.0,1 (1339Mhz),736.0\ncard3,85.0,59.0,1 (1344Mhz),738.0\ncard4,76.0,57.0,1 (1338Mhz),738.0\ncard5,68.0,53.0,1 (1399Mhz),734.0\ncard6,76.0,57.0,1 (1351Mhz),741.0\ncard7,72.0,56.0,1 (1373Mhz),735.0"
+  },
+  {
+    "t": 1786030267.6328073,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,73.0,60.0,1 (1364Mhz),742.0\ncard1,75.0,55.0,1 (1353Mhz),742.0\ncard2,66.0,56.0,1 (1361Mhz),741.0\ncard3,86.0,60.0,1 (1335Mhz),744.0\ncard4,77.0,57.0,1 (1316Mhz),746.0\ncard5,68.0,53.0,1 (1369Mhz),738.0\ncard6,77.0,57.0,1 (1306Mhz),746.0\ncard7,73.0,57.0,1 (1329Mhz),743.0"
+  },
+  {
+    "t": 1786030268.4548972,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,69.0,51.0,1 (1791Mhz),230.0\ncard1,71.0,47.0,1 (1798Mhz),236.0\ncard2,65.0,47.0,1 (1799Mhz),233.0\ncard3,80.0,50.0,1 (1817Mhz),247.0\ncard4,72.0,49.0,1 (1814Mhz),238.0\ncard5,65.0,45.0,1 (1832Mhz),229.0\ncard6,72.0,49.0,1 (1832Mhz),236.0\ncard7,69.0,50.0,1 (1841Mhz),229.0"
+  },
+  {
+    "t": 1786030269.2311869,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,65.0,50.0,1 (1834Mhz),225.0\ncard1,66.0,46.0,1 (1841Mhz),231.0\ncard2,64.0,46.0,1 (1841Mhz),230.0\ncard3,72.0,49.0,1 (1860Mhz),240.0\ncard4,68.0,48.0,1 (1857Mhz),232.0\ncard5,62.0,44.0,1 (1874Mhz),225.0\ncard6,66.0,47.0,1 (1872Mhz),231.0\ncard7,65.0,48.0,1 (1879Mhz),225.0"
+  },
+  {
+    "t": 1786030270.028401,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,63.0,50.0,1 (1795Mhz),275.0\ncard1,64.0,47.0,1 (1797Mhz),252.0\ncard2,63.0,46.0,1 (1812Mhz),251.0\ncard3,69.0,49.0,1 (1818Mhz),260.0\ncard4,66.0,48.0,1 (1812Mhz),251.0\ncard5,60.0,45.0,1 (1839Mhz),244.0\ncard6,64.0,48.0,1 (1831Mhz),255.0\ncard7,63.0,48.0,1 (1867Mhz),246.0"
+  },
+  {
+    "t": 1786030270.812819,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,60.0,50.0,1 (1901Mhz),239.0\ncard1,61.0,47.0,1 (1907Mhz),240.0\ncard2,60.0,46.0,1 (1903Mhz),237.0\ncard3,64.0,49.0,1 (1920Mhz),244.0\ncard4,62.0,47.0,1 (1916Mhz),217.0\ncard5,56.0,43.0,1 (1931Mhz),187.0\ncard6,60.0,47.0,1 (1929Mhz),190.0\ncard7,59.0,49.0,1 (1938Mhz),185.0"
+  },
+  {
+    "t": 1786030271.635281,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,56.0,50.0,1 (1860Mhz),237.0\ncard1,56.0,47.0,1 (1867Mhz),238.0\ncard2,55.0,46.0,1 (1866Mhz),235.0\ncard3,60.0,49.0,1 (1882Mhz),246.0\ncard4,57.0,48.0,1 (1880Mhz),239.0\ncard5,52.0,44.0,1 (1895Mhz),231.0\ncard6,56.0,48.0,1 (1893Mhz),248.0\ncard7,54.0,49.0,1 (1901Mhz),228.0"
+  },
+  {
+    "t": 1786030272.4351373,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,54.0,50.0,1 (1906Mhz),237.0\ncard1,54.0,47.0,1 (1912Mhz),239.0\ncard2,53.0,46.0,1 (1909Mhz),235.0\ncard3,58.0,49.0,1 (1927Mhz),246.0\ncard4,54.0,48.0,1 (1920Mhz),240.0\ncard5,49.0,45.0,1 (1937Mhz),231.0\ncard6,54.0,48.0,1 (1932Mhz),249.0\ncard7,52.0,49.0,1 (1942Mhz),236.0"
+  },
+  {
+    "t": 1786030273.2547565,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,53.0,50.0,1 (1993Mhz),241.0\ncard1,53.0,46.0,1 (1999Mhz),242.0\ncard2,52.0,46.0,1 (1996Mhz),238.0\ncard3,57.0,49.0,1 (2008Mhz),249.0\ncard4,53.0,48.0,1 (2004Mhz),242.0\ncard5,48.0,44.0,1 (2016Mhz),234.0\ncard6,53.0,48.0,1 (2008Mhz),253.0\ncard7,50.0,48.0,1 (2013Mhz),239.0"
+  },
+  {
+    "t": 1786030274.077071,
+    "returncode": 0,
+    "raw": "device,Temperature (Sensor junction) (C),Temperature (Sensor memory) (C),sclk clock level,Current Socket Graphics Package Power (W)\ncard0,53.0,50.0,1 (1902Mhz),237.0\ncard1,52.0,46.0,1 (1909Mhz),238.0\ncard2,51.0,45.0,1 (1905Mhz),235.0\ncard3,57.0,49.0,1 (1920Mhz),246.0\ncard4,53.0,48.0,1 (1917Mhz),239.0\ncard5,48.0,44.0,1 (1932Mhz),231.0\ncard6,52.0,48.0,1 (1929Mhz),249.0\ncard7,50.0,49.0,1 (1937Mhz),235.0"
+  }
+]

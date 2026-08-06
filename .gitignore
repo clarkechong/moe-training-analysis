@@ -1,9 +1,50 @@
-# Run directories hold HLO dumps, traces and raw sample series: tens of megabytes each
-# and growing. docs/plan.md says to decide the storage policy before the first commit
-# rather than after the repo becomes unclonable, so nothing here is tracked by default.
-# Promote individual artifacts deliberately, and put the large ones behind git-lfs or an
-# object store with the hashes recorded in git.
-runs/
+# runs/ is tracked by default. The HLO, the StableHLO and the metadata are the point of
+# this project, so the rule is to keep everything and exclude named heavy items, rather
+# than ignore the directory and try to negate paths back in.
+#
+# Measured on a ladder run (runs/*-tier-8gpu-verify), which is representative:
+#
+#   19.7 MB  total per run
+#    6.5 MB  *.ll                          LLVM IR, excluded below
+#    2.5 MB  *-buffer-assignment-values.txt  per-value dump, excluded below
+#   10.7 MB  tracked
+#
+# What that 10.7 MB buys, and why it is worth it: module.mlir (the StableHLO PJRT
+# received), before_optimizations, after_spmd_partitioner and after_optimizations HLO,
+# autotune_results.pbtxt, gpu_target_config.pbtxt, the DebugOptions proto, the buffer
+# assignment summary, the live-range and memory-usage reports, the thunk sequence, plus
+# results.json, metadata.json, maxtext.log and the raw device sample series. Every one of
+# those is either an input to a later stage or evidence for a claim in docs/.
+
+# --- excluded: large and regenerable from the tracked modules ---
+
+# LLVM IR, ~3 MB per module and the single biggest item in a run. Relevant to codegen
+# work, but recoverable by recompiling the tracked before_optimizations module, so it is
+# not worth carrying every run. Force-add one deliberately if a specific investigation
+# needs it: git add -f <path>
+*.ll
+
+# The per-value buffer assignment dump, ~1.2 MB per module. The information anyone
+# actually reads is in the -buffer-assignment.txt summary and the
+# -memory-usage-report.txt, both of which are tracked.
+*-buffer-assignment-values.txt
+
+# --- excluded: profiler output, which has not been generated yet but will be ---
+# A five-step XSpace capture of an 8B model on eight devices was 28 MB, and rocprofv3's
+# SQLite is larger. These belong in git-lfs or an object store with the hash recorded in
+# git, per docs/plan.md. Excluded up front so the first profiling run does not
+# accidentally commit hundreds of megabytes.
+*xplane.pb
+*trace.json.gz
+*.nsys-rep
+*.rocpd
+*.db
+*.hsaco
+
+# Note on an apparent duplicate: each run dumps jit_train_step twice, as module_00NN and
+# module_01NN. They are the same computation from two call sites and differ only in
+# source-location metadata (line=659 against line=701), so git cannot dedupe them. If run
+# volume makes the repo uncomfortable, dropping one of the pair is safe.
 
 __pycache__/
 *.pyc

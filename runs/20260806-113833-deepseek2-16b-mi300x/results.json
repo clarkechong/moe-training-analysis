@@ -1,0 +1,219 @@
+{
+  "run_id": "20260806-113833-deepseek2-16b-mi300x",
+  "returncode": 0,
+  "wall_seconds": 211.83252906799316,
+  "steps": [
+    {
+      "step": 0,
+      "seconds": 64.677,
+      "tflops_per_device": 4.156,
+      "tokens_per_second_per_device": 253.322
+    },
+    {
+      "step": 1,
+      "seconds": 2.352,
+      "tflops_per_device": 114.297,
+      "tokens_per_second_per_device": 6966.528
+    },
+    {
+      "step": 2,
+      "seconds": 1.835,
+      "tflops_per_device": 146.474,
+      "tokens_per_second_per_device": 8927.778
+    },
+    {
+      "step": 3,
+      "seconds": 1.833,
+      "tflops_per_device": 146.685,
+      "tokens_per_second_per_device": 8940.64
+    },
+    {
+      "step": 4,
+      "seconds": 1.837,
+      "tflops_per_device": 146.339,
+      "tokens_per_second_per_device": 8919.54
+    },
+    {
+      "step": 5,
+      "seconds": 1.84,
+      "tflops_per_device": 146.077,
+      "tokens_per_second_per_device": 8903.564
+    },
+    {
+      "step": 6,
+      "seconds": 1.842,
+      "tflops_per_device": 145.937,
+      "tokens_per_second_per_device": 8895.018
+    },
+    {
+      "step": 7,
+      "seconds": 1.844,
+      "tflops_per_device": 145.76,
+      "tokens_per_second_per_device": 8884.247
+    },
+    {
+      "step": 8,
+      "seconds": 1.847,
+      "tflops_per_device": 145.521,
+      "tokens_per_second_per_device": 8869.665
+    },
+    {
+      "step": 9,
+      "seconds": 1.847,
+      "tflops_per_device": 145.556,
+      "tokens_per_second_per_device": 8871.816
+    },
+    {
+      "step": 10,
+      "seconds": 1.852,
+      "tflops_per_device": 145.119,
+      "tokens_per_second_per_device": 8845.215
+    },
+    {
+      "step": 11,
+      "seconds": 1.852,
+      "tflops_per_device": 145.18,
+      "tokens_per_second_per_device": 8848.917
+    },
+    {
+      "step": 12,
+      "seconds": 1.855,
+      "tflops_per_device": 144.901,
+      "tokens_per_second_per_device": 8831.926
+    },
+    {
+      "step": 13,
+      "seconds": 1.857,
+      "tflops_per_device": 144.73,
+      "tokens_per_second_per_device": 8821.455
+    }
+  ],
+  "summary": {
+    "steps_measured": 8,
+    "first_measured_step": 6,
+    "step_s_median": 1.8495,
+    "step_s_mean": 1.8495,
+    "step_s_min": 1.842,
+    "step_s_max": 1.857,
+    "median_mean_gap_pct": 0.0,
+    "tflops_per_device_median": 145.3505,
+    "mfu_vs_datasheet": 0.11117523328744072,
+    "mfu_vs_sustained_clock": 0.14681868686868688,
+    "roofline": "MI300X"
+  },
+  "device_state_stepping": {
+    "sclk_mhz": {
+      "min": 284.0,
+      "median": 1912.0,
+      "mean": 1759.5814393939395,
+      "max": 2095.0,
+      "n": 528
+    },
+    "power_w": {
+      "min": 163.0,
+      "median": 188.0,
+      "mean": 358.6041666666667,
+      "max": 755.0,
+      "n": 528
+    },
+    "samples": 158
+  },
+  "device_state_whole_run": {
+    "sclk_mhz": {
+      "min": 284.0,
+      "median": 1932.0,
+      "mean": 1862.3488924050632,
+      "max": 2095.0,
+      "n": 1264
+    },
+    "power_w": {
+      "min": 163.0,
+      "median": 185.0,
+      "mean": 256.7650316455696,
+      "max": 755.0,
+      "n": 1264
+    },
+    "samples": 158
+  },
+  "hlo_files": [
+    "jit__multi_slice_1786016437131",
+    "jit__multi_slice_1786016437221",
+    "jit__randint_1786016331166",
+    "jit__threefry_seed_1786016331053",
+    "jit__where_1786016502146",
+    "jit_add_1786016501969",
+    "jit_add_1786016502071",
+    "jit_add_1786016502112",
+    "jit_broadcast_in_dim_1786016332123",
+    "jit_broadcast_in_dim_1786016332168",
+    "jit_clip_1786016501760",
+    "jit_concatenate_1786016331104",
+    "jit_convert_element_type_1786016329238",
+    "jit_cos_1786016502010",
+    "jit_fold_in_1786016437309",
+    "jit_integer_pow_1786016501896",
+    "jit_iota_1786016332051",
+    "jit_multiply_1786016501928",
+    "jit_raw_generate_synthetic_data_1786016437080",
+    "jit_reshape_1786016332096",
+    "jit_subtract_1786016501853",
+    "jit_train_step_1786016384775",
+    "jit_train_step_1786016439336",
+    "jit_true_divide_1786016501808",
+    "module_0001.jit_convert_element_type.config.pbtxt",
+    "module_0003.jit__threefry_seed.config.pbtxt",
+    "module_0005.jit_concatenate.config.pbtxt",
+    "module_0007.jit__randint.config.pbtxt",
+    "module_0011.jit_iota.config.pbtxt",
+    "module_0013.jit_reshape.config.pbtxt",
+    "module_0015.jit_broadcast_in_dim.config.pbtxt",
+    "module_0017.jit_broadcast_in_dim.config.pbtxt",
+    "module_0021.jit_train_step.after_spmd_partitioner.txt",
+    "module_0021.jit_train_step.autotune_results.pbtxt",
+    "module_0021.jit_train_step.before_optimizations.txt",
+    "module_0021.jit_train_step.config.pbtxt",
+    "module_0021.jit_train_step.constants.ir-no-opt.ll",
+    "module_0021.jit_train_step.debug_options",
+    "module_0021.jit_train_step.gfx942_gpu_after_optimizations-buffer-assignment-values.txt",
+    "module_0021.jit_train_step.gfx942_gpu_after_optimizations-buffer-assignment.txt",
+    "module_0021.jit_train_step.gfx942_gpu_after_optimizations-live-range.txt",
+    "module_0021.jit_train_step.gfx942_gpu_after_optimizations-memory-usage-report.txt",
+    "module_0021.jit_train_step.gfx942_gpu_after_optimizations.txt",
+    "module_0021.jit_train_step.gpu_target_config.pbtxt",
+    "module_0021.jit_train_step.ir-no-opt.ll",
+    "module_0021.jit_train_step.ir-with-opt.ll",
+    "module_0021.jit_train_step.thunk_metadata.txt",
+    "module_0021.jit_train_step.thunk_sequence.txt",
+    "module_0142.jit_raw_generate_synthetic_data.config.pbtxt",
+    "module_0144.jit__multi_slice.config.pbtxt",
+    "module_0146.jit__multi_slice.config.pbtxt",
+    "module_0148.jit_fold_in.config.pbtxt",
+    "module_0151.jit_train_step.after_spmd_partitioner.txt",
+    "module_0151.jit_train_step.autotune_results.pbtxt",
+    "module_0151.jit_train_step.before_optimizations.txt",
+    "module_0151.jit_train_step.config.pbtxt",
+    "module_0151.jit_train_step.constants.ir-no-opt.ll",
+    "module_0151.jit_train_step.debug_options",
+    "module_0151.jit_train_step.gfx942_gpu_after_optimizations-buffer-assignment-values.txt",
+    "module_0151.jit_train_step.gfx942_gpu_after_optimizations-buffer-assignment.txt",
+    "module_0151.jit_train_step.gfx942_gpu_after_optimizations-live-range.txt",
+    "module_0151.jit_train_step.gfx942_gpu_after_optimizations-memory-usage-report.txt",
+    "module_0151.jit_train_step.gfx942_gpu_after_optimizations.txt",
+    "module_0151.jit_train_step.gpu_target_config.pbtxt",
+    "module_0151.jit_train_step.ir-no-opt.ll",
+    "module_0151.jit_train_step.ir-with-opt.ll",
+    "module_0151.jit_train_step.thunk_metadata.txt",
+    "module_0151.jit_train_step.thunk_sequence.txt",
+    "module_0272.jit_clip.config.pbtxt",
+    "module_0274.jit_true_divide.config.pbtxt",
+    "module_0276.jit_subtract.config.pbtxt",
+    "module_0278.jit_integer_pow.config.pbtxt",
+    "module_0280.jit_multiply.config.pbtxt",
+    "module_0282.jit_add.config.pbtxt",
+    "module_0284.jit_cos.config.pbtxt",
+    "module_0286.jit_add.config.pbtxt",
+    "module_0288.jit_add.config.pbtxt",
+    "module_0290.jit__where.config.pbtxt"
+  ],
+  "non_step_seconds": 122.66252906799316
+}

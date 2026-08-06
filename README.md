@@ -47,8 +47,17 @@ scripts/
 docs/
   plan.md                             stages, deliverables, the ladder, metadata, multi-node
   model-selection.md                  the memory probe series and the model decision
-runs/                                 one directory per run, gitignored
+runs/                                 one directory per run, selectively tracked
 ```
+
+`runs/` is tracked, because the HLO and the StableHLO are the point of the project. Two
+heavy and regenerable things are excluded, which takes a run from 19.7 MB to about 9 MB:
+LLVM IR (`*.ll`, 6.5 MB per run, recoverable by recompiling the tracked
+`before_optimizations` module) and the per-value buffer-assignment dump (2.5 MB, whose
+readable summaries are tracked). Profiler output is excluded up front as well, since a
+five-step XSpace capture on eight devices runs to 28 MB and belongs behind git-lfs. See
+`.gitignore` for the measured breakdown, and force-add anything a specific investigation
+needs.
 
 ## The device-count ladder
 
