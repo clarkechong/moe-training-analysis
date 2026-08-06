@@ -1,0 +1,40 @@
+# DeepSeek-V2-Lite pretraining step, 8x H100 SXM 80GB, single node.
+#
+# This is the primary config: the one the frozen StableHLO artifact is exported from,
+# and the only one whose numbers may be quoted across platforms. It is sized against
+# H100 because H100 is the smaller box and the frozen module has to be identical on both.
+#
+# Sizing is measured, not estimated. XLA's own memory report for this configuration on
+# gfx942 says 61 GiB peak against 79.6 GiB of usable H100 HBM. See
+# docs/model-selection.md for the probe series that produced that number and for why
+# the model is this one and not something larger.
+
+base_config: "common.yml"
+
+# Pulls src/maxtext/configs/models/deepseek2-16b.yml: 27 layers with the first dense,
+# emb_dim 2048, MLA with kv_lora_rank 512, 64 routed experts at top-6 plus 2 shared
+# experts, moe_mlp_dim 1408. Keys set by the model config win over keys set here, so
+# nothing architectural belongs in this file.
+model_name: "deepseek2-16b"
+
+run_name: "deepseek2-16b-h100"
+
+# 4 sequences per device at 4096 is 16384 tokens per device and a 131072-token global
+# batch. Chosen by bisecting the compiler's memory report rather than by estimate:
+#
+#   per_device_batch_size    peak, from the after_optimizations memory report
+#   2                        49.34 GiB
+#   4                        61 GiB      <- here, ~18 GiB of margin on H100
+#   8                        84.90 GiB   does not fit
+#
+# The margin is deliberate. A profiler capture, allocator fragmentation and the
+# collective scratch buffers all come out of it, and a config that fits with nothing to
+# spare fails on the run that matters.
+per_device_batch_size: 4
+
+# Keeps the attention dots and the flash context, recomputes the MLP. For a fine-grained
+# MoE the expert activations are the bulk of the footprint and the cheapest thing to
+# recompute. MaxText orders the policies fastest-to-slowest and highest-HBM-to-lowest as
+# minimal_with_context > minimal > save_dot_with_context_except_mlp > ... > full, so
+# this is the third rung down.
+remat_policy: "save_dot_with_context_except_mlp"

@@ -1,0 +1,32 @@
+# DeepSeek-V2-Lite pretraining step, 8x MI300X 192GiB, single node.
+#
+# This file is deliberately almost empty, and that is the design. The controlled
+# comparison only means anything if both platforms run the same model, the same
+# sharding, the same batch, the same remat policy and the same dispatch path, so every
+# one of those lives in the H100 config and is inherited here unchanged.
+#
+# The rule: nothing goes in this file unless the platform forces it, and anything that
+# does gets a comment saying what forced it and what it costs.
+
+base_config: "deepseek2-16b-h100.yml"
+
+run_name: "deepseek2-16b-mi300x"
+
+# Nothing else. Notes on what is *not* different, because each of these is a thing
+# somebody will assume needs changing:
+#
+#   attention: "cudnn_flash_te" is inherited verbatim. Despite the name it routes to
+#   AMD's Transformer Engine port here. Identical config string, different custom call
+#   target, and that one op is the only place the two frozen modules diverge.
+#
+#   The MoE dispatch block is inherited verbatim. sparse_matmul: false with
+#   capacity_factor 1.0 is what AMD's own Primus recipes select, so there is no
+#   AMD-specific override to make.
+#
+#   The parallelism block is inherited verbatim; ici_expert_parallelism: 8 is Primus's
+#   layout too.
+#
+#   per_device_batch_size and remat_policy are inherited verbatim even though this
+#   device has roughly 145 GiB spare where H100 has 18. Spending that headroom is a
+#   separate experiment, not a change to the controlled one: see
+#   deepseek2-16b-mi300x-headroom.yml.

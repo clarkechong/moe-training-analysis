@@ -1,0 +1,10 @@
+# Run directories hold HLO dumps, traces and raw sample series: tens of megabytes each
+# and growing. docs/plan.md says to decide the storage policy before the first commit
+# rather than after the repo becomes unclonable, so nothing here is tracked by default.
+# Promote individual artifacts deliberately, and put the large ones behind git-lfs or an
+# object store with the hashes recorded in git.
+runs/
+
+__pycache__/
+*.pyc
+.venv/

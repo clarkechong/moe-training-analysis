@@ -1,0 +1,31 @@
+# Qwen3-30B-A3B on 8x MI300X. MI300X ONLY, and not part of the controlled comparison.
+#
+# This was the intended primary workload until the memory report said otherwise. At
+# per-device batch 2 it peaks at 87.25 GiB and at batch 1 it still peaks at 79.32 GiB,
+# against 79.6 GiB of usable H100 HBM. It does not fit on 8x H100 at any batch size,
+# because the wall is the parameter and optimizer state rather than the activations:
+# the batch-independent footprint is roughly 71.4 GiB on its own.
+#
+# It fits here with room, so it is kept for two purposes:
+#
+#   1. As an MI300X-only workload, it is a legitimate demonstration of something the
+#      smaller box cannot run at all, which is a stronger form of the memory-headroom
+#      result than a larger batch is.
+#   2. Qwen3 is the architecture family phase two scales into. qwen3-235b-a22b is the
+#      same qwen3_moe decoder block with the same 128 experts at top-8, so this config
+#      is the single-node rung of that ladder. See docs/plan.md, "Follow-up: multi-node".
+#
+# Nothing measured here may be compared against an H100 number.
+
+base_config: "common.yml"
+
+model_name: "qwen3-30b-a3b"
+run_name: "qwen3-30b-a3b-mi300x"
+
+# Measured peak 87.25 GiB at this batch on gfx942, out of 192 GiB.
+per_device_batch_size: 2
+remat_policy: "save_dot_with_context_except_mlp"
+
+# Not set by qwen3-30b-a3b.yml, though qwen3-235b-a22b.yml sets 0.001. Inherited from
+# common.yml, noted here because the model config's silence is easy to misread as a
+# deliberate zero.

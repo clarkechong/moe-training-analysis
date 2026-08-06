@@ -1,0 +1,152 @@
+# Everything that is a decision about the *experiment* rather than about the model.
+#
+# The controlled comparison only means anything if both platforms run the same
+# parallelism, the same dispatch path, the same optimizer and the same data source, so
+# all of that lives here and is inherited by every config in this directory. A
+# per-platform file that overrides anything in this file is either a bug or needs a
+# comment saying what forced it.
+#
+# Derived from two published recipes rather than invented:
+#   - MaxText's NVIDIA MoE reference, src/maxtext/configs/gpu/models/mixtral_8x7b.yml
+#   - AMD's Primus recipe, examples/maxtext/configs/MI300X/qwen3_30B_A3B-pretrain.yaml
+#
+# Pinned against MaxText release/v26.5 @ a7c6c7e5.
+
+base_config: "base.yml"
+
+hardware: "gpu"
+
+# ---------------------------------------------------------------------------
+# Parallelism
+# ---------------------------------------------------------------------------
+# Eight-way expert parallelism on the single node: experts split intra-node over the
+# fast fabric, data parallelism added across nodes in phase two. This is AMD's published
+# layout and the standard frontier arrangement.
+#
+# Everything is sharded despite expert=8 consuming the whole mesh, because base.yml's
+# logical_axis_rules map 'exp' -> 'expert' for MoE weights and 'embed' ->
+# [fsdp, fsdp_transpose, tensor_transpose, context, expert] for attention and
+# embeddings. Nothing important ends up replicated.
+ici_expert_parallelism: 8
+ici_fsdp_parallelism: 1
+ici_data_parallelism: 1
+ici_tensor_parallelism: 1
+
+# Single node for phase one. Phase two sets dcn_data_parallelism: -1 and leaves the ici
+# block untouched; see docs/plan.md, "Follow-up: multi-node".
+dcn_data_parallelism: 1
+dcn_fsdp_parallelism: 1
+
+# ---------------------------------------------------------------------------
+# Sequence
+# ---------------------------------------------------------------------------
+# 4096 is the stage-one pretraining length for the models here. AMD's Primus recipe uses
+# 8192, which is their long-context stage. Per-device batch is a per-model decision,
+# because it is what gets tuned against the memory report.
+max_target_length: 4096
+gradient_accumulation_steps: 1
+scan_layers: true
+
+# ---------------------------------------------------------------------------
+# MoE dispatch
+# ---------------------------------------------------------------------------
+# The single most consequential setting in the project, so it is spelled out.
+#
+#   sparse_matmul: true,  megablox: true   -> MaxText's default. Selects a TPU Pallas
+#                                             grouped-GEMM kernel that runs in interpret
+#                                             mode on a GPU mesh, silently. Never use.
+#   sparse_matmul: true,  megablox: false  -> jax.lax.ragged_dot. Platform-general and
+#                                             very slow on ROCm today.
+#   sparse_matmul: false, capacity_factor > 0 -> dense one-hot dispatch at a fixed
+#                                             expert capacity, so tokens can be dropped.
+#   sparse_matmul: false, capacity_factor: -1 -> dense masked dispatch, dropless.
+#
+# Both vendors publish the third option: MaxText's NVIDIA mixtral recipe sets
+# megablox: false with capacity_factor 1.0, and AMD's Primus recipe sets
+# sparse_matmul: false, megablox: false, capacity_factor: 1. That agreement is why it is
+# the primary, rather than any performance judgement of our own.
+#
+# It does deviate from how these models were actually trained, which is dropless. The
+# dropless variants belong in the config matrix rather than being pretended away. Note
+# that gpt-oss is not free to choose: MaxText's validator rejects any capacity factor
+# for it and requires dropless dense matmul.
+sparse_matmul: false
+megablox: false
+capacity_factor: 1.0
+
+# Real MoE pretraining carries an auxiliary balance loss, and its absence changes the
+# routing distribution, which is one of the things we are here to measure.
+load_balance_loss_weight: 0.001
+
+# ---------------------------------------------------------------------------
+# Attention
+# ---------------------------------------------------------------------------
+# cudnn_flash_te routes to Transformer Engine, and despite the name it routes to AMD's
+# TE port on ROCm. This is the one op that is not portable: the config string is
+# identical, the emitted custom call target is not. That single op is where the two
+# frozen modules will differ, and docs/plan.md Stage 0 has the reasoning.
+#
+# It is also the only attention setting that runs on MI300X: dot_product asks for an
+# allocation far past HBM at these shapes and flash asks for more LDS than gfx942 has.
+#
+# max_segments_per_seq: 1 because synthetic data is one unpacked sequence per example.
+# MaxText's NVIDIA recipes use 32 for packed datasets; 1 is both correct here and the
+# value that keeps the two platforms' modules identical.
+attention: "cudnn_flash_te"
+max_segments_per_seq: 1
+
+# ---------------------------------------------------------------------------
+# Optimizer
+# ---------------------------------------------------------------------------
+# AdamW at MaxText's defaults, which already match common MoE pretraining practice.
+# mu_dtype inherits weight_dtype, so both moments are fp32.
+#
+# None of the numerical hyperparameters affect step time. They are set so the workload
+# is a plausible pretraining step rather than a shape-correct stand-in, and recorded so
+# nobody has to guess later.
+opt_type: "adamw"
+adam_b1: 0.9
+adam_b2: 0.95
+adam_eps: 1.e-8
+adam_weight_decay: 0.1
+gradient_clipping_threshold: 1.0
+learning_rate: 3.e-4
+warmup_steps_fraction: 0.01
+learning_rate_final_fraction: 0.1
+learning_rate_schedule_steps: 100000
+
+# ---------------------------------------------------------------------------
+# Data
+# ---------------------------------------------------------------------------
+# Synthetic for phase one. It removes the input pipeline from the measurement, which is
+# right for a study of the compiled step, and it means every step time here is an upper
+# bound on what the same config achieves with real data attached. Swapping to
+# dataset_type: hf with allenai/c4 is a listed follow-up.
+dataset_type: "synthetic"
+reuse_example_batch: 1
+
+# ---------------------------------------------------------------------------
+# Run mechanics
+# ---------------------------------------------------------------------------
+# Checkpointing off: it is a separate measurement with its own storage-dependent
+# variance and it does not belong inside a step-time number.
+enable_checkpointing: false
+async_checkpointing: false
+steps: 30
+
+# MaxText's own dump_hlo has to stay off: trainers/pre_train/train.py calls
+# gcs_utils.upload_dump() unconditionally when it is set, which constructs a GCS client
+# and dies with a credentials error anywhere outside Google Cloud. There is no
+# local-only mode. scripts/train.py drives --xla_dump_to directly instead, which is
+# better for us anyway: it emits the after_optimizations module, the autotune results,
+# the buffer assignment and the generated ISA, all of which are Stage 2 artifacts.
+dump_hlo: false
+
+# Profiler is driven from the launcher rather than pinned here, because the capture
+# window differs between a timing run and a trace run.
+profiler: ""
+skip_first_n_steps_for_profiler: 10
+profiler_steps: 5
+
+use_iota_embed: true
+enable_tensorboard: false

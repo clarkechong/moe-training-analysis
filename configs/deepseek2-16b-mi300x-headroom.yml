@@ -1,0 +1,31 @@
+# DeepSeek-V2-Lite on 8x MI300X, spending the memory the H100-sized config leaves on the
+# table. NOT part of the controlled comparison, and must never be quoted against an H100
+# number.
+#
+# The question it answers: MI300X advertises 192 GiB against H100's 80 GB. Does that
+# translate into anything a training run can feel, or is it headroom nobody can spend?
+#
+# Measured on gfx942, the controlled config peaks at 61 GiB, so there is roughly 145 GiB
+# per device unused here against 18 GiB on H100. This config spends the difference in
+# the two places it can go: a larger per-device batch, and a remat policy that
+# recomputes less.
+#
+# The result to report is not "MI300X has more memory", which is a data sheet fact. It
+# is the step-time-per-token delta between this config and the controlled one on the
+# same hardware, which is the only form in which the extra HBM is worth anything.
+
+base_config: "deepseek2-16b-mi300x.yml"
+
+run_name: "deepseek2-16b-mi300x-headroom"
+
+# Measured: batch 8 peaks at 84.90 GiB with the H100 remat policy, so there is room to
+# go well past this. The slope from the probe series is about 5.9 GiB per unit of
+# per-device batch, which puts batch 16 near 130 GiB before the remat change below.
+# Bisect it on hardware and record the largest value that runs, because "the largest
+# batch that fits" is one of the numbers this experiment exists to produce.
+per_device_batch_size: 16
+
+# One rung up MaxText's ladder from the controlled config: 'minimal' saves everything
+# except the flash context, so the MoE MLP activations that the H100 config recomputes
+# are kept instead. This is AMD's own Primus setting and it is unavailable at 80 GB.
+remat_policy: "minimal"
