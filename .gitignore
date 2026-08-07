@@ -46,20 +46,39 @@
 # side does not, and any diff of the two has to account for that rather than assume the
 # ROCm dump was empty.
 
-# --- excluded: profiler output ---
-# Two pass-1 XPlane captures exist so far (runs/*-prof), at 15.3 MB of xplane.pb plus
-# 5.2 MB of trace.json.gz for five steps on eight devices at only five layers. A
-# full-depth capture will be several times that, and rocprofv3's SQLite is larger again.
-# These belong in git-lfs or an object store with the hash recorded in git, per
-# docs/plan.md.
+# --- deliberately NOT excluded: XPlane captures, WITH A BUDGET ---
+# The XSpace proto and the Perfetto trace are tracked, because the pass-1 analysis is built
+# on them and a capture you cannot reread is a capture you will retake. Measured, for the
+# two captures that exist (5 profiled steps, 5 layers):
 #
+#   14.6 MB  8-device xplane.pb        4.96 MB  8-device trace.json.gz
+#    8.9 MB  4-device xplane.pb        2.51 MB  4-device trace.json.gz
+#   31 MB total, against ~103 MB for everything else tracked
+#
+# THE GROWTH IS THE RISK, NOT THE CURRENT SIZE. Capture size scales with event count, so
+# with depth and device count. Those numbers are 5-layer ladder runs; the same capture at
+# 27 layers is roughly 5.4x the kernels per step, which projects to about 79 MB of
+# xplane.pb plus 27 MB of trace for ONE run. Two of those, on two platforms, doubles the
+# repository. And neither format delta-compresses: the proto is binary and the trace is
+# already gzipped, so every re-capture is a full new blob in history forever.
+#
+# So the rule is a budget rather than a blanket allow:
+#   - Ladder captures (5 to 10 layers) are cheap. Commit them.
+#   - Full-depth captures are not. Keep them out, or put them behind git-lfs, and record
+#     the hash in the run's metadata. git rm --cached is the fix if one slips in.
+#   - Keep profiler_steps at 3 to 5, per docs/plan.md. Five is the current setting and
+#     three would cut roughly 40%.
+#
+# trace.json.gz is a derived view of xplane.pb and XProf can regenerate it, so it is the
+# first thing to drop if the budget gets tight. It is kept because it opens directly in
+# Perfetto with no conversion step, which is worth 7 MB today.
+
+# --- excluded: profiler output that is large, derived, or vendor-specific ---
 # The list is deliberately wider than what has actually appeared. XProf writes its derived
 # protos only when the converters run, so a capture taken through the XProf UI or through
 # --xla_gpu_dump_xspace_to lands several files that MaxText's profiler: xplane never
 # produced here. Excluding them up front costs nothing and stops the first capture that
 # does produce them from committing hundreds of megabytes.
-*xplane.pb
-*trace.json.gz
 *.memory_profile.json.gz
 *hlo_proto.pb
 *op_stats*.pb
@@ -94,8 +113,9 @@ events.out.tfevents.*
 # --- excluded: HLO for archived runs ---
 # runs/archive/ holds probes, negative A/B results and superseded runs. Their numbers are
 # the evidence and their modules are not: keeping full dumps for all 21 of them costs
-# 175 MB against 61 MB for every primary run combined, which is the wrong ratio for
-# material that exists to record that something made no difference.
+# 175 MB, against 96 MB for every primary run combined, which is the wrong ratio for
+# material that exists to record that something made no difference. Excluding them takes
+# the archive to 7 MB and the whole tree to about 103 MB.
 #
 # Two exceptions are kept because docs/runs.md cites them directly: the DebugOptions
 # proto, which is what proves the NVIDIA flag recipe actually applied rather than being

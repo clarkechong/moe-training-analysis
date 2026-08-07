@@ -14,6 +14,28 @@ MI300X side is re-run on v26.6. The one thing that *is* safely comparable is the
 each platform's own curve across device count and depth, because each curve is internally
 consistent.
 
+## Naming
+
+```
+20260806-181928-h100-27L-8gpu-mt26.6
+└──────┬──────┘ └─┬─┘ └┬┘ └─┬┘ └──┬─┘
+  UTC timestamp   │    │    │     └─ MaxText tree: mt26.5, mt26.6, or
+                  │    │    │        mtcontainer (the image's own stale tree)
+                  │    │    └─ devices in the mesh (expert-parallel degree)
+                  │    └─ decoder layers: 5, 10, 15, 20 or 27
+                  └─ platform: h100 or mi300x
+```
+
+Optional trailing variant marks what makes the run different: `-combine`, `-xplane`,
+`-sweep`, `-nvrecipe`, `-batch2`, `-nccl-*`, `-probe*`.
+
+The timestamp is the stable key. Directories were renamed after the fact for legibility,
+so the `run_id` recorded inside each `results.json` and `metadata.json` is the original
+tag; the timestamp prefix is unchanged and matches.
+
+Two things the name deliberately does not encode, because they are constant across every
+run here: `per_device_batch_size: 4` and sequence length 4096.
+
 ## How the H100 runs were produced
 
 Everything ran on `rocm-ccs-aus-d03-13`, 8x H100 80GB HBM3, driver 590.48.01 / CUDA 13.1,
@@ -54,31 +76,37 @@ directory is absent rather than creating it — `NOT_FOUND: Failed to get config
 out of 11 instructions`. ROCm never exercises this path. Disabling the cache also gives a
 genuinely cold compile, which is what we want to measure.
 
+The depth-sweep runs (`-sweep`) come from `configs/tier-8gpu.yml` with
+`--set override_model_config=true --set base_num_decoder_layers=N`, because MaxText
+resolves configuration as `merge(base_yml_chain, model_config, cli_overrides)` and an
+architectural key set in a base config is silently overwritten by the model config.
+
 MaxText trees live outside this repo: `~/work/maxtext` at `a7c6c7e5` (ROCm
 `release/v26.5`) and `~/work/maxtext-v26.6` at `59a87dca` (ROCm `release/v26.6`, a git
 worktree sharing the first one's object store).
 
 ## Primary runs
 
-### MI300X reference (MaxText v26.5, `rocm/jax-training:maxtext-v26.5`)
+### MI300X reference, MaxText v26.5
 
-Pre-existing, and the baseline everything else is read against.
+Pre-existing, and the baseline everything else is read against. Ran in
+`rocm/jax-training:maxtext-v26.5`.
 
-| Run | Config | Step | TFLOP/s/dev | MFU |
-|---|---|---|---|---|
-| `20260806-113833-deepseek2-16b-mi300x` | 27 layers, 8 GPU | 1850 ms | 145.4 | 12.2% |
-| `20260806-152219-tier-1gpu-verify` | 5 layers, 1 GPU | 381 ms | 174.4 | 17.1% |
-| `20260806-152445-tier-4gpu-verify` | 5 layers, 4 GPU | 430 ms | 154.3 | 14.5% |
-| `20260806-152803-tier-8gpu-verify` | 5 layers, 8 GPU | 399 ms | 166.3 | 14.0% |
+| Run | Step | TFLOP/s/dev | MFU |
+|---|---|---|---|
+| `20260806-113833-mi300x-27L-8gpu-mt26.5` | 1850 ms | 145.4 | 12.2% |
+| `20260806-152219-mi300x-5L-1gpu-mt26.5` | 381 ms | 174.4 | 17.1% |
+| `20260806-152445-mi300x-5L-4gpu-mt26.5` | 430 ms | 154.3 | 14.5% |
+| `20260806-152803-mi300x-5L-8gpu-mt26.5` | 399 ms | 166.3 | 14.0% |
 
 ### H100 on MaxText v26.6 — the current result set
 
-| Run | Config | Step | TFLOP/s/dev | MFU |
-|---|---|---|---|---|
-| `20260806-181544-tier1-v266` | 5 layers, 1 GPU | 284 ms | 234.4 | 23.7% |
-| `20260806-181729-tier4-v266` | 5 layers, 4 GPU | 272 ms | 244.5 | 24.7% |
-| `20260806-181251-tier8-v266` | 5 layers, 8 GPU | 474 ms | 141.5 | 14.3% |
-| `20260806-181928-deepseek2-16b-h100-v266` | 27 layers, 8 GPU | 4364 ms | 61.6 | 6.2% |
+| Run | Step | TFLOP/s/dev | MFU |
+|---|---|---|---|
+| `20260806-181544-h100-5L-1gpu-mt26.6` | 284 ms | 234.4 | 23.7% |
+| `20260806-181729-h100-5L-4gpu-mt26.6` | 272 ms | 244.5 | 24.7% |
+| `20260806-181251-h100-5L-8gpu-mt26.6` | 474 ms | 141.5 | 14.3% |
+| `20260806-181928-h100-27L-8gpu-mt26.6` | 4364 ms | 61.6 | 6.2% |
 
 Read against the MI300X ladder and **normalised against each part's own roofline**, which
 is the rule `plan.md` insists on: H100 is 1.39x more efficient at one device, 1.71x at
@@ -90,17 +118,17 @@ The 27-layer config is the one genuine deficit: 6.2% MFU against 12.2%.
 
 ### The depth sweep — where the 27-layer deficit comes from
 
-8 GPUs, v26.6, `override_model_config=true base_num_decoder_layers=N`. The 5-layer point
-is `tier8-v266` above; the 27-layer point reproduces `deepseek2-16b-h100-v266` through a
-different config path and lands within 2%, which is a useful cross-check.
+The 5-layer point is `20260806-181251-h100-5L-8gpu-mt26.6` above. The 27-layer point
+reproduces `...-181928-h100-27L-8gpu-mt26.6` through a different config path and lands
+within 2%, which is a useful cross-check.
 
-| Run | Layers | Step | TFLOP/s/dev | ms/layer | Est. memory |
-|---|---|---|---|---|---|
-| (`tier8-v266`) | 5 | 474 ms | 141.5 | 94.8 | 20.8 GB |
-| `20260806-191929-depth10` | 10 | 1378 ms | 81.6 | 137.8 | 29.7 GB |
-| `20260806-192144-depth15` | 15 | 2546 ms | 62.2 | 169.7 | 39.1 GB |
-| `20260806-192416-depth20` | 20 | 3200 ms | 63.9 | 160.0 | 48.0 GB |
-| `20260806-192657-depth27` | 27 | 4446 ms | 60.5 | 164.6 | 60.6 GB |
+| Run | Step | TFLOP/s/dev | ms/layer | Est. memory |
+|---|---|---|---|---|
+| (`...-181251-h100-5L-8gpu-mt26.6`) | 474 ms | 141.5 | 94.8 | 20.8 GB |
+| `20260806-191929-h100-10L-8gpu-mt26.6-sweep` | 1378 ms | 81.6 | 137.8 | 29.7 GB |
+| `20260806-192144-h100-15L-8gpu-mt26.6-sweep` | 2546 ms | 62.2 | 169.7 | 39.1 GB |
+| `20260806-192416-h100-20L-8gpu-mt26.6-sweep` | 3200 ms | 63.9 | 160.0 | 48.0 GB |
+| `20260806-192657-h100-27L-8gpu-mt26.6-sweep` | 4446 ms | 60.5 | 164.6 | 60.6 GB |
 
 **This is the most useful result in the set.** Efficiency does not decay smoothly with
 depth, it falls off a cliff between 5 and 15 layers and then flattens completely: beyond
@@ -110,9 +138,9 @@ is not an out-of-memory effect. A threshold at half of capacity is the signature
 scheduler or allocator heuristic with a budget fraction.
 
 Note this also invalidates an earlier conclusion drawn from
-`archive/*-ds16b-v266-bs2`: halving the batch at 27 layers left efficiency flat, which
-looked like memory being ruled out, but it only moved the footprint from 61 to 49 GB and
-never crossed back over the knee.
+`archive/...-182350-h100-27L-8gpu-mt26.6-batch2`: halving the batch at 27 layers left
+efficiency flat, which looked like memory being ruled out, but it only moved the footprint
+from 61 to 49 GB and never crossed back over the knee.
 
 ### MaxText version evidence
 
@@ -122,32 +150,32 @@ commit-dated 2026-06-23. Roughly two months and 745 commits apart, with `moe.py`
 differing by 1401 lines. Use commit dates, not author dates, which are misleading on
 these branches.
 
-| Run | MaxText | Step | TFLOP/s | Module |
-|---|---|---|---|---|
-| `20260806-165024-deepseek2-16b-h100` | container `083293fc` | 7148 ms | 37.6 | 26 all-gather, **2 all-to-all**, 68.87 GiB |
-| `20260806-170542-deepseek2-16b-h100-combined` | v26.5 `a7c6c7e5` | 4162 ms | 64.6 | 6 all-gather, **0 all-to-all**, 61.12 GiB |
-| `20260806-171835-tier-8gpu-h100` | v26.5, 5 layers 8 GPU | 680 ms | 97.7 | — |
+| Run | Step | TFLOP/s | Module |
+|---|---|---|---|
+| `20260806-165024-h100-27L-8gpu-mtcontainer` | 7148 ms | 37.6 | 26 all-gather, **2 all-to-all**, 68.87 GiB |
+| `20260806-170542-h100-27L-8gpu-mt26.5-combine` | 4162 ms | 64.6 | 6 all-gather, **0 all-to-all**, 61.12 GiB |
+| `20260806-171835-h100-5L-8gpu-mt26.5` | 680 ms | 97.7 | — |
 
 The container tree emits an all-to-all where the pinned tree does not, and `plan.md`
 establishes that this configuration contains none. The two were never the same workload.
-The `-combined` run additionally carries the 8 GiB collective-combine thresholds, which is
+The `-combine` run additionally carries the 8 GiB collective-combine thresholds, which is
 what brings its all-gather count to 6 and matches MI300X structurally: same collectives,
 same expert GEMM shapes, and 61.12 GiB peak against the 61.19 GiB predicted from the
 MI300X buffer assignment. **That agreement validates the config sizing across platforms**
 and is the strongest single piece of evidence that `deepseek2-16b-h100.yml` is correctly
 sized.
 
-`tier-8gpu-h100` is kept as the v26.5 counterpart of `tier8-v266`: 680 ms against 474 ms
-is the MaxText version's effect on that rung in isolation.
+`...-171835-h100-5L-8gpu-mt26.5` is kept as the v26.5 counterpart of the v26.6 8-GPU rung:
+680 ms against 474 ms is the MaxText version's effect on that rung in isolation.
 
 ### XPlane captures
 
 v26.5, 5 layers, 5 profiled steps. The only traces taken so far.
 
-| Run | Devices | Collective | Compute | Concurrency |
-|---|---|---|---|---|
-| `20260806-173013-tier-4gpu-h100-prof` | 4 | 105 ms (6.7%) | 1469 ms | 1.20x |
-| `20260806-172757-tier-8gpu-h100-prof` | 8 | 855 ms (22.5%) | 2938 ms | 1.11x |
+| Run | Collective | Compute | Concurrency |
+|---|---|---|---|
+| `20260806-173013-h100-5L-4gpu-mt26.5-xplane` | 105 ms (6.7%) | 1469 ms | 1.20x |
+| `20260806-172757-h100-5L-8gpu-mt26.5-xplane` | 855 ms (22.5%) | 2938 ms | 1.11x |
 
 Collective time grows 8.1x from 4 to 8 devices while the launch count is flat (140 to
 135), so each collective costs more rather than there being more of them, and all of it is
@@ -156,45 +184,58 @@ launch counts — `reduce_sum` goes from 1.2 ms to 118.3 ms across the same 85 l
 which is SM contention from spin-waiting LL kernels rather than any change to those
 kernels. Overlap degrades exactly when there is more to hide.
 
+Both the `xplane.pb` and the `trace.json.gz` are tracked in git, 31 MB for the pair of
+captures. `.gitignore` records the budget: ladder captures are cheap enough to commit, a
+27-layer capture is projected at ~106 MB and should stay out or go behind git-lfs.
+
 Parse them with `gpu-profiling/tools/parse_xplane.py`, which needs pandas and so is
-easiest to run inside the container.
+easiest to run inside the container. The `trace.json.gz` beside each `xplane.pb` opens
+directly in Perfetto and its kernel events carry `hlo_op`, `correlation_id` and a
+`kernel_details` string with registers, shared memory, grid/block and occupancy — the
+fields `plan.md` notes XProf leaves at zero on ROCm.
+
+**One caution if you build a per-stage breakdown from these.** Two extraction paths over
+the same trace disagreed threefold on collective share, 22.5% against 70%, because async
+collective spans and exclusive kernel time are easy to conflate. Whatever the pyramid is
+built from, it needs one canonical extraction script rather than ad-hoc queries.
 
 ## Archived runs
 
-Kept because each one closes a door.
+Kept because each one closes a door. Names below are timestamps plus the distinguishing
+suffix; all live under `runs/archive/`.
 
 ### Environment probes
 
 | Run | Purpose | Outcome |
 |---|---|---|
-| `164329-...-probe` | first attempt | Failed: `jax_cache_dir` under a propagated `HOME` |
-| `164524-...-probe` | with `HOME=/root` | Failed the same way; the cache dir itself is the problem |
-| `164702-...-probe` | with `jax_cache_dir=""` | Compiled and ran 1 step, 68.87 GiB peak. Established the config fits |
+| `164329-...-probe1-failed` | first attempt | Failed: `jax_cache_dir` under a propagated `HOME` |
+| `164524-...-probe2-failed` | with `HOME=/root` | Failed the same way; the cache dir itself is the problem |
+| `164702-...-probe3-1step` | with `jax_cache_dir=""` | Compiled and ran 1 step, 68.87 GiB peak. Established the config fits |
 
 ### Flag and library A/B tests, all negative
 
 | Run | Tested | Result |
 |---|---|---|
-| `165557-...-cmdbuf` | command buffers at NVIDIA default vs disabled | 7171 vs 7148 ms. **Unverified**: the flag never appears in the dumped `debug_options`, and as a repeated field, cleared is indistinguishable from default. Treat as inconclusive |
-| `173434-tier8-baseline` | control for the NCCL tests | 678 ms |
-| `173645-tier8-proto_simple` | `NCCL_PROTO=Simple` | 703 ms, slightly worse |
-| `173854-tier8-algo_nvls` | `NCCL_ALGO=NVLS` | 703 ms, slightly worse |
-| `172203-...-nccldbg` | `NCCL_DEBUG=INFO` at 8 GPUs | NVLS multicast available on all 8 devices, rings connected, single node. Fabric is healthy |
-| `184517` / `191103-ds16b-v266-recipe` | MaxText's full 13-flag NVIDIA recipe | 4306 and 4458 ms vs 4364 stock. No help. Flags verified applied, including `while_loop_double_buffering` |
-| `184746` / `191325-...-recipe-noremat` | same, minus `--xla_disable_hlo_passes=rematerialization` | 4646 and 4588 ms. No help |
-| `193134-depth27-slop95` | `--xla_gpu_memory_limit_slop_factor=95`, a flag MI300X has and H100 does not | 4384 vs 4446 ms. No help |
+| `165557-...-cmdbuf-default` | command buffers at NVIDIA default vs disabled | 7171 vs 7148 ms. **Unverified**: the flag never appears in the dumped `debug_options`, and as a repeated field, cleared is indistinguishable from default. Treat as inconclusive |
+| `173434-...-nccl-control` | control for the NCCL tests | 678 ms |
+| `173645-...-nccl-proto-simple` | `NCCL_PROTO=Simple` | 703 ms, slightly worse |
+| `173854-...-nccl-algo-nvls` | `NCCL_ALGO=NVLS` | 703 ms, slightly worse |
+| `172203-...-nccldebug` | `NCCL_DEBUG=INFO` at 8 GPUs | NVLS multicast available on all 8 devices, rings connected, single node. Fabric is healthy |
+| `184517-...-nvrecipe` / `191103-...-nvrecipe` | MaxText's full 13-flag NVIDIA recipe | 4306 and 4458 ms vs 4364 stock. No help. Flags verified applied, including `while_loop_double_buffering` |
+| `184746-...-nvrecipe-keepremat` / `191325-...-nvrecipe-keepremat` | same, minus `--xla_disable_hlo_passes=rematerialization` | 4646 and 4588 ms. No help |
+| `193134-...-sweep-slop95` | `--xla_gpu_memory_limit_slop_factor=95`, a flag MI300X has and H100 does not | 4384 vs 4446 ms. No help |
 
-The two recipe runs are duplicated because the first `srun` hit a transient SLURM
+The `nvrecipe` pair is duplicated because the first `srun` hit a transient SLURM
 `can't find address` error and was retried; both executions completed. The pairs agree to
 3.5%, which doubles as a repeatability check.
 
 ### Collective combining
 
-| Run | Config | Result |
-|---|---|---|
-| `175624-tier8-base2` | 8 GPU control | 797 ms |
-| `175836-tier8-combine` | 8 GPU, 8 GiB thresholds | 660 ms, **17% better** |
-| `180051-tier4-combine` | 4 GPU, 8 GiB thresholds | 276 ms, unchanged from 275 |
+| Run | Result |
+|---|---|
+| `175624-...-combine-control` | 8 GPU control, 797 ms |
+| `175836-...-combine` | 8 GPU with 8 GiB thresholds, 660 ms, **17% better** |
+| `180051-...-combine` (4 GPU) | 276 ms, unchanged from 275 |
 
 Combining helps only at 8 devices, which is consistent with the small-message latency
 penalty at higher participant counts. It is the largest single flag effect measured, and
@@ -204,11 +245,14 @@ MI300X had it from the start while H100 did not.
 
 | Run | Why archived |
 |---|---|
-| `170119-...-pinned` | First pinned-source run, 4243 ms. `-combined` supersedes it |
-| `171437-tier-1gpu-h100` | v26.5, 286 ms. v26.6 gives 284 ms; the version does not matter at this rung |
-| `171625-tier-4gpu-h100` | v26.5, 275 ms. v26.6 gives 272 ms; same |
-| `182350-ds16b-v266-bs2` | `per_device_batch_size=2`, 2096 ms at 64.2 TFLOP/s. Intended to test memory pressure; the depth sweep later showed 49 GB is still past the knee, so it tested the wrong side of the threshold |
-| `182555-ds16b-v266-mem98` | Interrupted, no `results.json` |
+| `170119-h100-27L-8gpu-mt26.5` | First pinned-source run, 4243 ms, without combine thresholds. The `-combine` run supersedes it |
+| `171437-h100-5L-1gpu-mt26.5` | 286 ms. v26.6 gives 284 ms; the version does not matter at this rung |
+| `171625-h100-5L-4gpu-mt26.5` | 275 ms. v26.6 gives 272 ms; same |
+| `182350-...-batch2` | `per_device_batch_size=2`, 2096 ms at 64.2 TFLOP/s. Intended to test memory pressure; the depth sweep later showed 49 GB is still past the knee, so it tested the wrong side of the threshold |
+| `182555-...-memfrac98-interrupted` | Interrupted, no `results.json` |
+
+Their HLO is excluded by `.gitignore`, except the `debug_options` proto and the
+memory-usage report, which are the two artifacts cited above.
 
 ## What is not established
 
@@ -217,11 +261,18 @@ MI300X had it from the start while H100 did not.
   `enable_triton_gemm: false`, 8 GiB combine thresholds and
   `memory_limit_slop_factor=95`. H100 runs stock XLA plus the latency-hiding scheduler.
   Neither is a tuned frontier configuration; they are tuned in opposite directions, H100
-  on codegen and MI300X on collectives. Worth noting that MaxText's own NVIDIA recipe also
-  sets `enable_triton_gemm=false` and disables command buffers, so those two AMD choices
-  are not AMD-specific quirks. `autotune_level: 0` appears in neither vendor's recipe.
+  on codegen and MI300X on collectives. One measured consequence: H100 sent 112 dots
+  through Triton GEMM fusions against MI300X's 13, because MI300X disables Triton. Worth
+  noting that MaxText's own NVIDIA recipe also sets `enable_triton_gemm=false` and
+  disables command buffers, so those two AMD choices are not AMD-specific quirks.
+  `autotune_level: 0` appears in neither vendor's recipe.
 - **The jaxlib builds necessarily differ**, `0.10.0+rocm7.14.0` against a 0.10.0 CUDA dev
   build. Unavoidable, but it is not "the same XLA".
+- **Dependencies were never resolved for the tree we ran.** We used `PYTHONPATH`
+  shadowing rather than `uv pip install -e .`, so the container's April-resolved packages
+  served an August checkout and no `uv pip check` ever ran. One violation is known:
+  v26.6 wants `orbax-checkpoint>=0.12.1` and the container has 0.11.39. Checkpointing is
+  disabled, so it should not touch the measured step.
 - **The mechanism behind the depth knee is unidentified.** Excluded by measurement:
   MaxText version, the full NVIDIA flag recipe, `memory_limit_slop_factor`, batch size,
   collective combining, NCCL algorithm and protocol, fabric bandwidth, NUMA placement,
@@ -237,7 +288,10 @@ MI300X had it from the start while H100 did not.
    making this an H100-capacity-driven scheduling effect; or it may show one at
    proportionally higher depth, making it general XLA behaviour and a much more
    interesting upstream finding.
-2. **XPlane at depth 10 versus depth 20**, either side of the knee, on both platforms.
-   Whether the plateau coincides with overlap collapsing is directly readable from the
-   traces, and this repository has no v26.6 captures yet.
+2. **XPlane at 10 and 20 layers**, either side of the knee, on both platforms. Whether the
+   plateau coincides with overlap collapsing is directly readable from the traces, and
+   there are no v26.6 captures yet.
 3. **Re-run the MI300X reference on v26.6** so the primary tables become comparable.
+4. **Nsight Systems on the 27-layer config.** Never run. It traces the CUDA API, allocator
+   calls and synchronisation, which XPlane attributes poorly, and those are exactly where
+   a memory-threshold effect would show itself.

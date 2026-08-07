@@ -52,14 +52,69 @@ runs/                                 one directory per run, selectively tracked
   archive/                            probes, negative A/B results, superseded runs
 ```
 
+### Run naming
+
+```
+20260806-181928-h100-27L-8gpu-mt26.6
+└──────┬──────┘ └─┬─┘ └┬┘ └─┬┘ └──┬─┘
+  UTC timestamp   │    │    │     └─ MaxText tree: mt26.5, mt26.6, or mtcontainer
+                  │    │    └─ devices in the mesh (expert-parallel degree)
+                  │    └─ decoder layers: 5, 10, 15, 20 or 27
+                  └─ platform: h100 or mi300x
+```
+
+Per-device batch is 4 and sequence length 4096 in every run, so neither appears in the
+name. A trailing variant marks what makes a run different: `-combine`, `-xplane`,
+`-sweep`, `-nvrecipe`, `-batch2`, `-nccl-*`, `-probe*`. The timestamp is the stable key —
+directories were renamed for legibility after the fact, so `run_id` inside each
+`results.json` still carries the original tag while the timestamp matches.
+
+### What is in runs/
+
+Four sets. Everything else is in `runs/archive/`, and
+[docs/runs.md](docs/runs.md) covers those too.
+
+| Run | What it is for |
+|---|---|
+| **MI300X baseline, v26.5** — the reference every H100 number is read against | |
+| `...-113833-mi300x-27L-8gpu-mt26.5` | Full-depth reference. 1850 ms, 145.4 TFLOP/s, 12.2% MFU |
+| `...-152219-mi300x-5L-1gpu-mt26.5` | Ladder control: no collectives at all, so any gap here is codegen |
+| `...-152445-mi300x-5L-4gpu-mt26.5` | Ladder: the cost of introducing collectives |
+| `...-152803-mi300x-5L-8gpu-mt26.5` | Ladder: how that cost scales to the full baseboard |
+| **H100 on v26.6** — the current result set, and the only H100 numbers worth quoting | |
+| `...-181544-h100-5L-1gpu-mt26.6` | Ladder control. 23.7% MFU, 1.39x MI300X's efficiency |
+| `...-181729-h100-5L-4gpu-mt26.6` | Ladder. 24.7% MFU, 1.71x MI300X |
+| `...-181251-h100-5L-8gpu-mt26.6` | Ladder. 14.3% MFU, parity with MI300X. Doubles as the 5-layer point of the depth sweep |
+| `...-181928-h100-27L-8gpu-mt26.6` | Full depth. 6.2% MFU against MI300X's 12.2% — the one real deficit |
+| **Depth sweep, H100 v26.6** — locates that deficit as a threshold, not a slope | |
+| `...-191929-h100-10L-8gpu-mt26.6-sweep` | 81.6 TFLOP/s at 29.7 GB per device |
+| `...-192144-h100-15L-8gpu-mt26.6-sweep` | 62.2 TFLOP/s at 39.1 GB — efficiency has already collapsed |
+| `...-192416-h100-20L-8gpu-mt26.6-sweep` | 63.9 TFLOP/s at 48.0 GB — flat from here on |
+| `...-192657-h100-27L-8gpu-mt26.6-sweep` | 60.5 TFLOP/s at 60.6 GB. Cross-checks the full-depth run via a different config path |
+| **Evidence runs** — kept because a claim in docs/ rests on them | |
+| `...-165024-h100-27L-8gpu-mtcontainer` | The container's own 2-month-old MaxText. Emits 2 all-to-alls this config should not contain, which is why the tree is pinned |
+| `...-170542-h100-27L-8gpu-mt26.5-combine` | Structurally matched to MI300X: same collectives, same expert GEMM shapes, 61.12 GiB against the 61.19 GiB predicted. Validates the config sizing |
+| `...-171835-h100-5L-8gpu-mt26.5` | The v26.5 counterpart of the 8-GPU rung. 680 ms against 474 ms isolates the MaxText version's effect |
+| `...-172757-h100-5L-8gpu-mt26.5-xplane` | Only 8-device trace. Collectives 22.5% of device time, concurrency 1.11x |
+| `...-173013-h100-5L-4gpu-mt26.5-xplane` | Only 4-device trace. Collectives 6.7%, concurrency 1.20x. The pair is what showed overlap degrading with device count |
+
 `runs/` is tracked, because the HLO and the StableHLO are the point of the project. Two
-heavy and regenerable things are excluded, which takes a run from 19.7 MB to about 9 MB:
-LLVM IR (`*.ll`, 6.5 MB per run, recoverable by recompiling the tracked
-`before_optimizations` module) and the per-value buffer-assignment dump (2.5 MB, whose
-readable summaries are tracked). Profiler output is excluded up front as well, since a
-five-step XSpace capture on eight devices runs to 28 MB and belongs behind git-lfs. See
-`.gitignore` for the measured breakdown, and force-add anything a specific investigation
-needs.
+heavy and regenerable things are excluded, which takes a ROCm ladder run from 19.7 MB to
+10.7 MB and a full-depth CUDA run from 31.7 MB to 13.8 MB: LLVM IR (`*.ll`, the single
+biggest item, recoverable by recompiling the tracked `before_optimizations` module) and the
+per-value buffer-assignment dump (whose readable summaries are tracked).
+
+**XPlane captures are tracked**, both the `xplane.pb` and the `trace.json.gz`, because the
+pass-1 analysis is built on them. The two that exist cost 31 MB, which is affordable
+against ~103 MB for everything else. The growth is the thing to watch rather than the
+current size: those are 5-layer ladder captures, and the same capture at 27 layers projects
+to roughly 79 MB of proto plus 27 MB of trace for a single run. Neither format
+delta-compresses, so every re-capture is a full blob in history forever. `.gitignore`
+states the budget — commit ladder captures, keep full-depth ones out or behind git-lfs.
+
+Vendor profiler output stays excluded: `.nsys-rep`, `.ncu-rep`, `.rocpd`, `.sqlite` and
+XProf's derived protos. See `.gitignore` for the measured breakdown, and force-add anything
+a specific investigation needs.
 
 ## The device-count ladder
 
