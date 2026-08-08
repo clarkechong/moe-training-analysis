@@ -1,0 +1,442 @@
+{
+  "host": "rocm-ccs-aus-d03-13.adc.amd.com",
+  "inventory": [
+    {
+      "index": 0,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654723024329",
+      "uuid": "GPU-4d586235-0574-4e4e-3266-689f13e0029d",
+      "pci": "00000000:0A:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654723024344",
+      "uuid": "GPU-6782b682-46b0-a9a3-9ea3-76951e6365e5",
+      "pci": "00000000:18:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654823035455",
+      "uuid": "GPU-9e6194fa-b245-d50e-1f02-4c6b5de5e675",
+      "pci": "00000000:3C:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654723033263",
+      "uuid": "GPU-a1167405-d034-6f5e-8042-0767b26ad4a8",
+      "pci": "00000000:45:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 4,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654723042003",
+      "uuid": "GPU-c2b0eea4-9b52-5e62-78d3-321aaf8b63bb",
+      "pci": "00000000:87:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 5,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654823060130",
+      "uuid": "GPU-4d117b33-80d0-bc6e-f61e-75593af924a3",
+      "pci": "00000000:90:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 6,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654723042576",
+      "uuid": "GPU-8513817f-c191-1075-3d39-61db5c87a9a4",
+      "pci": "00000000:B9:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    },
+    {
+      "index": 7,
+      "name": "NVIDIA H100 80GB HBM3",
+      "serial": "1654723041174",
+      "uuid": "GPU-ee0518f1-5e6e-a71f-bb75-a15dd46f69f1",
+      "pci": "00000000:C2:00.0",
+      "power_limit_w": "700.00",
+      "max_sm_mhz": "1980"
+    }
+  ],
+  "args": {
+    "gpus": null,
+    "size": 8192,
+    "iters": 12000,
+    "warmup": 20,
+    "dtype": "bf16",
+    "passes": 2,
+    "tolerance": 0.85,
+    "idle_settle": 20.0,
+    "json": "/root/work/moe-training-analysis/gpu6-evidence.json",
+    "worker": false
+  },
+  "idle": {
+    "0": {
+      "sclk": 345.0,
+      "temp": 38.0,
+      "power": 100.64,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "1": {
+      "sclk": 345.0,
+      "temp": 31.0,
+      "power": 92.67,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "2": {
+      "sclk": 345.0,
+      "temp": 32.0,
+      "power": 89.22,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "3": {
+      "sclk": 345.0,
+      "temp": 37.0,
+      "power": 100.65,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "4": {
+      "sclk": 345.0,
+      "temp": 36.0,
+      "power": 93.4,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "5": {
+      "sclk": 345.0,
+      "temp": 31.0,
+      "power": 81.96,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "6": {
+      "sclk": 345.0,
+      "temp": 63.0,
+      "power": 111.49,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    },
+    "7": {
+      "sclk": 345.0,
+      "temp": 36.0,
+      "power": 98.77,
+      "util": 0.0,
+      "reasons": [
+        "GpuIdle"
+      ]
+    }
+  },
+  "results": {
+    "0": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.132557218894362,
+        "tflops": 689.6171474810551,
+        "state": {
+          "sclk_mhz_median": 1357.5,
+          "temp_c_median": 68.0,
+          "temp_c_max": 72.0,
+          "power_w_median": 697.755,
+          "throttle_reasons": {
+            "SwPowerCap": 29
+          },
+          "samples": 30
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.150849482044578,
+        "tflops": 688.9584478058031,
+        "state": {
+          "sclk_mhz_median": 1357.5,
+          "temp_c_median": 69.5,
+          "temp_c_max": 72.0,
+          "power_w_median": 697.4549999999999,
+          "throttle_reasons": {
+            "SwPowerCap": 29
+          },
+          "samples": 30
+        }
+      }
+    ],
+    "1": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.728038995992392,
+        "tflops": 668.8013712864363,
+        "state": {
+          "sclk_mhz_median": 1297.5,
+          "temp_c_median": 60.0,
+          "temp_c_max": 65.0,
+          "power_w_median": 697.735,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 30
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.297425881959498,
+        "tflops": 683.7253638914996,
+        "state": {
+          "sclk_mhz_median": 1342.5,
+          "temp_c_median": 59.0,
+          "temp_c_max": 64.0,
+          "power_w_median": 697.9000000000001,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 30
+        }
+      }
+    ],
+    "2": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.940486698877066,
+        "tflops": 661.6759025272446,
+        "state": {
+          "sclk_mhz_median": 1425.0,
+          "temp_c_median": 61.0,
+          "temp_c_max": 66.0,
+          "power_w_median": 691.01,
+          "throttle_reasons": {
+            "SwPowerCap": 29
+          },
+          "samples": 31
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.0862249112688,
+        "tflops": 691.2912110514834,
+        "state": {
+          "sclk_mhz_median": 1357.5,
+          "temp_c_median": 61.0,
+          "temp_c_max": 65.0,
+          "power_w_median": 697.865,
+          "throttle_reasons": {
+            "SwPowerCap": 29
+          },
+          "samples": 30
+        }
+      }
+    ],
+    "3": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.447527697775513,
+        "tflops": 678.4481677237153,
+        "state": {
+          "sclk_mhz_median": 1320.0,
+          "temp_c_median": 73.0,
+          "temp_c_max": 75.0,
+          "power_w_median": 696.17,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 31
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 20.179646912030876,
+        "tflops": 653.8340135894946,
+        "state": {
+          "sclk_mhz_median": 1410.0,
+          "temp_c_median": 65.0,
+          "temp_c_max": 70.0,
+          "power_w_median": 691.115,
+          "throttle_reasons": {
+            "SwPowerCap": 31
+          },
+          "samples": 32
+        }
+      }
+    ],
+    "4": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.20791064808145,
+        "tflops": 686.9117508431285,
+        "state": {
+          "sclk_mhz_median": 1350.0,
+          "temp_c_median": 63.0,
+          "temp_c_max": 68.0,
+          "power_w_median": 697.28,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 31
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 20.142437221016735,
+        "tflops": 655.0418595593368,
+        "state": {
+          "sclk_mhz_median": 1410.0,
+          "temp_c_median": 60.0,
+          "temp_c_max": 64.0,
+          "power_w_median": 692.01,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 31
+        }
+      }
+    ],
+    "5": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.393316958099604,
+        "tflops": 680.3446549045071,
+        "state": {
+          "sclk_mhz_median": 1320.0,
+          "temp_c_median": 59.0,
+          "temp_c_max": 64.0,
+          "power_w_median": 698.39,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 31
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.82835646206513,
+        "tflops": 665.4177091558008,
+        "state": {
+          "sclk_mhz_median": 1425.0,
+          "temp_c_median": 56.0,
+          "temp_c_max": 58.0,
+          "power_w_median": 690.68,
+          "throttle_reasons": {
+            "SwPowerCap": 30
+          },
+          "samples": 31
+        }
+      }
+    ],
+    "6": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 67.04141042008996,
+        "tflops": 196.80581674275425,
+        "state": {
+          "sclk_mhz_median": 345.0,
+          "temp_c_median": 88.0,
+          "temp_c_max": 91.0,
+          "power_w_median": 267.515,
+          "throttle_reasons": {
+            "SwThermalSlowdown": 97
+          },
+          "samples": 98
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 71.55142946913838,
+        "tflops": 184.40078180412743,
+        "state": {
+          "sclk_mhz_median": 345.0,
+          "temp_c_median": 89.0,
+          "temp_c_max": 92.0,
+          "power_w_median": 269.03,
+          "throttle_reasons": {
+            "HwSlowdown": 1,
+            "SwThermalSlowdown": 107,
+            "HwThermalSlowdown": 1
+          },
+          "samples": 108
+        }
+      }
+    ],
+    "7": [
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.098272734787315,
+        "tflops": 690.8551216403463,
+        "state": {
+          "sclk_mhz_median": 1350.0,
+          "temp_c_median": 60.0,
+          "temp_c_max": 64.0,
+          "power_w_median": 698.325,
+          "throttle_reasons": {
+            "SwPowerCap": 29
+          },
+          "samples": 30
+        }
+      },
+      {
+        "backend": "jax 0.10.0.dev20260415+c98e1bb97",
+        "seconds": 19.0737493080087,
+        "tflops": 691.7433652004661,
+        "state": {
+          "sclk_mhz_median": 1365.0,
+          "temp_c_median": 65.0,
+          "temp_c_max": 68.0,
+          "power_w_median": 698.53,
+          "throttle_reasons": {
+            "SwPowerCap": 28
+          },
+          "samples": 29
+        }
+      }
+    ]
+  },
+  "median_tflops": 674.5722748095609,
+  "flagged": [
+    {
+      "gpu": 6,
+      "serial": "1654723042576",
+      "uuid": "GPU-8513817f-c191-1075-3d39-61db5c87a9a4",
+      "pci": "00000000:B9:00.0",
+      "tflops": 190.60329927344083,
+      "fraction_of_median": 0.283,
+      "sclk_mhz": 345.0,
+      "temp_c": 88.5,
+      "idle_temp_c": 63.0,
+      "throttle": [
+        "HwSlowdown",
+        "HwThermalSlowdown",
+        "SwThermalSlowdown"
+      ]
+    }
+  ]
+}
