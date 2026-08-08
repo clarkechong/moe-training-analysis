@@ -177,3 +177,8 @@ runs/*/hlo/jit_*/
 # written up in docs/, and the captures regenerate from scripts/nsys_capture usage recorded
 # there. Keep them out until the git-lfs decision in plan.md is made.
 runs/nsys/
+
+# --- excluded: xplane captures ---
+# runs/*/maxtext/*/tensorboard/plugins/profile/ holds the .xplane.pb, 4-9 MB per capture at the
+# ladder tiers and projected ~106 MB at 27 layers. Same git-lfs decision as runs/nsys/.
+runs/*/maxtext/*/tensorboard/

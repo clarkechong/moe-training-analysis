@@ -1,0 +1,325 @@
+{
+  "run_id": "20260808-171401-h100-5L-4gpu-mt26.5-pathA-pdbs2",
+  "returncode": 0,
+  "devices_requested": 4,
+  "wall_seconds": 91.72880291938782,
+  "steps": [
+    {
+      "step": 0,
+      "seconds": 19.678,
+      "tflops_per_device": 1.687,
+      "tokens_per_second_per_device": 416.302,
+      "t": 1786209335.051402
+    },
+    {
+      "step": 1,
+      "seconds": 0.702,
+      "tflops_per_device": 47.3,
+      "tokens_per_second_per_device": 11669.665,
+      "t": 1786209335.212036
+    },
+    {
+      "step": 2,
+      "seconds": 0.161,
+      "tflops_per_device": 206.428,
+      "tokens_per_second_per_device": 50928.804,
+      "t": 1786209335.372648
+    },
+    {
+      "step": 3,
+      "seconds": 0.161,
+      "tflops_per_device": 206.788,
+      "tokens_per_second_per_device": 51017.612,
+      "t": 1786209335.533676
+    },
+    {
+      "step": 4,
+      "seconds": 0.161,
+      "tflops_per_device": 206.423,
+      "tokens_per_second_per_device": 50927.538,
+      "t": 1786209335.694547
+    },
+    {
+      "step": 5,
+      "seconds": 0.161,
+      "tflops_per_device": 206.419,
+      "tokens_per_second_per_device": 50926.588,
+      "t": 1786209335.854298
+    },
+    {
+      "step": 6,
+      "seconds": 0.16,
+      "tflops_per_device": 207.722,
+      "tokens_per_second_per_device": 51248.045,
+      "t": 1786209336.014934
+    },
+    {
+      "step": 7,
+      "seconds": 0.161,
+      "tflops_per_device": 206.854,
+      "tokens_per_second_per_device": 51033.821,
+      "t": 1786209336.175255
+    },
+    {
+      "step": 8,
+      "seconds": 0.16,
+      "tflops_per_device": 206.961,
+      "tokens_per_second_per_device": 51060.223,
+      "t": 1786209336.335395
+    },
+    {
+      "step": 9,
+      "seconds": 0.16,
+      "tflops_per_device": 207.281,
+      "tokens_per_second_per_device": 51139.272,
+      "t": 1786209336.495197
+    },
+    {
+      "step": 10,
+      "seconds": 0.16,
+      "tflops_per_device": 207.825,
+      "tokens_per_second_per_device": 51273.385,
+      "t": 1786209336.655914
+    },
+    {
+      "step": 11,
+      "seconds": 0.161,
+      "tflops_per_device": 206.68,
+      "tokens_per_second_per_device": 50990.937,
+      "t": 1786209336.816404
+    },
+    {
+      "step": 12,
+      "seconds": 0.161,
+      "tflops_per_device": 206.88,
+      "tokens_per_second_per_device": 51040.18,
+      "t": 1786209336.976883
+    },
+    {
+      "step": 13,
+      "seconds": 0.16,
+      "tflops_per_device": 206.974,
+      "tokens_per_second_per_device": 51063.405,
+      "t": 1786209337.138327
+    },
+    {
+      "step": 14,
+      "seconds": 0.161,
+      "tflops_per_device": 205.617,
+      "tokens_per_second_per_device": 50728.542,
+      "t": 1786209337.299064
+    },
+    {
+      "step": 15,
+      "seconds": 0.161,
+      "tflops_per_device": 206.657,
+      "tokens_per_second_per_device": 50985.225,
+      "t": 1786209337.460448
+    },
+    {
+      "step": 16,
+      "seconds": 0.161,
+      "tflops_per_device": 205.752,
+      "tokens_per_second_per_device": 50761.862,
+      "t": 1786209337.62271
+    },
+    {
+      "step": 17,
+      "seconds": 0.162,
+      "tflops_per_device": 204.641,
+      "tokens_per_second_per_device": 50487.806,
+      "t": 1786209337.784518
+    },
+    {
+      "step": 18,
+      "seconds": 0.162,
+      "tflops_per_device": 205.182,
+      "tokens_per_second_per_device": 50621.335,
+      "t": 1786209337.945859
+    },
+    {
+      "step": 19,
+      "seconds": 0.161,
+      "tflops_per_device": 206.025,
+      "tokens_per_second_per_device": 50829.264,
+      "t": 1786209337.948127
+    }
+  ],
+  "analytic_flops": {
+    "total_tflops_per_step": 33.2,
+    "learnable_weight_pct": 92.24,
+    "attention_pct": 7.76
+  },
+  "summary": {
+    "steps_measured": 10,
+    "first_measured_step": 10,
+    "step_s_median": 0.161,
+    "step_s_mean": 0.161,
+    "step_s_min": 0.16,
+    "step_s_max": 0.162,
+    "median_mean_gap_pct": 0.0,
+    "tflops_per_device_median": 206.341,
+    "mfu_vs_datasheet": 0.20855164746310895,
+    "roofline": "H100 SXM",
+    "measured_clock_mhz": 1875.0,
+    "peak_at_measured_clock_tflops": 936.9318181818181,
+    "mfu_vs_measured_clock": 0.22023053972104306,
+    "mfu_numerator": "maxtext analytic tflops (excludes dispatch/combine work)",
+    "tokens_measured": 327650.659408,
+    "tokens_per_second_per_device_median": 50907.2445,
+    "energy_j_measured_window": 2017.9500446033478,
+    "tokens_per_joule": 162.36807263105646,
+    "joules_per_million_tokens": 6158.846279294492
+  },
+  "stepping_window": {
+    "start": 1786209336.495914,
+    "end": 1786209337.948127,
+    "status": "ok",
+    "log_clock_offset_s": 14400.0
+  },
+  "device_state_stepping": {
+    "sclk_mhz": {
+      "min": 1665.0,
+      "median": 1875.0,
+      "mean": 1831.875,
+      "max": 1920.0,
+      "n": 8
+    },
+    "power_w": {
+      "min": 653.75,
+      "median": 667.345,
+      "mean": 665.70375,
+      "max": 677.52,
+      "n": 8
+    },
+    "energy_j": 2017.9500446033478,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "per_device": {
+      "0": {
+        "sclk_mhz_median": 1912.5,
+        "power_w_median": 662.9,
+        "temp_c_median": 67.0,
+        "util_pct_median": 98.0,
+        "throttle_reasons": {
+          "SwPowerCap": 2
+        },
+        "n": 2
+      },
+      "1": {
+        "sclk_mhz_median": 1912.5,
+        "power_w_median": 665.1800000000001,
+        "temp_c_median": 53.0,
+        "util_pct_median": 99.0,
+        "throttle_reasons": {
+          "SwPowerCap": 2
+        },
+        "n": 2
+      },
+      "2": {
+        "sclk_mhz_median": 1815.0,
+        "power_w_median": 663.5250000000001,
+        "temp_c_median": 54.0,
+        "util_pct_median": 100.0,
+        "throttle_reasons": {
+          "SwPowerCap": 2
+        },
+        "n": 2
+      },
+      "3": {
+        "sclk_mhz_median": 1687.5,
+        "power_w_median": 671.21,
+        "temp_c_median": 65.0,
+        "util_pct_median": 99.0,
+        "throttle_reasons": {
+          "SwPowerCap": 2
+        },
+        "n": 2
+      }
+    },
+    "stragglers": [],
+    "window": {
+      "since": 1786209336.495914,
+      "until": 1786209337.948127
+    },
+    "samples": 131
+  },
+  "device_state_whole_run": {
+    "sclk_mhz": {
+      "min": 1665.0,
+      "median": 1980.0,
+      "mean": 1975.1908396946565,
+      "max": 1980.0,
+      "n": 524
+    },
+    "power_w": {
+      "min": 139.5,
+      "median": 156.615,
+      "mean": 188.2598854961832,
+      "max": 677.79,
+      "n": 524
+    },
+    "energy_j": 69037.10504861594,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "per_device": {
+      "0": {
+        "sclk_mhz_median": 1980.0,
+        "power_w_median": 160.75,
+        "temp_c_median": 51.0,
+        "util_pct_median": 0.0,
+        "throttle_reasons": {
+          "SwPowerCap": 21
+        },
+        "n": 131
+      },
+      "1": {
+        "sclk_mhz_median": 1980.0,
+        "power_w_median": 147.39,
+        "temp_c_median": 37.0,
+        "util_pct_median": 0.0,
+        "throttle_reasons": {
+          "SwPowerCap": 7
+        },
+        "n": 131
+      },
+      "2": {
+        "sclk_mhz_median": 1980.0,
+        "power_w_median": 143.01,
+        "temp_c_median": 37.0,
+        "util_pct_median": 0.0,
+        "throttle_reasons": {
+          "SwPowerCap": 7
+        },
+        "n": 131
+      },
+      "3": {
+        "sclk_mhz_median": 1980.0,
+        "power_w_median": 157.06,
+        "temp_c_median": 47.0,
+        "util_pct_median": 0.0,
+        "throttle_reasons": {
+          "SwPowerCap": 7
+        },
+        "n": 131
+      }
+    },
+    "stragglers": [],
+    "window": {
+      "since": null,
+      "until": null
+    },
+    "samples": 131
+  },
+  "hlo_files": [],
+  "non_step_seconds": 68.45380291938781,
+  "step0_minus_median_seconds": 19.517
+}
