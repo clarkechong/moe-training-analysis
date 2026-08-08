@@ -164,3 +164,10 @@ core.*
 __pycache__/
 *.pyc
 .venv/
+
+# --- excluded: JAX's per-jit dump subdirectories ---
+# --xla_dump_hlo_module_re filters the module_NNNN.* files but NOT these per-call-site
+# directories, so every run leaves ~216 of them (topology.pb, compile_options.pb,
+# module.mlir) for jits we never analyse: randint, threefry, broadcast_in_dim and friends.
+# 129 MB of a run's 112 MB tracked footprint was this.
+runs/*/hlo/jit_*/

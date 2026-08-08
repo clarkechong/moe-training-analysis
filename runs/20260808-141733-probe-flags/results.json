@@ -1,0 +1,114 @@
+{
+  "run_id": "20260808-141733-probe-flags",
+  "returncode": 0,
+  "devices_requested": 8,
+  "wall_seconds": 116.58348321914673,
+  "steps": [
+    {
+      "step": 0,
+      "seconds": 21.076,
+      "tflops_per_device": 3.151,
+      "tokens_per_second_per_device": 777.388,
+      "t": 1786198775.21999
+    }
+  ],
+  "analytic_flops": {
+    "total_tflops_per_step": 66.41,
+    "learnable_weight_pct": 92.24,
+    "attention_pct": 7.76
+  },
+  "summary": {
+    "steps_measured": 1,
+    "first_measured_step": 0,
+    "step_s_median": 21.076,
+    "step_s_mean": 21.076,
+    "step_s_min": 21.076,
+    "step_s_max": 21.076,
+    "median_mean_gap_pct": 0.0,
+    "tflops_per_device_median": 3.151,
+    "mfu_vs_datasheet": 0.0031847584394582573,
+    "roofline": "H100 SXM",
+    "measured_clock_mhz": 1980.0,
+    "peak_at_measured_clock_tflops": 989.4,
+    "mfu_vs_measured_clock": 0.0031847584394582573,
+    "mfu_numerator": "maxtext analytic tflops (excludes dispatch/combine work)",
+    "tokens_measured": 131073.835904,
+    "tokens_per_second_per_device_median": 777.388,
+    "energy_j_measured_window": 24453.074623954282,
+    "tokens_per_joule": 5.360219028473409,
+    "joules_per_million_tokens": 186559.54069936578
+  },
+  "stepping_window": {
+    "start": 1786198754.14399,
+    "end": 1786198775.21999,
+    "status": "ok",
+    "log_clock_offset_s": 14400.0
+  },
+  "device_state_stepping": {
+    "sclk_mhz": {
+      "min": 1965.0,
+      "median": 1980.0,
+      "mean": 1979.516129032258,
+      "max": 1980.0,
+      "n": 248
+    },
+    "power_w": {
+      "min": 123.36,
+      "median": 140.655,
+      "mean": 149.7426612903226,
+      "max": 276.98,
+      "n": 248
+    },
+    "energy_j": 24453.074623954282,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "window": {
+      "since": 1786198754.14399,
+      "until": 1786198775.21999
+    },
+    "samples": 169
+  },
+  "device_state_whole_run": {
+    "sclk_mhz": {
+      "min": 1785.0,
+      "median": 1980.0,
+      "mean": 1979.2788461538462,
+      "max": 1980.0,
+      "n": 1352
+    },
+    "power_w": {
+      "min": 123.33,
+      "median": 142.695,
+      "mean": 164.49113165680475,
+      "max": 690.03,
+      "n": 1352
+    },
+    "energy_j": 152188.94859358438,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "window": {
+      "since": null,
+      "until": null
+    },
+    "samples": 169
+  },
+  "hlo_files": [],
+  "non_step_seconds": 95.50748321914674,
+  "step0_minus_median_seconds": 0.0
+}

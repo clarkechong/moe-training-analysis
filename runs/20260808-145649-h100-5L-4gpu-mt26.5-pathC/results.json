@@ -1,0 +1,100 @@
+{
+  "run_id": "20260808-145649-h100-5L-4gpu-mt26.5-pathC",
+  "returncode": 1,
+  "devices_requested": 4,
+  "wall_seconds": 299.2546534538269,
+  "steps": [],
+  "analytic_flops": null,
+  "summary": {
+    "error": "no steps at or past 10",
+    "steps_seen": 0,
+    "mfu_numerator": "maxtext analytic tflops (excludes dispatch/combine work)"
+  },
+  "stepping_window": {
+    "start": null,
+    "end": null,
+    "status": "no steps at or past 10",
+    "log_clock_offset_s": null
+  },
+  "device_state_stepping": {
+    "sclk_mhz": {
+      "min": 1185.0,
+      "median": 1980.0,
+      "mean": 1971.538004750594,
+      "max": 1980.0,
+      "n": 1684
+    },
+    "power_w": {
+      "min": 134.66,
+      "median": 145.31,
+      "mean": 216.5215736342043,
+      "max": 702.28,
+      "n": 1684
+    },
+    "energy_j": 258785.4938610888,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "window": {
+      "since": null,
+      "until": null
+    },
+    "samples": 421
+  },
+  "device_state_whole_run": {
+    "sclk_mhz": {
+      "min": 1185.0,
+      "median": 1980.0,
+      "mean": 1971.538004750594,
+      "max": 1980.0,
+      "n": 1684
+    },
+    "power_w": {
+      "min": 134.66,
+      "median": 145.31,
+      "mean": 216.5215736342043,
+      "max": 702.28,
+      "n": 1684
+    },
+    "energy_j": 258785.4938610888,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "window": {
+      "since": null,
+      "until": null
+    },
+    "samples": 421
+  },
+  "hlo_files": [
+    "jit__randint_1786201029195",
+    "jit__threefry_seed_1786201029051",
+    "jit_broadcast_in_dim_1786201029868",
+    "jit_broadcast_in_dim_1786201029926",
+    "jit_concatenate_1786201029116",
+    "jit_convert_element_type_1786201027971",
+    "jit_initialize_state_1786201032291",
+    "jit_iota_1786201029780",
+    "jit_reshape_1786201029841",
+    "jit_train_step_1786201043603",
+    "module_0001.jit_convert_element_type.config.pbtxt",
+    "module_0663.jit__threefry_seed.config.pbtxt",
+    "module_1325.jit_concatenate.config.pbtxt",
+    "module_1987.jit__randint.config.pbtxt",
+    "module_2651.jit_iota.config.pbtxt",
+    "module_3313.jit_reshape.config.pbtxt",
+    "module_3975.jit_broadcast_in_dim.config.pbtxt",
+    "module_42332.jit_train_step.after_spmd_partitioner.txt",
+    "module_42332.jit_train_step.before_optimizations.txt",
+    "module_42332.jit_train_step.config.pbtxt",
+    "module_42332.jit_train_step.debug_options",
+    "module_4637.jit_broadcast_in_dim.config.pbtxt",
+    "module_5299.jit_initialize_state.config.pbtxt"
+  ]
+}
