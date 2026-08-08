@@ -105,10 +105,14 @@ events.out.tfevents.*
 *.hsaco
 *.cubin
 
-# Note on an apparent duplicate: each run dumps jit_train_step twice, as module_00NN and
-# module_01NN. They are the same computation from two call sites and differ only in
-# source-location metadata (line=659 against line=701), so git cannot dedupe them. If run
-# volume makes the repo uncomfortable, dropping one of the pair is safe.
+# Note on an apparent duplicate: each run dumps jit_train_step twice under two module IDs
+# (module_0021 and module_0151 on ROCm, module_39687 and module_1438978 on CUDA). They are
+# the same computation compiled from two call sites and differ only in the source-location
+# table -- verified on the CUDA pair, 28 differing lines out of 12090, all of them file,
+# function and line entries for `run -> train_loop` against
+# `train_loop -> training_loop_iteration`. Git cannot dedupe them because the bytes differ.
+# If run volume makes the repo uncomfortable, dropping one of the pair is safe; if you
+# freeze one as a Stage 1 artifact, record which, since they are not byte-identical.
 
 # --- excluded: HLO for archived runs ---
 # runs/archive/ holds probes, negative A/B results and superseded runs. Their numbers are

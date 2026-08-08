@@ -216,7 +216,7 @@ suffix; all live under `runs/archive/`.
 
 | Run | Tested | Result |
 |---|---|---|
-| `165557-...-cmdbuf-default` | command buffers at NVIDIA default vs disabled | 7171 vs 7148 ms. **Unverified**: the flag never appears in the dumped `debug_options`, and as a repeated field, cleared is indistinguishable from default. Treat as inconclusive |
+| `165557-...-cmdbuf-default` | command buffers at NVIDIA default vs disabled | 7171 vs 7148 ms, and **the test measured nothing**. `thunk_sequence.txt` contains no `kCommandBuffer` in either run, so command buffers never formed regardless of the flag. Probable cause: 35 async collective start/done pairs and 26 all-gathers fragment every capturable span, and `scan_layers` puts the work inside two while loops. What command buffers would be worth on this shape is unbounded by anything we ran; the 6.8% of wall clock outside any kernel is the size of the prize |
 | `173434-...-nccl-control` | control for the NCCL tests | 678 ms |
 | `173645-...-nccl-proto-simple` | `NCCL_PROTO=Simple` | 703 ms, slightly worse |
 | `173854-...-nccl-algo-nvls` | `NCCL_ALGO=NVLS` | 703 ms, slightly worse |

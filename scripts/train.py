@@ -34,10 +34,34 @@ from typing import Any
 REPO = Path(__file__).resolve().parent.parent
 MAXTEXT_ENTRY = "maxtext.trainers.pre_train.train"
 
-# MaxText logs exactly one of these per step.
+
+def _flags_module():
+    """Load scripts/flags.py by path, so this works however train.py was invoked."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("_mta_flags", REPO / "scripts" / "flags.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+# MaxText logs exactly one of these per step. The absl prefix is captured because its
+# timestamp is the only thing that ties a step to the sampled clock and power series; see
+# stepping_window().
 STEP_RE = re.compile(
-    r"completed step:\s*(\d+),\s*seconds:\s*([\d.]+),\s*TFLOP/s/device:\s*([\d.]+)"
-    r"(?:,\s*Tokens/s/device:\s*([\d.]+))?",
+    r"(?:I(?P<mmdd>\d{4})\s+(?P<clock>\d{2}:\d{2}:\d{2}\.\d+)\s+\d+\s+\S+\]\s+)?"
+    r"completed step:\s*(?P<step>\d+),\s*seconds:\s*(?P<seconds>[\d.]+),"
+    r"\s*TFLOP/s/device:\s*(?P<tflops>[\d.]+)"
+    r"(?:,\s*Tokens/s/device:\s*(?P<tps>[\d.]+))?",
+    re.IGNORECASE,
+)
+
+# Logged once, after the last step: the analytic FLOP count MaxText divides by step time to
+# get the TFLOP/s it reports. Recorded because every MFU in this project needs its
+# denominator *and* its numerator stated, and because that count excludes the one-hot
+# dispatch work the module actually executes.
+TFLOPS_RE = re.compile(
+    r"Per train step:\s*\n\s*Total TFLOPs:\s*([\d.]+)\s*\n"
+    r"(?:\s*split as\s*([\d.]+)%\s*learnable weight flops and\s*([\d.]+)%\s*attention flops)?",
     re.IGNORECASE,
 )
 
@@ -99,7 +123,7 @@ def _capture(label: str, cmd: list[str]) -> dict[str, Any]:
 # --------------------------------------------------------------------------- metadata
 
 
-def software_metadata() -> dict[str, Any]:
+def software_metadata(maxtext: str) -> dict[str, Any]:
     meta: dict[str, Any] = {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
@@ -120,13 +144,21 @@ def software_metadata() -> dict[str, Any]:
     meta["pip_freeze"] = _run([sys.executable, "-m", "pip", "freeze"])[1].splitlines()
     meta["os_release"] = Path("/etc/os-release").read_text() if Path("/etc/os-release").exists() else None
 
-    for name, path in (("maxtext", "/workspace/maxtext"), ("primus", "/workspace/Primus")):
+    # The MaxText path comes from --maxtext rather than a hardcoded /workspace/maxtext, which
+    # silently recorded nothing on any host that laid the tree out differently. Every H100 run
+    # before this branch has no maxtext_commit for exactly that reason, so its MaxText version
+    # survives only in the run directory's name.
+    for name, path in (("maxtext", str(maxtext)), ("primus", "/workspace/Primus")):
         p = Path(path)
         if not (p / ".git").exists():
+            meta[f"{name}_commit"] = None
+            meta[f"{name}_path_checked"] = path
             continue
         meta[f"{name}_commit"] = _run(["git", "-C", path, "rev-parse", "HEAD"])[1].strip()
         meta[f"{name}_branch"] = _run(["git", "-C", path, "rev-parse", "--abbrev-ref", "HEAD"])[1].strip()
         meta[f"{name}_dirty"] = bool(_run(["git", "-C", path, "status", "--porcelain"])[1].strip())
+    if meta.get("maxtext_commit") is None:
+        print(f"  WARNING no git tree at {maxtext}; the MaxText version will not be recorded")
     return meta
 
 
@@ -215,86 +247,214 @@ class Sampler(threading.Thread):
         return self.samples
 
 
-def _card_index(line: str, plat: str) -> int | None:
-    """Device index from one sampler line, or None if the line is a header or blank."""
+def _parse_sample_line(line: str, plat: str) -> tuple[int, float | None, float | None] | None:
+    """(device index, sclk MHz, power W) from one sampler line, or None for headers."""
     line = line.strip()
     if plat == "rocm":
         m = re.match(r"card(\d+),", line)
-        return int(m.group(1)) if m else None
-    # nvidia-smi --format=csv,noheader puts the index first.
+        if not m:
+            return None
+        c = re.search(r"\((\d+)Mhz\)", line)
+        # The power column is last on this build. Verified against a raw sample:
+        # `card0,47.0,44.0,1 (1783Mhz),180.0`. If a future rocm-smi appends another float
+        # column this silently starts reporting that instead, so re-check on upgrade.
+        p = re.findall(r"(\d+\.\d+)\s*$", line)
+        return int(m.group(1)), float(c.group(1)) if c else None, float(p[-1]) if p else None
+    # nvidia-smi --format=csv,noheader puts the index first, then sclk, mclk, power.
     m = re.match(r"(\d+)\s*,", line)
-    return int(m.group(1)) if m else None
+    if not m:
+        return None
+    parts = [x.strip() for x in line.split(",")]
+    clock = power = None
+    if len(parts) >= 4:
+        with contextlib.suppress(ValueError, IndexError):
+            clock = float(parts[1].split()[0])
+            power = float(parts[3].split()[0])
+    return int(m.group(1)), clock, power
+
+
+def _series(
+    plat: str,
+    samples: list[dict[str, Any]],
+    since: float | None,
+    until: float | None,
+    devices: int | None,
+) -> dict[int, list[tuple[float, float | None, float | None]]]:
+    """Per-device (t, sclk, power) inside the window.
+
+    `devices` matters as much as the window. Both `rocm-smi` and `nvidia-smi` report every
+    card on the host regardless of the visibility mask, so a one-device run on an eight-card
+    node has seven idle cards in every sample and the median lands on an idle one. The
+    visible devices are always the first N, matching what --devices sets.
+    """
+    out: dict[int, list[tuple[float, float | None, float | None]]] = {}
+    for s in samples:
+        if since is not None and s["t"] < since:
+            continue
+        if until is not None and s["t"] > until:
+            continue
+        for line in s["raw"].splitlines():
+            parsed = _parse_sample_line(line, plat)
+            if parsed is None:
+                continue
+            index, clock, power = parsed
+            if devices is not None and index >= devices:
+                continue
+            out.setdefault(index, []).append((s["t"], clock, power))
+    return out
+
+
+def _stats(xs: list[float]) -> dict[str, float] | None:
+    if not xs:
+        return None
+    return {
+        "min": min(xs),
+        "median": statistics.median(xs),
+        "mean": statistics.fmean(xs),
+        "max": max(xs),
+        "n": len(xs),
+    }
 
 
 def summarise_samples(
     plat: str,
     samples: list[dict[str, Any]],
     since: float | None = None,
+    until: float | None = None,
     devices: int | None = None,
 ) -> dict[str, Any]:
-    """Pull clock and power out of the raw series so a reader does not have to.
+    """Clock and power statistics, plus integrated energy, over a time window.
 
-    Two filters, and the numbers are misleading without both.
-
-    `since` restricts the time window. Without it the statistics are dominated by the
-    compile phase, during which the devices are idle: a run whose steps draw 740 W reports
-    a median near 190 W over the whole series.
-
-    `devices` restricts which cards count. Both `rocm-smi` and `nvidia-smi` report every
-    card on the host regardless of the visibility mask, so a one-device tier run on an
-    eight-card node has seven idle cards in every sample, and the median lands on an idle
-    one. The visible devices are always the first N, matching what --devices sets.
+    The window is the whole point. Without one the statistics are dominated by the compile
+    phase, during which the devices are idle: a run whose steps draw 740 W reports a median
+    near 190 W over the whole series. With a *wrong* one they are worse than useless, which
+    is why `until` exists — see `stepping_window`.
     """
-    clocks: list[float] = []
-    powers: list[float] = []
-    for s in samples:
-        if since is not None and s["t"] < since:
-            continue
-        for line in s["raw"].splitlines():
-            index = _card_index(line, plat)
-            if index is None or (devices is not None and index >= devices):
-                continue
-            if plat == "rocm":
-                m = re.search(r"\((\d+)Mhz\)", line)
-                if m:
-                    clocks.append(float(m.group(1)))
-                p = re.findall(r"(\d+\.\d+)\s*$", line)
-                if p:
-                    powers.append(float(p[-1]))
-            else:
-                parts = [x.strip() for x in line.split(",")]
-                if len(parts) >= 4:
-                    with contextlib.suppress(ValueError):
-                        clocks.append(float(parts[1].split()[0]))
-                        powers.append(float(parts[3].split()[0]))
+    per_device = _series(plat, samples, since, until, devices)
+    clocks = [c for v in per_device.values() for _, c, _ in v if c is not None]
+    powers = [p for v in per_device.values() for _, _, p in v if p is not None]
+    return {
+        "sclk_mhz": _stats(clocks),
+        "power_w": _stats(powers),
+        "energy_j": integrate_energy(per_device),
+        "devices_seen": sorted(per_device),
+        "window": {"since": since, "until": until},
+        "samples": len(samples),
+    }
 
-    def stats(xs: list[float]) -> dict[str, float] | None:
-        if not xs:
-            return None
-        return {
-            "min": min(xs),
-            "median": statistics.median(xs),
-            "mean": statistics.fmean(xs),
-            "max": max(xs),
-            "n": len(xs),
-        }
 
-    return {"sclk_mhz": stats(clocks), "power_w": stats(powers), "samples": len(samples)}
+def integrate_energy(
+    per_device: dict[int, list[tuple[float, float | None, float | None]]],
+) -> float | None:
+    """Joules over the window, summed across devices, trapezoidal on the sampled series.
+
+    Energy is what a power comparison actually wants and a median watt figure cannot give
+    it: two runs can hold the same median and differ in total draw because one of them took
+    longer. Reported alongside tokens so the derived figure is tokens per joule.
+    """
+    total = 0.0
+    got = False
+    for v in per_device.values():
+        pts = [(t, p) for t, _, p in v if p is not None]
+        pts.sort()
+        for (t0, p0), (t1, p1) in zip(pts, pts[1:]):
+            total += (p0 + p1) / 2.0 * (t1 - t0)
+            got = True
+    return total if got else None
 
 
 # --------------------------------------------------------------------------- the run
 
 
-def parse_steps(log: str) -> list[dict[str, Any]]:
-    return [
-        {
-            "step": int(m.group(1)),
-            "seconds": float(m.group(2)),
-            "tflops_per_device": float(m.group(3)),
-            "tokens_per_second_per_device": float(m.group(4)) if m.group(4) else None,
-        }
-        for m in STEP_RE.finditer(log)
-    ]
+def _log_epoch_utc(mmdd: str, clock: str, started: datetime) -> float | None:
+    """absl's log prefix read as if it were UTC. The real offset is fixed by align_log_clock.
+
+    The prefix carries no year, so it is taken from the run's start, with a guard for a run
+    that crosses new year.
+    """
+    with contextlib.suppress(ValueError):
+        hh, mm, ss = clock.split(":")
+        whole = int(float(ss))
+        micro = int(round((float(ss) - whole) * 1e6))
+        for year in (started.year, started.year - 1, started.year + 1):
+            naive = datetime(
+                year, int(mmdd[:2]), int(mmdd[2:]), int(hh), int(mm), whole, micro,
+                tzinfo=timezone.utc,
+            )
+            if abs(naive.timestamp() - started.timestamp()) < 86400 * 2:
+                return naive.timestamp()
+    return None
+
+
+def align_log_clock(steps: list[dict[str, Any]], t0: float, wall: float) -> float | None:
+    """Put MaxText's log timestamps onto the sampler's clock, and return the offset applied.
+
+    absl logs wall time in the *container's* local zone, which is not this process's zone and
+    is not recorded anywhere: an H100 run logging 14:14:55 finished at 18:14 UTC. Rather than
+    guess a timezone, the offset is measured. The last step line is written a few seconds
+    before the child exits, so `(t0 + wall) - last_log_time` is the offset plus a small
+    teardown error, and rounding to the nearest quarter hour removes the error while
+    recovering any real zone difference exactly.
+    """
+    ts = [s["t"] for s in steps if s.get("t") is not None]
+    if not ts:
+        return None
+    offset = round(((t0 + wall) - max(ts)) / 900.0) * 900.0
+    if abs(offset) > 26 * 3600:
+        return None
+    for s in steps:
+        if s.get("t") is not None:
+            s["t"] += offset
+    return offset
+
+
+def parse_steps(log: str, started: datetime | None = None) -> list[dict[str, Any]]:
+    steps = []
+    for m in STEP_RE.finditer(log):
+        g = m.groupdict()
+        t = None
+        if started is not None and g["mmdd"] and g["clock"]:
+            t = _log_epoch_utc(g["mmdd"], g["clock"], started)
+        steps.append(
+            {
+                "step": int(g["step"]),
+                "seconds": float(g["seconds"]),
+                "tflops_per_device": float(g["tflops"]),
+                "tokens_per_second_per_device": float(g["tps"]) if g["tps"] else None,
+                "t": t,
+            }
+        )
+    return steps
+
+
+def parse_analytic_tflops(log: str) -> dict[str, float] | None:
+    m = TFLOPS_RE.search(log)
+    if not m:
+        return None
+    out = {"total_tflops_per_step": float(m.group(1))}
+    if m.group(2):
+        out["learnable_weight_pct"] = float(m.group(2))
+        out["attention_pct"] = float(m.group(3))
+    return out
+
+
+def stepping_window(steps: list[dict[str, Any]], skip: int) -> tuple[float | None, float | None, str]:
+    """The interval the devices were genuinely busy in, from MaxText's own log clock.
+
+    Anchoring this to the end of the run instead — wall minus the measured steps' duration —
+    is wrong and was wrong here for months. Teardown after the last step is around six
+    seconds, and a ladder tier only accumulates three to five seconds of measured steps, so
+    the window landed entirely inside an idle period: a run reporting 141 TFLOP/s per device
+    had a 'stepping' window showing 139 W and 0% utilisation. The step lines' timestamps are
+    the fix, because they are on the same clock as the sampler.
+    """
+    measured = [s for s in steps if s["step"] >= skip]
+    if not measured:
+        return None, None, f"no steps at or past {skip}"
+    timed = [s for s in measured if s.get("t") is not None]
+    if not timed:
+        return None, None, "step lines carried no parsable absl timestamp"
+    return timed[0]["t"] - timed[0]["seconds"], timed[-1]["t"], "ok"
 
 
 def summarise(steps: list[dict[str, Any]], skip: int, plat: str) -> dict[str, Any]:
@@ -348,6 +508,41 @@ def add_measured_roofline(summary: dict[str, Any], plat: str, median_clock_mhz: 
     summary["mfu_vs_measured_clock"] = tflops * 1e12 / peak_at_clock
 
 
+def add_efficiency(result: dict[str, Any], plat: str, devices: int | None) -> None:
+    """Derive the roofline and energy figures once the window is known.
+
+    Two things are deliberately separated here. The MFU numbers use MaxText's *analytic*
+    FLOP count, which is the textbook 6*N_active*T and excludes the one-hot dispatch and
+    combine work the module actually issues, so on the capacity-dispatch paths it understates
+    executed arithmetic by roughly 2.1x. That is fine as long as it is labelled, which is what
+    `mfu_numerator` is for; the executed-FLOP figure comes from scripts/analyze_module.py
+    against the dumped module, because only the HLO knows what was really run.
+
+    Tokens per joule is the end-to-end power metric and needs energy rather than a median
+    watt figure, since two runs can hold the same median and differ in total draw.
+    """
+    summary = result["summary"]
+    stepping = result.get("device_state_stepping", {})
+    clock = (stepping.get("sclk_mhz") or {}).get("median")
+    add_measured_roofline(summary, plat, clock)
+    summary["mfu_numerator"] = "maxtext analytic tflops (excludes dispatch/combine work)"
+
+    n_dev = devices or len(stepping.get("devices_seen") or []) or None
+    measured = [s for s in result["steps"] if s["step"] >= summary.get("first_measured_step", 0)]
+    tps = [s for s in measured if s.get("tokens_per_second_per_device")]
+    if n_dev and tps:
+        tokens = sum(s["tokens_per_second_per_device"] * s["seconds"] for s in tps) * n_dev
+        summary["tokens_measured"] = tokens
+        summary["tokens_per_second_per_device_median"] = statistics.median(
+            s["tokens_per_second_per_device"] for s in tps
+        )
+        energy = stepping.get("energy_j")
+        if energy:
+            summary["energy_j_measured_window"] = energy
+            summary["tokens_per_joule"] = tokens / energy
+            summary["joules_per_million_tokens"] = energy / tokens * 1e6
+
+
 def run_child(cmd: list[str], cwd: str, env: dict[str, str], timeout: int) -> tuple[int, str]:
     """Run MaxText in its own session so a timeout never orphans it.
 
@@ -396,6 +591,14 @@ def build_parser() -> argparse.ArgumentParser:
         "HIP_VISIBLE_DEVICES or CUDA_VISIBLE_DEVICES; the config's parallelism degrees "
         "must already match N",
     )
+    p.add_argument(
+        "--flags",
+        type=Path,
+        default=None,
+        help="compiler configuration to apply, e.g. configs/flags/rocm.txt. Defaults to the "
+        "file for the detected platform. Pass --flags=none to compile at whatever the "
+        "environment already sets, which is what every pre-two-track run did",
+    )
     p.add_argument("--timeout", type=int, default=5400)
     p.add_argument(
         "--sample-interval",
@@ -422,6 +625,22 @@ def main() -> int:
         raise SystemExit(f"no such config: {config}")
 
     plat = detect_platform()
+
+    if args.devices is not None:
+        # Set on this process, not just the child's env, and before anything imports JAX.
+        # software_metadata() initialises a backend to record the device list, and until this
+        # moved here that happened unmasked: a one-device tier run recorded
+        # jax_device_count: 8 and left a ~530 MiB context resident on all eight cards for the
+        # whole run, visible in the harness's own nvidia-smi capture.
+        #
+        # Masking rather than asking JAX for a subset, because the mask is the only mechanism
+        # both vendors' runtimes and both profilers agree on. The first N are taken: on
+        # MI300X every GPU on a baseboard has the same seven xGMI links so any contiguous
+        # subset is topologically equivalent, but on a NVSwitch-less host it would not be.
+        os.environ["HIP_VISIBLE_DEVICES" if plat == "rocm" else "CUDA_VISIBLE_DEVICES"] = ",".join(
+            str(i) for i in range(args.devices)
+        )
+
     started_at = datetime.now(timezone.utc)
     tag = args.tag or config.stem
     run_dir = Path(args.runs_dir) / f"{started_at:%Y%m%d-%H%M%S}-{tag}"
@@ -443,20 +662,24 @@ def main() -> int:
 
     cmd = [sys.executable, "-m", MAXTEXT_ENTRY, str(config), *overrides]
 
-    env = dict(os.environ)
+    env = dict(os.environ)  # already carries the visibility mask set above
     env.setdefault("JAX_PLATFORMS", plat)
-
-    if args.devices is not None:
-        # Masking devices rather than asking JAX to use a subset, because the mask is the
-        # only mechanism both vendors' runtimes and both profilers agree on. The first N
-        # are taken rather than a chosen subset: on MI300X every GPU on a baseboard has
-        # the same seven xGMI links, so any contiguous subset is topologically equivalent,
-        # but on a NVSwitch-less host it would not be and the choice would matter.
-        var = "HIP_VISIBLE_DEVICES" if plat == "rocm" else "CUDA_VISIBLE_DEVICES"
-        env[var] = ",".join(str(i) for i in range(args.devices))
     # The default preallocation leaves too little room at this model size, and the
     # failure mode is an allocator error rather than anything informative.
     env.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.92")
+
+    # Compiler configuration comes from a committed file, so that it is reviewable, diffable
+    # between platforms and assertable against the dump afterwards with
+    # `scripts/flags.py --verify`. Before this it arrived invisibly from the container image,
+    # which is how MI300X ended up compiling with autotuning and Triton GEMM disabled while
+    # H100 had both.
+    flag_file = args.flags if args.flags is not None else REPO / "configs" / "flags" / f"{plat}.txt"
+    flag_text = ""
+    if str(flag_file).lower() != "none":
+        if not Path(flag_file).is_file():
+            raise SystemExit(f"no such flag file: {flag_file}")
+        flag_text = _flags_module().as_xla_flags(_flags_module().load(Path(flag_file)))
+        env["XLA_FLAGS"] = (env.get("XLA_FLAGS", "") + " " + flag_text).strip()
 
     if not args.no_dump_hlo:
         # Driven from here rather than through MaxText's dump_hlo, which always tries to
@@ -479,7 +702,10 @@ def main() -> int:
         "command": " ".join(cmd),
         "overrides": overrides,
         "env": {k: v for k, v in env.items() if not any(s in k.upper() for s in ("TOKEN", "KEY", "SECRET"))},
-        "software": software_metadata(),
+        "flag_file": str(flag_file) if flag_text else None,
+        "flag_file_sha256": hashlib.sha256(Path(flag_file).read_bytes()).hexdigest() if flag_text else None,
+        "xla_flags_applied": flag_text or None,
+        "software": software_metadata(args.maxtext),
         "hardware": hardware_metadata(plat),
     }
     (run_dir / "metadata.json").write_text(json.dumps(record, indent=2, default=str))
@@ -497,34 +723,40 @@ def main() -> int:
     (run_dir / "maxtext.log").write_text(log)
     (run_dir / "device_samples.json").write_text(json.dumps(samples, indent=2))
 
-    steps = parse_steps(log)
-    # The measured steps are the last ones to run, so the tail of the series covering
-    # their combined duration is the window the devices were genuinely busy in. Only the
-    # measured steps count: MaxText folds compilation into step 0's reported time, so
-    # including every step drags the window back over an idle compile and halves the
-    # apparent power draw.
-    measured_seconds = sum(s["seconds"] for s in steps if s["step"] >= args.skip_steps)
-    stepping_started = (t0 + wall - measured_seconds) if measured_seconds else None
+    steps = parse_steps(log, started_at)
+    log_clock_offset = align_log_clock(steps, t0, wall)
+    window_start, window_end, window_note = stepping_window(steps, args.skip_steps)
     result = {
         "run_id": run_dir.name,
         "returncode": returncode,
         "devices_requested": args.devices,
         "wall_seconds": wall,
         "steps": steps,
+        "analytic_flops": parse_analytic_tflops(log),
         "summary": summarise(steps, args.skip_steps, plat),
+        "stepping_window": {
+            "start": window_start,
+            "end": window_end,
+            "status": window_note,
+            "log_clock_offset_s": log_clock_offset,
+        },
         "device_state_stepping": summarise_samples(
-            plat, samples, since=stepping_started, devices=args.devices
+            plat, samples, since=window_start, until=window_end, devices=args.devices
         ),
         "device_state_whole_run": summarise_samples(plat, samples, devices=args.devices),
         "hlo_files": sorted(p.name for p in (run_dir / "hlo").glob("*")),
     }
-    # Wall minus stepping is compile plus client startup plus the profiler dump. It is a
-    # real operational cost, it is large for MoE models, and it is free to record.
+    # Wall minus every step line. Note this is NOT compile time: MaxText folds compilation
+    # into step 0's reported seconds, so compile is inside the subtrahend. This is client
+    # startup, the profiler dump and teardown. Step 0 minus the median step is the compile
+    # estimate, and the log's own timing lines are better still.
     if steps:
         result["non_step_seconds"] = wall - sum(s["seconds"] for s in steps)
+        result["step0_minus_median_seconds"] = steps[0]["seconds"] - result["summary"].get(
+            "step_s_median", steps[0]["seconds"]
+        )
 
-    clock = (result["device_state_stepping"].get("sclk_mhz") or {}).get("median")
-    add_measured_roofline(result["summary"], plat, clock)
+    add_efficiency(result, plat, args.devices)
     (run_dir / "results.json").write_text(json.dumps(result, indent=2))
 
     if returncode != 0:
@@ -550,14 +782,38 @@ def main() -> int:
         print(
             f"  MFU {s['mfu_vs_measured_clock']:.1%} of the roofline at the clock this run "
             f"held ({s['peak_at_measured_clock_tflops']:.0f} TFLOP/s at "
-            f"{s['measured_clock_mhz']:.0f} MHz)  <- the one to quote"
+            f"{s['measured_clock_mhz']:.0f} MHz), against MaxText's analytic FLOP count"
         )
     d = result["device_state_stepping"]
     if d.get("sclk_mhz"):
         print(f"  clock {d['sclk_mhz']['median']:.0f} MHz median while stepping, peak {d['sclk_mhz']['max']:.0f} MHz")
     if d.get("power_w"):
         print(f"  power {d['power_w']['median']:.0f} W median while stepping, peak {d['power_w']['max']:.0f} W")
+    if s.get("tokens_per_joule"):
+        print(
+            f"  {s['tokens_per_second_per_device_median']:.0f} tokens/s/device, "
+            f"{s['tokens_per_joule']:.0f} tokens/J "
+            f"({s['energy_j_measured_window']:.0f} J over the measured window)"
+        )
     print(f"  {result.get('non_step_seconds', 0):.0f} s outside the measured steps")
+
+    # Two things that make every number above untrustworthy if they fire, so they are loud
+    # rather than buried in results.json.
+    warnings = []
+    if result["stepping_window"]["status"] != "ok":
+        warnings.append(
+            f"clock/power window unavailable ({result['stepping_window']['status']}); "
+            "the device-state figures cover the whole run including idle compile"
+        )
+    gap = s.get("median_mean_gap_pct")
+    if gap is not None and abs(gap) > 1.0:
+        warnings.append(
+            f"step time is not stationary: median/mean gap {gap:+.1f}% over "
+            f"{s['steps_measured']} steps. A clean run holds this under 0.3%. Do not quote "
+            "a median from this run; re-run with more steps and check for interference"
+        )
+    for w in warnings:
+        print(f"  WARNING {w}")
     return 0
 
 

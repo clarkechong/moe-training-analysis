@@ -1,0 +1,72 @@
+# XLA compiler configuration for gfx942. One flag per line, `#` starts a comment.
+#
+# This file is the single source of truth for the compiler on ROCm. scripts/flags.py emits
+# it as an XLA_FLAGS string for MaxText runs and as a serialized DebugOptions proto for
+# hlo_runner_main replay, so both channels come from one reviewed artifact rather than from
+# a shell string that lives in somebody's history.
+#
+# WHAT THE CONTAINER SHIPPED, AND WHY IT IS NOT THIS
+#
+# Recovered verbatim from a v26.5 run's dumped `debug_options`, i.e. what actually compiled
+# every MI300X number recorded before this branch:
+#
+#   xla_gpu_autotune_level: 0
+#   xla_gpu_enable_triton_gemm: false
+#   xla_gpu_enable_latency_hiding_scheduler: true
+#   xla_gpu_all_gather_combine_threshold_bytes: 8589934592
+#   xla_gpu_reduce_scatter_combine_threshold_bytes: 8589934592
+#
+# The first two are the interesting ones and they were set for a reason that has expired.
+# Triton on ROCm was historically less mature than the hand-tuned hipBLASLt/rocBLAS
+# kernels, so steering dots away from it was the right default; and because the autotuner
+# only tunes within the backend already chosen for a dot, enabling Triton meant tuning
+# Triton tiles rather than comparing Triton against hipBLASLt. Disabling both was therefore
+# coherent, not arbitrary. Later XLA is reported to have fixed the comparison, which is what
+# makes turning them on correct now.
+#
+# The two flags are NOT independent, and that matters for attribution: enabling Triton
+# changes what the autotuner is choosing between, so a Triton-on/off x autotune-on/off 2x2
+# is needed before any speedup is attributed to one of them. See docs/decisions.md.
+#
+# Measured consequence of the old defaults: 6% on the dense dispatch paths and 85% on the
+# ragged one, because ragged_dot is the path that depends on generated code.
+
+# --- codegen ---------------------------------------------------------------------------
+# 4 is upstream's default level. Verify against the linked XLA revision rather than
+# assuming, because the level enum has changed meaning across releases.
+--xla_gpu_autotune_level=4
+--xla_gpu_enable_triton_gemm=true
+
+# --- scheduling ------------------------------------------------------------------------
+--xla_gpu_enable_latency_hiding_scheduler=true
+
+# --- collectives -----------------------------------------------------------------------
+# 8 GiB thresholds. Measured worth 17% at eight devices on the CUDA side and inherited
+# from AMD's recipe here. Note the container set all-gather and reduce-scatter but NOT
+# all-reduce, despite the 27-layer module carrying six all-reduces; that omission is
+# corrected here and is a behaviour change from every pre-branch MI300X run.
+--xla_gpu_all_gather_combine_threshold_bytes=8589934592
+--xla_gpu_reduce_scatter_combine_threshold_bytes=8589934592
+--xla_gpu_all_reduce_combine_threshold_bytes=8589934592
+
+# --- command buffers -------------------------------------------------------------------
+# Off on both platforms, by decision, so launch-overhead amortisation is not something one
+# side gets and the other does not. An empty value clears the repeated field.
+#
+# Two things to know before anyone re-enables this. HIP graphs crash in
+# RocmCommandBuffer::LaunchGraph on ROCm 7.2.4, which is why AMD's own suite disables them.
+# And on this workload they never formed anyway: `thunk_sequence.txt` contains no
+# kCommandBuffer with the flag at either setting, because async collective start/done pairs
+# and the scan_layers while loops fragment every capturable span. The prize is bounded by
+# the 6.8% of wall clock outside any kernel.
+--xla_gpu_enable_command_buffer=
+
+# --- NOT set, and why ------------------------------------------------------------------
+# xla_gpu_memory_limit_slop_factor: docs/runs.md claims MI300X ran this at 95, but it does
+#   not appear in the recovered debug_options above, so the claim is unverified and the flag
+#   is left at its default until someone reproduces it. It has no CUDA counterpart, so
+#   setting it would be an asymmetry needing its own justification.
+# xla_gpu_per_fusion_autotune_cache_dir: set implicitly by JAX from jax_cache_dir. Left to
+#   JAX. Runs pass jax_cache_dir="" for a genuinely cold compile; on CUDA that is mandatory
+#   rather than optional, see docs/runs.md.
+# xla_dump_*: driven by scripts/train.py per run, never pinned here.

@@ -1,0 +1,52 @@
+# XLA compiler configuration for sm_90a. One flag per line, `#` starts a comment.
+#
+# Counterpart to rocm.txt. Read that file first: it carries the rationale for the codegen
+# flags and for the command-buffer decision, and the two files are meant to be diffed
+# against each other. Every line where they differ needs a reason stated here.
+#
+# WHAT THE PRE-BRANCH H100 RUNS USED
+#
+# Stock XLA plus the latency-hiding scheduler, with no combine thresholds except in the
+# runs tagged `-combine`, and command buffers cleared via a shell XLA_FLAGS string in the
+# srun wrapper. So the CUDA side was tuned on codegen (autotuning and Triton both on by
+# default) while the ROCm side was tuned on collectives and had codegen disabled. That
+# asymmetry is what this pair of files exists to remove.
+
+# --- codegen ---------------------------------------------------------------------------
+# Set explicitly rather than left to the default, so the two platforms' files state the
+# same thing and a diff is meaningful. Both were already effectively on here.
+--xla_gpu_autotune_level=4
+--xla_gpu_enable_triton_gemm=true
+
+# --- scheduling ------------------------------------------------------------------------
+--xla_gpu_enable_latency_hiding_scheduler=true
+
+# --- collectives -----------------------------------------------------------------------
+# The largest single flag effect measured anywhere in this project: 797 -> 660 ms at eight
+# devices, 17%, and no change at four. Consistent with a small-message latency penalty that
+# only bites at higher participant counts, which is also why the pre-branch H100 runs
+# without it are not comparable to the MI300X runs that had it from the start.
+--xla_gpu_all_gather_combine_threshold_bytes=8589934592
+--xla_gpu_reduce_scatter_combine_threshold_bytes=8589934592
+--xla_gpu_all_reduce_combine_threshold_bytes=8589934592
+
+# --- command buffers -------------------------------------------------------------------
+# Off, matching ROCm. This is the one place we deliberately give up NVIDIA's default, and
+# the reason is that leaving them on here while ROCm cannot use them bakes a launch-overhead
+# asymmetry into every number. Recorded as a known handicap rather than hidden.
+--xla_gpu_enable_command_buffer=
+
+# --- open question, deliberately not resolved here -------------------------------------
+# MaxText's own NVIDIA MoE recipe sets enable_triton_gemm=false, i.e. NVIDIA's published
+# advice for this workload class is the opposite of the value above. Pre-branch runs sent
+# 112 dots through Triton fusions here against MI300X's 13, so the flag is doing real work
+# on this side and its sign is not obvious. The full 13-flag NVIDIA recipe was measured at
+# 4306 and 4458 ms against 4364 stock, i.e. no help, but that test moved all thirteen at
+# once. Resolve with a single-flag A/B once the tiers are re-run, and record the answer
+# here.
+#
+# --- NOT set, and why ------------------------------------------------------------------
+# xla_gpu_memory_limit_slop_factor: does not exist on this backend.
+# xla_disable_hlo_passes=rematerialization: part of the NVIDIA recipe, measured harmful
+#   here (4646 and 4588 ms), and it changes the FLOP count by removing recompute, so it
+#   would break FLOP comparability with ROCm even if it helped.
