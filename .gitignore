@@ -171,3 +171,9 @@ __pycache__/
 # module.mlir) for jits we never analyse: randint, threefry, broadcast_in_dim and friends.
 # 129 MB of a run's 112 MB tracked footprint was this.
 runs/*/hlo/jit_*/
+
+# --- excluded: Nsight captures and their SQLite exports ---
+# runs/nsys/ holds .nsys-rep and .sqlite pairs, 22-120 MB each. The findings they support are
+# written up in docs/, and the captures regenerate from scripts/nsys_capture usage recorded
+# there. Keep them out until the git-lfs decision in plan.md is made.
+runs/nsys/

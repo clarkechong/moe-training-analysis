@@ -247,30 +247,57 @@ class Sampler(threading.Thread):
         return self.samples
 
 
-def _parse_sample_line(line: str, plat: str) -> tuple[int, float | None, float | None] | None:
-    """(device index, sclk MHz, power W) from one sampler line, or None for headers."""
+# nvidia-smi's clocks_event_reasons bitmask. The thermal and power-brake bits are the ones
+# that turn a result into a hardware report rather than a measurement.
+THROTTLE_BITS = {
+    0x1: "GpuIdle",
+    0x2: "ApplicationsClocksSetting",
+    0x4: "SwPowerCap",
+    0x8: "HwSlowdown",
+    0x10: "SyncBoost",
+    0x20: "SwThermalSlowdown",
+    0x40: "HwThermalSlowdown",
+    0x80: "HwPowerBrakeSlowdown",
+}
+SERIOUS_THROTTLE = ("HwSlowdown", "SwThermalSlowdown", "HwThermalSlowdown", "HwPowerBrakeSlowdown")
+
+
+def _parse_sample_line(line: str, plat: str) -> dict[str, Any] | None:
+    """One sampler line as a dict, or None for headers and blanks."""
     line = line.strip()
     if plat == "rocm":
         m = re.match(r"card(\d+),", line)
         if not m:
             return None
         c = re.search(r"\((\d+)Mhz\)", line)
-        # The power column is last on this build. Verified against a raw sample:
-        # `card0,47.0,44.0,1 (1783Mhz),180.0`. If a future rocm-smi appends another float
-        # column this silently starts reporting that instead, so re-check on upgrade.
-        p = re.findall(r"(\d+\.\d+)\s*$", line)
-        return int(m.group(1)), float(c.group(1)) if c else None, float(p[-1]) if p else None
-    # nvidia-smi --format=csv,noheader puts the index first, then sclk, mclk, power.
+        floats = re.findall(r"(\d+\.\d+)", line)
+        # Column order on this build, verified against a raw sample:
+        # `card0,47.0,44.0,1 (1783Mhz),180.0` -> junction temp, memory temp, sclk, power.
+        # If a future rocm-smi appends another float this silently shifts, so re-check on
+        # upgrade. rocm-smi exposes no throttle-reason field in this query.
+        return {
+            "index": int(m.group(1)),
+            "sclk": float(c.group(1)) if c else None,
+            "power": float(floats[-1]) if floats else None,
+            "temp": float(floats[0]) if floats else None,
+            "util": None,
+            "throttle": None,
+        }
     m = re.match(r"(\d+)\s*,", line)
     if not m:
         return None
+    # index, clocks.sm, clocks.mem, power.draw, temperature.gpu, temperature.memory,
+    # utilization.gpu, clocks_throttle_reasons.active
     parts = [x.strip() for x in line.split(",")]
-    clock = power = None
-    if len(parts) >= 4:
-        with contextlib.suppress(ValueError, IndexError):
-            clock = float(parts[1].split()[0])
-            power = float(parts[3].split()[0])
-    return int(m.group(1)), clock, power
+    out: dict[str, Any] = {"index": int(m.group(1)), "sclk": None, "power": None,
+                           "temp": None, "util": None, "throttle": None}
+    with contextlib.suppress(ValueError, IndexError):
+        out["sclk"] = float(parts[1].split()[0])
+        out["power"] = float(parts[3].split()[0])
+        out["temp"] = float(parts[4])
+        out["util"] = float(parts[6].split()[0])
+        out["throttle"] = int(parts[7], 16)
+    return out
 
 
 def _series(
@@ -279,7 +306,7 @@ def _series(
     since: float | None,
     until: float | None,
     devices: int | None,
-) -> dict[int, list[tuple[float, float | None, float | None]]]:
+) -> dict[int, list[dict[str, Any]]]:
     """Per-device (t, sclk, power) inside the window.
 
     `devices` matters as much as the window. Both `rocm-smi` and `nvidia-smi` report every
@@ -287,7 +314,7 @@ def _series(
     node has seven idle cards in every sample and the median lands on an idle one. The
     visible devices are always the first N, matching what --devices sets.
     """
-    out: dict[int, list[tuple[float, float | None, float | None]]] = {}
+    out: dict[int, list[dict[str, Any]]] = {}
     for s in samples:
         if since is not None and s["t"] < since:
             continue
@@ -297,10 +324,10 @@ def _series(
             parsed = _parse_sample_line(line, plat)
             if parsed is None:
                 continue
-            index, clock, power = parsed
-            if devices is not None and index >= devices:
+            if devices is not None and parsed["index"] >= devices:
                 continue
-            out.setdefault(index, []).append((s["t"], clock, power))
+            parsed["t"] = s["t"]
+            out.setdefault(parsed["index"], []).append(parsed)
     return out
 
 
@@ -331,21 +358,80 @@ def summarise_samples(
     is why `until` exists — see `stepping_window`.
     """
     per_device = _series(plat, samples, since, until, devices)
-    clocks = [c for v in per_device.values() for _, c, _ in v if c is not None]
-    powers = [p for v in per_device.values() for _, _, p in v if p is not None]
+    clocks = [s["sclk"] for v in per_device.values() for s in v if s["sclk"] is not None]
+    powers = [s["power"] for v in per_device.values() for s in v if s["power"] is not None]
     return {
         "sclk_mhz": _stats(clocks),
         "power_w": _stats(powers),
         "energy_j": integrate_energy(per_device),
         "devices_seen": sorted(per_device),
+        "per_device": per_device_summary(per_device),
+        "stragglers": find_stragglers(per_device),
         "window": {"since": since, "until": until},
         "samples": len(samples),
     }
 
 
-def integrate_energy(
-    per_device: dict[int, list[tuple[float, float | None, float | None]]],
-) -> float | None:
+def per_device_summary(per_device: dict[int, list[dict[str, Any]]]) -> dict[int, dict[str, Any]]:
+    out: dict[int, dict[str, Any]] = {}
+    for dev, rows in sorted(per_device.items()):
+        reasons: dict[str, int] = {}
+        for r in rows:
+            if r.get("throttle"):
+                for bit, name in THROTTLE_BITS.items():
+                    if r["throttle"] & bit:
+                        reasons[name] = reasons.get(name, 0) + 1
+        def med(key: str) -> float | None:
+            xs = [r[key] for r in rows if r.get(key) is not None]
+            return statistics.median(xs) if xs else None
+        out[dev] = {
+            "sclk_mhz_median": med("sclk"),
+            "power_w_median": med("power"),
+            "temp_c_median": med("temp"),
+            "util_pct_median": med("util"),
+            "throttle_reasons": reasons,
+            "n": len(rows),
+        }
+    return out
+
+
+def find_stragglers(per_device: dict[int, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Devices that were not keeping up with their peers, and why if the vendor will say.
+
+    This is here because the omission was expensive. Every H100 8-GPU result this project
+    recorded was gated by one card on `rocm-ccs-aus-d03-13` that thermally throttles to
+    448 MHz at 90 C while its seven peers hold 1955-1972 MHz at 41-46 C. It runs the
+    identical kernels roughly three times slower, so every collective waits on it and the
+    other seven spin in RING_LL. The 4-device tier looked healthy only because it uses
+    devices 0-3 and excludes the broken one. The evidence was in every `device_samples.json`
+    from the first run onward, in a field nothing parsed.
+
+    A collective is as fast as its slowest participant, so a per-device clock outlier
+    invalidates the run rather than degrading it. Clock spread is the portable signal; the
+    throttle bitmask is CUDA-only and says which fault it is.
+    """
+    summary = per_device_summary(per_device)
+    clocks = {d: v["sclk_mhz_median"] for d, v in summary.items() if v["sclk_mhz_median"]}
+    if len(clocks) < 2:
+        return []
+    peak = max(clocks.values())
+    out = []
+    for dev, v in summary.items():
+        clk = v["sclk_mhz_median"]
+        serious = [r for r in v["throttle_reasons"] if r in SERIOUS_THROTTLE]
+        if (clk and clk < 0.7 * peak) or serious:
+            out.append({
+                "device": dev,
+                "sclk_mhz_median": clk,
+                "peer_max_mhz": peak,
+                "fraction_of_peer_max": round(clk / peak, 3) if clk else None,
+                "temp_c_median": v["temp_c_median"],
+                "throttle_reasons": v["throttle_reasons"],
+            })
+    return out
+
+
+def integrate_energy(per_device: dict[int, list[dict[str, Any]]]) -> float | None:
     """Joules over the window, summed across devices, trapezoidal on the sampled series.
 
     Energy is what a power comparison actually wants and a median watt figure cannot give
@@ -355,7 +441,7 @@ def integrate_energy(
     total = 0.0
     got = False
     for v in per_device.values():
-        pts = [(t, p) for t, _, p in v if p is not None]
+        pts = [(r["t"], r["power"]) for r in v if r.get("power") is not None]
         pts.sort()
         for (t0, p0), (t1, p1) in zip(pts, pts[1:]):
             total += (p0 + p1) / 2.0 * (t1 - t0)
@@ -804,6 +890,15 @@ def main() -> int:
         warnings.append(
             f"clock/power window unavailable ({result['stepping_window']['status']}); "
             "the device-state figures cover the whole run including idle compile"
+        )
+    for st in d.get("stragglers") or []:
+        warnings.append(
+            f"device {st['device']} was not keeping up: {st['sclk_mhz_median']:.0f} MHz median "
+            f"against {st['peer_max_mhz']:.0f} MHz on its peers "
+            f"({st['fraction_of_peer_max']:.0%}), {st['temp_c_median']:.0f} C"
+            + (f", {'/'.join(st['throttle_reasons'])}" if st["throttle_reasons"] else "")
+            + ". A collective is as fast as its slowest participant, so this INVALIDATES the "
+            "run rather than slowing it: report the node and re-run elsewhere"
         )
     gap = s.get("median_mean_gap_pct")
     if gap is not None and abs(gap) > 1.0:
