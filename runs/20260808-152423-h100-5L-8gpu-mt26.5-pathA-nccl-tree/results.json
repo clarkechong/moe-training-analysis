@@ -1,0 +1,88 @@
+{
+  "run_id": "20260808-152423-h100-5L-8gpu-mt26.5-pathA-nccl-tree",
+  "returncode": 1,
+  "devices_requested": 8,
+  "wall_seconds": 107.28736686706543,
+  "steps": [],
+  "analytic_flops": {
+    "total_tflops_per_step": 66.41,
+    "learnable_weight_pct": 92.24,
+    "attention_pct": 7.76
+  },
+  "summary": {
+    "error": "no steps at or past 10",
+    "steps_seen": 0,
+    "mfu_numerator": "maxtext analytic tflops (excludes dispatch/combine work)"
+  },
+  "stepping_window": {
+    "start": null,
+    "end": null,
+    "status": "no steps at or past 10",
+    "log_clock_offset_s": null
+  },
+  "device_state_stepping": {
+    "sclk_mhz": {
+      "min": 1470.0,
+      "median": 1980.0,
+      "mean": 1978.6899038461538,
+      "max": 1980.0,
+      "n": 1248
+    },
+    "power_w": {
+      "min": 124.95,
+      "median": 143.54500000000002,
+      "mean": 168.18231570512822,
+      "max": 703.01,
+      "n": 1248
+    },
+    "energy_j": 143792.18919858112,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "window": {
+      "since": null,
+      "until": null
+    },
+    "samples": 156
+  },
+  "device_state_whole_run": {
+    "sclk_mhz": {
+      "min": 1470.0,
+      "median": 1980.0,
+      "mean": 1978.6899038461538,
+      "max": 1980.0,
+      "n": 1248
+    },
+    "power_w": {
+      "min": 124.95,
+      "median": 143.54500000000002,
+      "mean": 168.18231570512822,
+      "max": 703.01,
+      "n": 1248
+    },
+    "energy_j": 143792.18919858112,
+    "devices_seen": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "window": {
+      "since": null,
+      "until": null
+    },
+    "samples": 156
+  },
+  "hlo_files": []
+}
